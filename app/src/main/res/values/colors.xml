@@ -3,4 +3,20 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="blue">#3E87C8</color>
+    <color name="hintcolor">#97AEB5</color>
+    <color name="greylight">#F2F2F2</color>
+    <color name="logintext">#37464B</color>
+    <color name="login"></color>
+    <color name="itembg">#F2F2F2</color>
+    <color name="menuicon">#647980</color>
+    <color name="red">#AE2929</color>
+<color name="distextcolor">#202526</color>
+    <color name="grey">#647980</color>
+    <color name="bwgrey">#37464B</color>
+    <color name="warngreen">#6ECD23</color>
+    <color name="secondaryred">#FFE6C1
+    </color>
+    <color name="warnyellow">#DF921F
+    </color>
+    <color name="changeplan">#FFAF35</color>
 </resources>

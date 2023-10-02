@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/home"
+        android:checked="true"
+        android:icon="@drawable/homeic"
+        android:title="Home"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/location"
+        android:checked="false"
+        android:icon="@drawable/locationic"
+        android:title="Location"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/support"
+        android:checked="false"
+        android:icon="@drawable/supportic"
+        android:title="Support"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/settings"
+        android:checked="false"
+        android:icon="@drawable/settingic"
+        android:title="Settings"
+        app:showAsAction="ifRoom" />
+</menu>

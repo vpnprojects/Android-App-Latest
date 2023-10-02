@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+<ImageView
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintTop_toTopOf="parent"
+    android:id="@+id/notification"
+    android:src="@drawable/notification"
+    android:layout_margin="20dp"
+    />
+    <ImageView
+        android:id="@+id/disconnectedlogo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/notification"
+        android:src="@drawable/disconnectedlogo"
+android:layout_marginTop="100dp"
+        />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/disconnectedlogo"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:text="Not Connected"
+        android:textSize="15sp"
+        android:layout_marginTop="20dp"
+        android:fontFamily="@font/inter_semibold"
+        android:textColor="@color/red"
+        android:id="@+id/disconnectedText"
+        />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/disconnectedText"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:text="00:00:00"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/inter_semibold"
+        android:textColor="@color/red"
+        android:textSize="22sp"
+        android:id="@+id/timer"
+        />
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintTop_toBottomOf="@id/timer"
+    android:layout_marginHorizontal="30dp"
+    android:id="@+id/locipinfo"
+    android:layout_marginTop="25dp"
+    >
+<ImageView
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toTopOf="parent"
+android:src="@drawable/location_pin"
+    android:id="@+id/locationpinimage"
+    app:layout_constraintBottom_toBottomOf="@id/locationvalue"
+
+    />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toEndOf="@id/locationpinimage"
+        app:layout_constraintTop_toTopOf="parent"
+android:textColor="@color/grey"
+        android:fontFamily="@font/inter_semibold"
+        android:text="Location"
+android:layout_marginLeft="10dp"
+        android:id="@+id/locationtitle"
+        />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toEndOf="@id/locationpinimage"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/locationtitle"
+        android:textColor="@color/distextcolor"
+        android:fontFamily="@font/inter_semibold"
+        android:textSize="15sp"
+        android:text="United States"
+        android:layout_marginLeft="10dp"
+        android:layout_marginTop="5dp"
+        android:id="@+id/locationvalue"
+        />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toEndOf="@id/locationtitle"
+        app:layout_constraintTop_toTopOf="parent"
+        android:textColor="@color/grey"
+        android:fontFamily="@font/inter_semibold"
+        android:text="Unprotected IP:"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:id="@+id/iptitle"
+        android:layout_marginLeft="35dp"
+        />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toEndOf="@id/locationtitle"
+        app:layout_constraintBottom_toBottomOf="parent"
+android:layout_marginTop="5dp"
+        app:layout_constraintStart_toStartOf="@id/iptitle"
+        app:layout_constraintTop_toBottomOf="@id/iptitle"
+        android:textColor="@color/distextcolor"
+        android:fontFamily="@font/inter_semibold"
+        android:textSize="15sp"
+        android:text="222:111:000:1234"
+
+        android:id="@+id/ipvalue"
+        />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+    <View
+        android:id="@+id/vi"
+        android:layout_width="wrap_content"
+        android:layout_marginTop="25dp"
+        android:layout_height="1dp"
+        app:layout_constraintTop_toBottomOf="@id/locipinfo"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+
+        android:background="#F0B6B2B2"
+        />
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/connectbutton"
+        android:layout_width="0dp"
+        android:layout_height="55dp"
+        android:layout_marginHorizontal="30dp"
+
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/vi"
+        android:background="@drawable/loginbutton"
+        android:layout_marginTop="35dp">
+
+        <TextView
+
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Connect"
+            android:textSize="16sp"
+            android:textColor="#202526"
+            android:fontFamily="@font/inter_bold"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+
+            />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/connectbutton"
+        android:layout_marginHorizontal="30dp"
+        android:id="@+id/serverinfo"
+        android:layout_marginTop="35dp"
+        >
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:src="@drawable/usa"
+            android:id="@+id/flag"
+            app:layout_constraintBottom_toBottomOf="@id/cityinfo"
+
+            />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toEndOf="@id/flag"
+            app:layout_constraintTop_toTopOf="parent"
+            android:textColor="@color/distextcolor"
+            android:fontFamily="@font/inter_semibold"
+            android:text="United State"
+            android:layout_marginLeft="10dp"
+            android:id="@+id/countryname"
+            android:textSize="15sp"
+
+            />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toEndOf="@id/flag"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/countryname"
+            android:textColor="@color/grey"
+            android:layout_marginTop="7dp"
+            android:fontFamily="@font/inter_semibold"
+            android:text="California, server- 109"
+            android:layout_marginLeft="10dp"
+            android:id="@+id/cityinfo"
+            />
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toTopOf="@id/countryname"
+            android:textColor="@color/grey"
+            android:fontFamily="@font/inter_semibold"
+            android:text="Unprotected IP:"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="@id/cityinfo"
+            android:id="@+id/arrowdownicon"
+            android:src="@drawable/arrowdown"
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
