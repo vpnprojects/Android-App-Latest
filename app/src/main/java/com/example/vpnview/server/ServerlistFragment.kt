@@ -1,17 +1,15 @@
 package com.example.vpnview.server
 
-import androidx.lifecycle.ViewModelProvider
 import android.os.Bundle
 import android.util.Log
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.LinearLayout
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.vpnview.R
 import com.example.vpnview.ViewVpnApplication
-import com.example.vpnview.databinding.FragmentHomeBinding
+import com.example.vpnview.data.VpnPopCustom
 import com.example.vpnview.databinding.FragmentServerlistBinding
 import com.gentlebreeze.vpn.sdk.callback.ICallback
 import com.gentlebreeze.vpn.sdk.model.VpnPop
@@ -20,7 +18,7 @@ import com.gentlebreeze.vpn.sdk.sort.SortPop
 import com.gentlebreeze.vpn.sdk.sort.SortPopOption
 
 class ServerlistFragment : Fragment() {
-private lateinit var binding: FragmentServerlistBinding
+    private lateinit var binding: FragmentServerlistBinding
     private lateinit var adapter: ServerAdapter
     private var dataList: List<VpnPop>? = null
 
@@ -31,11 +29,11 @@ private lateinit var binding: FragmentServerlistBinding
     private lateinit var viewModel: ServerlistViewModel
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
+        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View? {
-        binding= FragmentServerlistBinding.inflate(inflater,container,false)
-        return binding.root    }
+        binding = FragmentServerlistBinding.inflate(inflater, container, false)
+        return binding.root
+    }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
@@ -45,28 +43,48 @@ private lateinit var binding: FragmentServerlistBinding
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        binding.citycons.setOnClickListener {
+            binding.regionsRecyclerView.visibility = View.VISIBLE
 
-        getVpnPopCallback()
+            getVpnPopCallback()
+        }
+        binding.countrycons.setOnClickListener {
+            binding.regionsRecyclerView.visibility = View.GONE
+        }
     }
+
     fun getVpnPopCallback(): ICallback<List<VpnPop>>? {
-        binding.regionsRecyclerView.layoutManager=LinearLayoutManager(context)
+        binding.regionsRecyclerView.layoutManager = LinearLayoutManager(context)
 
-        adapter = ServerAdapter(emptyList()) // Initially, the adapter is empty
+        adapter = ServerAdapter(emptyList(), requireContext()) // Initially, the adapter is empty
         binding.regionsRecyclerView.adapter = adapter
-        return ViewVpnApplication.vpnSdk
-            ?.fetchAllPops(SortPop(SortPopOption.COUNTRY, SortOrder.DESC))
-            ?.onNext { vpnPopsList ->
-dataList=vpnPopsList
+        return ViewVpnApplication.vpnSdk?.fetchAllPops(
+            SortPop(
+                SortPopOption.COUNTRY, SortOrder.DESC
+            )
+        )?.onNext { vpnPopsList ->
+            val toRecyclerList = mutableListOf<VpnPopCustom>()
+            vpnPopsList.forEach { item ->
+                val tempItem = VpnPopCustom(
+                    name = item.name,
+                    city = item.city,
+                    country = item.country,
+                    countryCode = item.countryCode,
+                    latitude = item.latitude,
+                    longitude = item.longitude,
+                    isFav = false
+                )
+                toRecyclerList.add(tempItem)
+            }
+            dataList = vpnPopsList
 
-                adapter.itemlist = dataList ?: listOf()
-                adapter.notifyDataSetChanged()                // Manipulate vpnPop List like set it into a Recycler View Adapter
-                Log.e("sdfsdfsf", "{$vpnPopsList}")
-            }
-            ?.onError { throwable ->
-                throwable.printStackTrace()
-                // Handle any error scenario in here
-            }
-            ?.subscribe()
+            adapter.itemlist = toRecyclerList ?: listOf()
+            adapter.notifyDataSetChanged()                // Manipulate vpnPop List like set it into a Recycler View Adapter
+            Log.e("sdfsdfsf", "{$vpnPopsList}")
+        }?.onError { throwable ->
+            throwable.printStackTrace()
+            // Handle any error scenario in here
+        }?.subscribe()
     }
 
 }

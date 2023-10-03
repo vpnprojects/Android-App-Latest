@@ -45,7 +45,7 @@ private lateinit var binding:FragmentProtocolsBinding
             .setOnClickListener {
             findNavController().navigate(R.id.settingsFragment)
         }
-        getVpnPopCallback()
+//        getVpnPopCallback()
     }
     fun getVpnPopCallback(): ICallback<List<VpnPop>>? {
         return ViewVpnApplication.vpnSdk
