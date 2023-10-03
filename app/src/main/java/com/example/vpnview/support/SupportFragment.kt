@@ -1,4 +1,4 @@
-package com.example.vpnview
+package com.example.vpnview.support
 
 import androidx.lifecycle.ViewModelProvider
 import android.os.Bundle
@@ -6,31 +6,27 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import com.example.vpnview.databinding.FragmentHomeBinding
+import com.example.vpnview.R
 
-class HomeFragment : Fragment() {
-private lateinit var binding:FragmentHomeBinding
+class SupportFragment : Fragment() {
+
     companion object {
-        fun newInstance() = HomeFragment()
+        fun newInstance() = SupportFragment()
     }
 
-    private lateinit var viewModel: HomeViewModel
+    private lateinit var viewModel: SupportViewModel
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        binding=FragmentHomeBinding.inflate(inflater,container,false)
-        return binding.root
+        return inflater.inflate(R.layout.fragment_support, container, false)
     }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
-        viewModel = ViewModelProvider(this).get(HomeViewModel::class.java)
-//incl
-        binding.disconnectedStateLayout.root.visibility=View.VISIBLE
+        viewModel = ViewModelProvider(this).get(SupportViewModel::class.java)
         // TODO: Use the ViewModel
     }
-
 
 }

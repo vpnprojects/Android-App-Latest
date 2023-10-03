@@ -1,7 +1,7 @@
-package com.example.vpnview
+package com.example.vpnview.Splash
 
 import androidx.lifecycle.ViewModel
 
-class SupportViewModel : ViewModel() {
+class SplashViewModel : ViewModel() {
     // TODO: Implement the ViewModel
 }

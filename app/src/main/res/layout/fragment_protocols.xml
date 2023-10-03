@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".settings.ProtocolsFragment">
+
+  <ScrollView
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+
+      >
+
+      <androidx.constraintlayout.widget.ConstraintLayout
+          android:layout_width="match_parent"
+          android:layout_height="match_parent"
+          >
+
+          <androidx.constraintlayout.widget.ConstraintLayout
+              android:id="@+id/backbuttonnprotocol"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              app:layout_constraintStart_toStartOf="parent"
+              app:layout_constraintTop_toTopOf="parent">
+
+              <ImageView
+                  android:id="@+id/arrowback"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_marginLeft="10dp"
+                  android:layout_marginTop="20dp"
+                  android:src="@drawable/arrowblue"
+                  app:layout_constraintStart_toStartOf="parent"
+                  app:layout_constraintTop_toTopOf="parent"
+
+                  />
+
+              <TextView
+                  android:id="@+id/backtext"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="20dp"
+                  android:fontFamily="@font/inter_bold"
+                  android:text="Back"
+                  android:textColor="@color/blue"
+                  app:layout_constraintStart_toEndOf="@id/arrowback"
+
+                  app:layout_constraintTop_toTopOf="parent" />
+          </androidx.constraintlayout.widget.ConstraintLayout>
+
+          <TextView
+              android:id="@+id/pricingtext"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_marginTop="20dp"
+              android:fontFamily="@font/inter_semibold"
+              android:text="Protocol List"
+              android:textColor="@color/distextcolor"
+              android:textSize="18sp"
+              app:layout_constraintEnd_toEndOf="parent"
+              app:layout_constraintStart_toStartOf="parent"
+              app:layout_constraintTop_toTopOf="parent" />
+
+          <TextView
+              android:id="@+id/planchoosetext"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_marginLeft="20dp"
+              android:layout_marginTop="15dp"
+              android:fontFamily="@font/inter_semibold"
+              android:text="Select protocol"
+              android:textColor="#37464B"
+              android:textSize="18sp"
+              app:layout_constraintStart_toStartOf="parent"
+              app:layout_constraintTop_toBottomOf="@id/pricingtext" />
+
+          <View
+              android:id="@+id/view"
+              android:layout_width="wrap_content"
+              android:layout_height="1dp"
+              android:layout_marginTop="20dp"
+              android:background="#F0B6B2B2"
+              app:layout_constraintEnd_toEndOf="parent"
+              app:layout_constraintStart_toStartOf="parent"
+
+              app:layout_constraintTop_toBottomOf="@id/planchoosetext"
+
+              />
+
+          <androidx.constraintlayout.widget.ConstraintLayout
+              android:id="@+id/wireconstraint"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_marginHorizontal="10dp"
+              android:layout_marginTop="20dp"
+              app:layout_constraintEnd_toEndOf="parent"
+              app:layout_constraintStart_toStartOf="@id/planchoosetext"
+              app:layout_constraintTop_toBottomOf="@id/view">
+
+              <RadioButton
+                  android:id="@+id/wireradio"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:minWidth="0dp"
+                  android:minHeight="0dp"
+
+                  android:theme="@style/radioButton"
+                  app:layout_constraintBottom_toBottomOf="@id/wiretext"
+                  app:layout_constraintStart_toStartOf="parent"
+                  app:layout_constraintTop_toTopOf="@id/wiretext" />
+
+              <TextView
+                  android:id="@+id/wiretext"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_marginHorizontal="10dp"
+                  android:layout_marginTop="10dp"
+                  android:fontFamily="@font/inter_bold"
+                  android:text="Wireguard"
+                  android:textColor="@color/distextcolor"
+                  android:textSize="17sp"
+                  app:layout_constraintStart_toEndOf="@id/wireradio"
+                  app:layout_constraintTop_toTopOf="parent"
+
+                  />
+
+              <TextView
+                  android:layout_width="0dp"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="10dp"
+                  android:fontFamily="@font/inter_semibold"
+                  android:text="Wire Guard is a VPN protocol the way that a client (like your computer or phone) communicates with a VPN server. It only supports UDP, which uses no handshake protocols."
+                  android:textColor="@color/distextcolor"
+                  app:layout_constraintEnd_toEndOf="parent"
+                  app:layout_constraintStart_toStartOf="@id/wiretext"
+                  app:layout_constraintTop_toBottomOf="@id/wiretext" />
+          </androidx.constraintlayout.widget.ConstraintLayout>
+
+          <androidx.constraintlayout.widget.ConstraintLayout
+              android:id="@+id/openconstraint"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_marginHorizontal="10dp"
+              android:layout_marginTop="20dp"
+              app:layout_constraintStart_toStartOf="@id/planchoosetext"
+              app:layout_constraintTop_toBottomOf="@id/wireconstraint">
+
+              <RadioButton
+                  android:id="@+id/openradio"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:minWidth="0dp"
+                  android:theme="@style/radioButton"
+
+                  android:minHeight="0dp"
+                  app:layout_constraintBottom_toBottomOf="@id/opentext"
+                  app:layout_constraintStart_toStartOf="parent"
+                  app:layout_constraintTop_toTopOf="@id/opentext" />
+
+              <TextView
+                  android:id="@+id/opentext"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_marginHorizontal="10dp"
+                  android:layout_marginTop="10dp"
+                  android:fontFamily="@font/inter_bold"
+                  android:text="OpenVPN"
+                  android:textColor="@color/distextcolor"
+                  android:textSize="17sp"
+                  app:layout_constraintStart_toEndOf="@id/openradio"
+                  app:layout_constraintTop_toTopOf="parent" />
+
+              <TextView
+                  android:layout_width="0dp"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="10dp"
+                  android:fontFamily="@font/inter_semibold"
+                  android:text="The OpenVPN protocol is an open-source VPN protocol that provides secure and reliable connections for remote access."
+                  android:textColor="@color/distextcolor"
+                  app:layout_constraintEnd_toEndOf="parent"
+                  app:layout_constraintStart_toStartOf="@id/opentext"
+                  app:layout_constraintTop_toBottomOf="@id/opentext" />
+          </androidx.constraintlayout.widget.ConstraintLayout>
+
+          <androidx.constraintlayout.widget.ConstraintLayout
+              android:id="@+id/ikconstraint"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_marginHorizontal="10dp"
+              android:layout_marginTop="20dp"
+              app:layout_constraintStart_toStartOf="@id/planchoosetext"
+              app:layout_constraintTop_toBottomOf="@id/openconstraint">
+
+              <RadioButton
+                  android:theme="@style/radioButton"
+
+                  android:id="@+id/ikradio"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:minWidth="0dp"
+                  android:minHeight="0dp"
+                  app:layout_constraintBottom_toBottomOf="@id/iktext"
+                  app:layout_constraintStart_toStartOf="parent"
+                  app:layout_constraintTop_toTopOf="@id/iktext" />
+
+              <TextView
+                  android:id="@+id/iktext"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_marginHorizontal="10dp"
+                  android:layout_marginTop="10dp"
+                  android:fontFamily="@font/inter_bold"
+                  android:text="IKEv2"
+                  android:textColor="@color/distextcolor"
+                  android:textSize="17sp"
+                  app:layout_constraintStart_toEndOf="@id/ikradio"
+                  app:layout_constraintTop_toTopOf="parent" />
+
+              <TextView
+                  android:layout_width="0dp"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="10dp"
+                  android:fontFamily="@font/inter_semibold"
+                  android:text="The IKEv2 protocol, or Internet Key Exchange version 2, is a widely used protocol for setting up secure communication channels in virtual private networks (VPNs)."
+                  android:textColor="@color/distextcolor"
+                  app:layout_constraintEnd_toEndOf="parent"
+                  app:layout_constraintStart_toStartOf="@id/iktext"
+                  app:layout_constraintTop_toBottomOf="@id/iktext"
+
+                  />
+          </androidx.constraintlayout.widget.ConstraintLayout>
+
+          <androidx.constraintlayout.widget.ConstraintLayout
+              android:id="@+id/ipconstraint"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_marginHorizontal="10dp"
+              android:layout_marginTop="20dp"
+              app:layout_constraintStart_toStartOf="@id/planchoosetext"
+              app:layout_constraintTop_toBottomOf="@id/ikconstraint">
+
+              <RadioButton
+                  android:id="@+id/ipradio"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:minWidth="0dp"
+                  android:minHeight="0dp"
+                  android:theme="@style/radioButton"
+
+                  app:layout_constraintBottom_toBottomOf="@id/iptext"
+                  app:layout_constraintStart_toStartOf="parent"
+                  app:layout_constraintTop_toTopOf="@id/iptext" />
+
+              <TextView
+                  android:id="@+id/iptext"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_marginHorizontal="10dp"
+                  android:layout_marginTop="10dp"
+                  android:fontFamily="@font/inter_bold"
+                  android:text="IPSec"
+                  android:textColor="@color/distextcolor"
+                  android:textSize="17sp"
+                  app:layout_constraintStart_toEndOf="@id/ipradio"
+                  app:layout_constraintTop_toTopOf="parent" />
+
+              <TextView
+                  android:layout_width="0dp"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="10dp"
+                  android:fontFamily="@font/inter_semibold"
+                  android:text="The IPSec protocol is a widely used secure network protocol that provides encryption and authentication for the transmission of data over IP networks."
+                  android:textColor="@color/distextcolor"
+                  app:layout_constraintEnd_toEndOf="parent"
+                  app:layout_constraintStart_toStartOf="@id/iptext"
+                  app:layout_constraintTop_toBottomOf="@id/iptext" />
+          </androidx.constraintlayout.widget.ConstraintLayout>
+
+      </androidx.constraintlayout.widget.ConstraintLayout>
+  </ScrollView>
+</LinearLayout>

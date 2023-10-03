@@ -1,7 +1,7 @@
-package com.example.vpnview
+package com.example.vpnview.LogIn
 
 import androidx.lifecycle.ViewModel
 
-class DiagonisticViewModel : ViewModel() {
+class LoginViewModel : ViewModel() {
     // TODO: Implement the ViewModel
 }

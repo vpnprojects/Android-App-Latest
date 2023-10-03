@@ -1,40 +1,80 @@
 package com.example.vpnview
 
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import androidx.fragment.app.Fragment
+import android.view.View
+import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.findNavController
 import com.example.vpnview.databinding.ActivityMainBinding
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
-    private lateinit var binding:ActivityMainBinding
+    private lateinit var binding: ActivityMainBinding
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        binding=ActivityMainBinding.inflate(layoutInflater)
+        binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        val bottomnav=binding.bottomNavigationView
-        bottomnav.setOnNavigationItemSelectedListener ( navListener )
-        supportFragmentManager.beginTransaction().replace(R.id.fragmentContainer, HomeFragment()).commit()
+
+        initView()
+
+        val bottomnav = binding.bottomNavigationView
+        bottomnav.setOnNavigationItemSelectedListener(navListener)
 
     }
-    private val navListener = BottomNavigationView.OnNavigationItemSelectedListener { item ->
-        lateinit var selectedFragment: Fragment
-        when (item.itemId) {
-            R.id.home -> {
-                selectedFragment = HomeFragment()
-            }
-            R.id.settings -> {
-                selectedFragment = SettingsFragment()
-            }
-            R.id.location -> {
-                selectedFragment = HomeFragment()
-            }
-            R.id.support->{
-                selectedFragment=SupportFragment()
+
+    private fun initView() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                findNavController(R.id.fragmentContainerView).currentBackStack.collectLatest { list ->
+                    if (list.last().destination.id == R.id.homeFragment) {
+                        bottomUIController(true)
+                    } else if (list.last().destination.id == R.id.splash) {
+                        bottomUIController(false)
+                    } else if (list.last().destination.id == R.id.diagonisticFragment) {
+                        bottomUIController(true)
+                    } else if (list.last().destination.id == R.id.notificationFragment) {
+                        bottomUIController(false)
+                    }
+                }
             }
         }
-        supportFragmentManager.beginTransaction().replace(R.id.fragmentContainer, selectedFragment).commit()
+    }
+
+    private fun bottomUIController(boolean: Boolean) {
+        if (boolean) {
+            binding.bottomNavigationView.visibility = View.VISIBLE
+
+        } else {
+            binding.bottomNavigationView.visibility = View.GONE
+
+        }
+
+    }
+
+    private val navListener = BottomNavigationView.OnNavigationItemSelectedListener { item ->
+        when (item.itemId) {
+            R.id.home -> {
+                findNavController(R.id.fragmentContainerView).navigate(R.id.homeFragment)
+
+            }
+
+            R.id.settings -> {
+                findNavController(R.id.fragmentContainerView).navigate(R.id.settingsFragment)
+            }
+
+            R.id.location -> {
+                findNavController(R.id.fragmentContainerView).navigate(R.id.serverlistFragment)
+            }
+
+            R.id.support -> {
+                findNavController(R.id.fragmentContainerView).navigate(R.id.supportFragment)
+            }
+        }
         true
     }
 }

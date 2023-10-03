@@ -1,4 +1,4 @@
-package com.example.vpnview
+package com.example.vpnview.settings
 
 import androidx.lifecycle.ViewModel
 

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_marginVertical="20dp"
+    android:layout_marginHorizontal="20dp"
+    tools:context=".server.CitelistitemFragment">
+<ImageView
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+android:id="@+id/flagitem"
+    app:layout_constraintStart_toStartOf="parent"
+    android:src="@drawable/flags"
+    app:layout_constraintTop_toTopOf="@id/citynamelist"
+    app:layout_constraintBottom_toBottomOf="@id/citynamelist"
+    android:layout_marginHorizontal="10dp"
+
+    />
+<TextView
+    android:id="@+id/citynamelist"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    app:layout_constraintStart_toEndOf="@id/flagitem"
+    app:layout_constraintTop_toTopOf="parent"
+    android:text="Sydney -1"
+    android:layout_marginHorizontal="20dp"
+    android:fontFamily="@font/inter_semibold"
+    android:textColor="@color/distextcolor"
+    android:textSize="17sp"
+
+    />
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="@id/citynamelist"
+        app:layout_constraintBottom_toBottomOf="@id/citynamelist"
+        app:layout_constraintEnd_toStartOf="@id/citylistradio"
+        android:src="@drawable/star1"
+        android:layout_marginRight="10dp"
+
+        />
+    <RadioButton
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:theme="@style/radioButton"
+        android:id="@+id/citylistradio"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/citynamelist"
+        app:layout_constraintBottom_toBottomOf="@id/citynamelist"
+        />
+</androidx.constraintlayout.widget.ConstraintLayout>

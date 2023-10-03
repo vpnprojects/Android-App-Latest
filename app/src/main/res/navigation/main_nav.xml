@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main_nav"
+    app:startDestination="@id/splash">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.vpnview.Home.HomeFragment"
+        android:label="fragment_home"
+        tools:layout="@layout/fragment_home" />
+
+    <fragment
+        android:id="@+id/splash"
+        android:name="com.example.vpnview.Splash.SplashFragment"
+        android:label="fragment_splash"
+        tools:layout="@layout/fragment_splash" />
+    <fragment
+        android:id="@+id/notificationFragment"
+        android:name="com.example.vpnview.Home.NotificationFragment"
+        android:label="fragment_notification"
+        tools:layout="@layout/fragment_notification" />
+    <fragment
+        android:id="@+id/diagonisticFragment"
+        android:name="com.example.vpnview.settings.DiagonisticFragment"
+        android:label="fragment_diagonistic"
+        tools:layout="@layout/fragment_diagonistic" />
+    <fragment
+        android:id="@+id/supportFragment"
+        android:name="com.example.vpnview.support.SupportFragment"
+        android:label="fragment_support"
+        tools:layout="@layout/fragment_support" />
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.example.vpnview.settings.SettingsFragment"
+        android:label="fragment_settings"
+        tools:layout="@layout/fragment_settings">
+
+        <action
+            android:id="@+id/action_optionsFragment_to_diagFragment"
+            app:destination="@id/diagonisticFragment"
+
+            />
+    </fragment>
+    <fragment
+        android:id="@+id/pricingFragment"
+        android:name="com.example.vpnview.settings.PricingFragment"
+        android:label="fragment_pricing"
+        tools:layout="@layout/fragment_pricing" />
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.vpnview.LogIn.LoginFragment"
+        android:label="LoginFragment" />
+    <fragment
+        android:id="@+id/protocolsFragment"
+        android:name="com.example.vpnview.settings.ProtocolsFragment"
+        android:label="fragment_protocols"
+        tools:layout="@layout/fragment_protocols" />
+    <fragment
+        android:id="@+id/serverlistFragment"
+        android:name="com.example.vpnview.server.ServerlistFragment"
+        android:label="fragment_serverlist"
+        tools:layout="@layout/fragment_serverlist" />
+    <fragment
+        android:id="@+id/citelistitemFragment"
+        android:name="com.example.vpnview.server.CitelistitemFragment"
+        android:label="fragment_citelistitem"
+        tools:layout="@layout/fragment_citelistitem" />
+
+
+</navigation>

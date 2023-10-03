@@ -1,7 +1,7 @@
-package com.example.vpnview
+package com.example.vpnview.settings
 
 import androidx.lifecycle.ViewModel
 
-class HomeViewModel : ViewModel() {
+class PricingViewModel : ViewModel() {
     // TODO: Implement the ViewModel
 }
