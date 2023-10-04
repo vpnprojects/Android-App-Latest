@@ -1,6 +1,8 @@
 package com.example.vpnview
 
 import android.app.Application
+import android.app.NotificationManager
+import android.content.Context
 import com.gentlebreeze.http.api.MirrorsConfiguration
 import com.gentlebreeze.vpn.sdk.IVpnSdk
 import com.gentlebreeze.vpn.sdk.VpnSdk
@@ -39,7 +41,20 @@ class ViewVpnApplication:Application() {
 
 
     }
+     fun disconnect(context: Context) {
 
+        val notificationManager = context
+            .getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+
+        notificationManager.cancel("VpnNotifications", 1001)
+
+        vpnSdk?.disconnect()
+            ?.subscribe({ aBoolean ->
+                // Disconnected from Receiver
+            }) { throwable ->
+                // Failed to disconnect
+            }
+    }
     companion object {
         var vpnSdk: IVpnSdk? = null
     }

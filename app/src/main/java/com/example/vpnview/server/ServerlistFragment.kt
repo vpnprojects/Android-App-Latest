@@ -44,15 +44,19 @@ class ServerlistFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        initViewClick()
+
+    }
+
+    private fun initViewClick() {
         binding.citycons.setOnClickListener {
             binding.regionsRecyclerView.visibility = View.VISIBLE
-binding.serverRecyclerView.visibility=View.GONE
+            binding.serverRecyclerView.visibility=View.GONE
             getVpnPopCallback()
         }
         binding.countrycons.setOnClickListener {
             binding.regionsRecyclerView.visibility = View.GONE
             binding.serverRecyclerView.visibility=View.GONE
-//            getVpnServerCallback()
         }
     }
 
@@ -81,7 +85,8 @@ binding.serverRecyclerView.visibility=View.GONE
                 toRecyclerList.add(tempItem)
             }
             dataList = vpnPopsList
-
+            val countrygroup=vpnPopsList.groupBy { it.countryCode }
+Log.e("group","${countrygroup}")
             adapter.itemlist = toRecyclerList ?: listOf()
             adapter.notifyDataSetChanged()                // Manipulate vpnPop List like set it into a Recycler View Adapter
             Log.e("sdfsdfsf", "{$vpnPopsList}")

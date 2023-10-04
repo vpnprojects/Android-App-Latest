@@ -19,7 +19,8 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.VpnView"
         android:name="com.example.vpnview.ViewVpnApplication"
-
+        android:extractNativeLibs="true"
+        tools:replace="android:extractNativeLibs"
         tools:targetApi="31">
 
         <activity

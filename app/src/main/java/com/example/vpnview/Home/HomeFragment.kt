@@ -19,13 +19,16 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
 import androidx.navigation.fragment.findNavController
 import com.example.vpnview.R
+import com.example.vpnview.R.color.warngreen
 import com.example.vpnview.ViewVpnApplication
 import com.example.vpnview.data.VpnConnectionReceiver
 import com.example.vpnview.data.VpnPopCustom
 import com.example.vpnview.databinding.FragmentHomeBinding
 import com.gentlebreeze.vpn.db.sqlite.BuildConfig
+import com.gentlebreeze.vpn.sdk.callback.ICallback
 import com.gentlebreeze.vpn.sdk.model.VpnConnectionConfiguration
 import com.gentlebreeze.vpn.sdk.model.VpnConnectionProtocolOptions
 import com.gentlebreeze.vpn.sdk.model.VpnNotification
@@ -33,10 +36,13 @@ import com.gentlebreeze.vpn.sdk.model.VpnPop
 import com.gentlebreeze.vpn.sdk.model.VpnPortOptions
 import com.gentlebreeze.vpn.sdk.model.VpnProtocolOptions
 import com.gentlebreeze.vpn.sdk.model.VpnServer
+import com.gentlebreeze.vpn.sdk.model.VpnState
 import timber.log.Timber
 
 class HomeFragment : Fragment() {
 private lateinit var binding:FragmentHomeBinding
+    var callbackState: ICallback<VpnState>? = null
+    var isconnected:Boolean=false
 
 
 //    val appContext=requireContext().applicationContext
@@ -53,15 +59,17 @@ private lateinit var binding:FragmentHomeBinding
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
         initClick()
         initView()
+
     }
 
     private fun initClick() {
 binding.disconnectedStateLayout.connectbutton.setOnClickListener {
     try {
         if (ViewVpnApplication.vpnSdk?.isVpnServicePrepared() == true) {
-createNotificationChannel(requireContext(),"VpnNotificationChannel","VPN Notifications","VPN Notifications")
+createNotificationChannel(requireContext(),"1001","VPN Notifications","VPN Notifications")
             val notification = VpnNotification(
                 baseConnectionNotification.build(), 1)
 
@@ -70,7 +78,6 @@ createNotificationChannel(requireContext(),"VpnNotificationChannel","VPN Notific
             val sharedPreferences = requireContext().getSharedPreferences("userinfo", Context.MODE_PRIVATE)
 
             // Write data to SharedPreferences
-            val editor = sharedPreferences.edit()
 
             val name = sharedPreferences.getString("name", "")
             val city = sharedPreferences.getString("city", "")
@@ -91,19 +98,45 @@ createNotificationChannel(requireContext(),"VpnNotificationChannel","VPN Notific
                  serverCount,
             )
 
-            ViewVpnApplication.vpnSdk?.connect(
-                tempItem ,
-                notification,
-                notificationVpnRevoked,
-                vpnConnectionConfiguration
-            )?.subscribe({
-                // Check the current connection information
-                val connectionInfo = ViewVpnApplication.vpnSdk!!.getConnectionInfo()
+           if(isconnected==false) {
+                ViewVpnApplication.vpnSdk?.connect(
+                    tempItem,
+                    notification,
+                    notificationVpnRevoked,
+                    vpnConnectionConfiguration
+                )?.subscribe({
+                    // Check the current connection information
+                    val connectionInfo = ViewVpnApplication.vpnSdk!!.getConnectionInfo()
+                    val connectedstate = ViewVpnApplication.vpnSdk?.getConnectionState()
 
-                Timber.i("Server IP Address: ${connectionInfo.ipAddress}")
-            }, { throwable->
-Log.e("connect problem","not connected")
-            })
+                    /*   CONNECTED: 0
+               CONNECTING: 1
+               DISCONNECTED: 2
+               DISCONNECTED_ERROR: 3*/
+                    Log.e("state", "${connectedstate}")
+                    if (connectedstate == 0) {
+                        isconnected=true
+
+                    }
+                    Timber.i("Server IP Address: ${connectionInfo.ipAddress}")
+                }, { throwable ->
+                    Log.e("connect problem", "not connected")
+                })
+            }
+            else if(isconnected){
+
+                ViewVpnApplication.vpnSdk?.disconnect()?.subscribe({
+                    isconnected=false
+                }
+
+
+                ){
+                    throwable ->
+                    Log.e("connect problem", "not disconnected")
+
+                }
+           }
+
 
         } else {
             ViewVpnApplication.vpnSdk?.prepareVpnService(this)
@@ -118,6 +151,19 @@ Log.e("connect problem","not connected")
 
     private fun initView() {
         binding.disconnectedStateLayout.root.visibility=View.VISIBLE
+        val sharedPreferences = requireContext().getSharedPreferences("userinfo", Context.MODE_PRIVATE)
+
+        // Write data to SharedPreferences
+
+        val name = sharedPreferences.getString("name", "")
+        val city = sharedPreferences.getString("city", "")
+        val country = sharedPreferences.getString("country", "")
+        val countryCode = sharedPreferences.getString("countryCode", "")
+        val latitude = sharedPreferences.getFloat("latitude", 0.0F)
+        val  longitude= sharedPreferences.getFloat("longitude", 0.0F)
+        val  serverCount= sharedPreferences.getInt("serverCount", 0)
+        binding.disconnectedStateLayout.countryname.text=country
+binding.disconnectedStateLayout.cityinfo.text=city
         binding.disconnectedStateLayout.notification.setOnClickListener {
             findNavController().navigate(
                 R.id.notificationFragment
@@ -131,12 +177,13 @@ Log.e("connect problem","not connected")
                 requireContext().resources, R.drawable.locationic)
 
             return NotificationCompat.Builder(requireContext(),
-                "VpnNotificationChannel")
+                "1001")
                 .setLocalOnly(false)
                 .setOngoing(true)
                 .setSmallIcon(R.drawable.notification)
                 .setLargeIcon(bitmapIconLarge)
                 .setVisibility(NotificationCompat.VISIBILITY_SECRET)
+                .setContentText("Connected")
                 .setContentIntent(pendingOpenAppIntent)
                 .setUsesChronometer(true)
                 .setShowWhen(true)
@@ -149,7 +196,7 @@ Log.e("connect problem","not connected")
                 requireContext().resources, R.drawable.locationic)
 
             return NotificationCompat.Builder(requireContext(),
-                "VpnNotificationChannel")
+                "1001")
                 .setSmallIcon(R.drawable.notification)
                 .setLargeIcon(bitmapIconLarge)
                 .setContentTitle("VPN Revoked")
@@ -162,8 +209,6 @@ Log.e("connect problem","not connected")
                 ViewVpnApplication.vpnSdk!!.getAuthInfo()
             val sharedPreferences = requireContext().getSharedPreferences("userinfo", Context.MODE_PRIVATE)
 
-            // Write data to SharedPreferences
-            val editor = sharedPreferences.edit()
 
             val username = vpnAuthUsername ?:sharedPreferences.getString("username","")
             val password = vpnAuthPassword ?: sharedPreferences.getString("password","")
@@ -207,6 +252,42 @@ Log.e("connect problem","not connected")
             }
 
         }
+
+    override fun onResume() {
+        super.onResume()
+        callbackState = registerVpnStateListener()
+    }
+
+    private fun registerVpnStateListener(): ICallback<VpnState>? =
+        ViewVpnApplication.vpnSdk?.listenToConnectState()?.subscribe(
+            {vpnState ->
+             when(vpnState.connectionState){
+                 VpnState.CONNECTED->
+                 {
+
+                     binding.disconnectedStateLayout.locationpinimage.setImageResource(R.drawable.locationglow)
+                     binding.disconnectedStateLayout.connectbutton.setBackgroundResource(R.drawable.connectedbutton)
+                     binding.disconnectedStateLayout.connectext.text="Disconnect"
+                     binding.disconnectedStateLayout.disconnectedText.setTextColor(ContextCompat.getColor(requireContext(), R.color.warngreen))
+                     binding.disconnectedStateLayout.disconnectedText.text="Connected"
+                 }
+                 VpnState.DISCONNECTED->{
+                     binding.disconnectedStateLayout.locationpinimage.setImageResource(R.drawable.location_pin)
+
+                     binding.disconnectedStateLayout.connectbutton.setBackgroundResource(R.drawable.loginbutton)
+                     binding.disconnectedStateLayout.connectext.text="Connect"
+                     binding.disconnectedStateLayout.disconnectedText.setTextColor(ContextCompat.getColor(requireContext(), R.color.red))
+                     binding.disconnectedStateLayout.disconnectedText.text="Not Connected"
+                 }
+
+             }
+            }
+        ){
+            throwable ->
+            throwable.printStackTrace()
+Log.e("error in ui change","error in ui change")
+        }
+
     fun createNotificationChannel(context: Context, channelId: String, channelName: String, channelDescription: String) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel("1001", channelName, NotificationManager.IMPORTANCE_DEFAULT)

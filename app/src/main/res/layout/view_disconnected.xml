@@ -154,6 +154,7 @@ android:layout_marginTop="5dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Connect"
+            android:id="@+id/connectext"
             android:textSize="16sp"
             android:textColor="#202526"
             android:fontFamily="@font/inter_bold"
@@ -185,19 +186,21 @@ android:layout_marginTop="5dp"
             app:layout_constraintBottom_toBottomOf="@id/cityinfo"
 
             />
+
         <TextView
+            android:id="@+id/countryname"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:layout_constraintStart_toEndOf="@id/flag"
-            app:layout_constraintTop_toTopOf="parent"
-            android:textColor="@color/distextcolor"
+            android:layout_marginStart="8dp"
             android:fontFamily="@font/inter_semibold"
             android:text="United State"
-            android:layout_marginLeft="10dp"
-            android:id="@+id/countryname"
+            android:textColor="@color/distextcolor"
             android:textSize="15sp"
+            app:layout_constraintStart_toEndOf="@id/flag"
 
-            />
+
+            app:layout_constraintTop_toTopOf="parent" />
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -207,9 +210,22 @@ android:layout_marginTop="5dp"
             android:textColor="@color/grey"
             android:layout_marginTop="7dp"
             android:fontFamily="@font/inter_semibold"
-            android:text="California, server- 109"
+            android:text="California"
             android:layout_marginLeft="10dp"
             android:id="@+id/cityinfo"
+            />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toEndOf="@id/cityinfo"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/countryname"
+            android:textColor="@color/grey"
+            android:layout_marginTop="7dp"
+            android:fontFamily="@font/inter_semibold"
+            android:text=", server- 109"
+            android:layout_marginLeft="5dp"
+            android:id="@+id/servercount"
             />
         <ImageView
             android:layout_width="wrap_content"
