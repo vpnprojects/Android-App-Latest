@@ -15,7 +15,10 @@
         android:id="@+id/splash"
         android:name="com.example.vpnview.Splash.SplashFragment"
         android:label="fragment_splash"
-        tools:layout="@layout/fragment_splash" />
+        tools:layout="@layout/fragment_splash" >
+
+
+    </fragment>
     <fragment
         android:id="@+id/notificationFragment"
         android:name="com.example.vpnview.Home.NotificationFragment"

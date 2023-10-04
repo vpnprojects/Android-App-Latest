@@ -36,6 +36,7 @@ private lateinit var binding: FragmentPricingBinding
         super.onViewCreated(view, savedInstanceState)
         binding.backbuttonnpricing.setOnClickListener {
             findNavController().navigate(R.id.settingsFragment)
+findNavController().popBackStack()
         }
     }
 

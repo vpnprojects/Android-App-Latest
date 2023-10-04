@@ -168,6 +168,7 @@ binding.disconnectedStateLayout.cityinfo.text=city
             findNavController().navigate(
                 R.id.notificationFragment
             )
+
         }
     }
 

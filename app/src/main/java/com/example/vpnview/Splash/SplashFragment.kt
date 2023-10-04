@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.example.vpnview.R
+import com.example.vpnview.ViewVpnApplication
 import com.example.vpnview.databinding.FragmentSplashBinding
 
 class SplashFragment : Fragment() {
@@ -30,7 +31,13 @@ class SplashFragment : Fragment() {
 //
 //        }
         handle.postDelayed({
-            findNavController().navigate(R.id.loginFragment)
+            if (ViewVpnApplication.vpnSdk?.isUserLoggedIn()==true){
+                findNavController().navigate(R.id.homeFragment)
+
+            }
+            else {
+                findNavController().navigate(R.id.loginFragment)
+            }
 
         }, 2000)
     }

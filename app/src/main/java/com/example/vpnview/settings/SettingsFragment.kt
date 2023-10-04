@@ -44,15 +44,20 @@ class SettingsFragment : Fragment() {
     private fun initClickListener() {
         binding.diagonisticconstraint.setOnClickListener {
             findNavController().navigate(R.id.diagonisticFragment)
+
         }
         binding.protocolconstraint.setOnClickListener {
             findNavController().navigate(R.id.protocolsFragment)
+        }
+        binding.changeplanbutton.setOnClickListener {
+            findNavController().navigate(R.id.pricingFragment)
         }
         binding.logoutconstraint.setOnClickListener {
             ViewVpnApplication.vpnSdk?.logout()
                 ?.subscribe({ unit ->
                     // Handle any action after a successful log out
                     findNavController().navigate(R.id.loginFragment)
+
                 }) { throwable ->
                     // Handle and manipulate errors in here
                     throwable.printStackTrace()

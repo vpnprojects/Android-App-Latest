@@ -7,6 +7,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.navigation.findNavController
 import androidx.navigation.fragment.findNavController
 import com.example.vpnview.R
 import com.example.vpnview.ViewVpnApplication
@@ -44,7 +45,8 @@ private lateinit var binding:FragmentProtocolsBinding
         binding.backbuttonnprotocol
             .setOnClickListener {
             findNavController().navigate(R.id.settingsFragment)
-        }
+
+            }
 //        getVpnPopCallback()
     }
     fun getVpnPopCallback(): ICallback<List<VpnPop>>? {

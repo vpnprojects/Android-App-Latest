@@ -36,6 +36,7 @@ private lateinit var binding:FragmentNotificationBinding
         super.onViewCreated(view, savedInstanceState)
         binding.backbuttonnotification.setOnClickListener {
             findNavController().navigate(R.id.homeFragment)
+
         }
 
     }

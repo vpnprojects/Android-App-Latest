@@ -7,6 +7,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.findNavController
+import androidx.navigation.fragment.findNavController
 import com.example.vpnview.databinding.ActivityMainBinding
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import kotlinx.coroutines.flow.collectLatest
@@ -60,6 +61,7 @@ class MainActivity : AppCompatActivity() {
         when (item.itemId) {
             R.id.home -> {
                 findNavController(R.id.fragmentContainerView).navigate(R.id.homeFragment)
+
 
             }
 
