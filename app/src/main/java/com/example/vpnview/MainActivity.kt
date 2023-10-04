@@ -57,6 +57,8 @@ class MainActivity : AppCompatActivity() {
 
     }
 
+
+
     private val navListener = BottomNavigationView.OnNavigationItemSelectedListener { item ->
         when (item.itemId) {
             R.id.home -> {
