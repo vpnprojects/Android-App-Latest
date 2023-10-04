@@ -13,6 +13,7 @@ import com.example.vpnview.data.VpnPopCustom
 import com.example.vpnview.databinding.FragmentServerlistBinding
 import com.gentlebreeze.vpn.sdk.callback.ICallback
 import com.gentlebreeze.vpn.sdk.model.VpnPop
+import com.gentlebreeze.vpn.sdk.model.VpnServer
 import com.gentlebreeze.vpn.sdk.sort.SortOrder
 import com.gentlebreeze.vpn.sdk.sort.SortPop
 import com.gentlebreeze.vpn.sdk.sort.SortPopOption
@@ -45,11 +46,13 @@ class ServerlistFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         binding.citycons.setOnClickListener {
             binding.regionsRecyclerView.visibility = View.VISIBLE
-
+binding.serverRecyclerView.visibility=View.GONE
             getVpnPopCallback()
         }
         binding.countrycons.setOnClickListener {
             binding.regionsRecyclerView.visibility = View.GONE
+            binding.serverRecyclerView.visibility=View.GONE
+//            getVpnServerCallback()
         }
     }
 
@@ -72,6 +75,7 @@ class ServerlistFragment : Fragment() {
                     countryCode = item.countryCode,
                     latitude = item.latitude,
                     longitude = item.longitude,
+                    servercount = item.serverCount,
                     isFav = false
                 )
                 toRecyclerList.add(tempItem)
@@ -86,5 +90,6 @@ class ServerlistFragment : Fragment() {
             // Handle any error scenario in here
         }?.subscribe()
     }
+
 
 }

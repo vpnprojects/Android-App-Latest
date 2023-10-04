@@ -39,6 +39,7 @@ android:id="@+id/flagitem"
         app:layout_constraintEnd_toStartOf="@id/citylistradio"
         android:src="@drawable/star1"
         android:layout_marginRight="10dp"
+        android:id="@+id/favbutton"
 
         />
     <RadioButton

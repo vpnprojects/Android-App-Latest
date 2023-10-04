@@ -1,5 +1,7 @@
 package com.example.vpnview.LogIn
 
+import android.content.Context
+import android.content.SharedPreferences
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -10,16 +12,13 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import com.example.vpnview.R
 import com.example.vpnview.ViewVpnApplication
+import com.example.vpnview.data.UserCredentials
 import com.example.vpnview.databinding.FragmentLoginBinding
 import com.gentlebreeze.http.api.NetworkUnavailableException
 import com.gentlebreeze.vpn.http.api.error.LoginErrorThrowable
 
 class LoginFragment : Fragment() {
     private lateinit var binding: FragmentLoginBinding
-
-    companion object {
-        fun newInstance() = LoginFragment()
-    }
 
     private lateinit var viewModel: LoginViewModel
 
@@ -31,15 +30,17 @@ class LoginFragment : Fragment() {
         return binding.root
     }
 
-    override fun onActivityCreated(savedInstanceState: Bundle?) {
-        super.onActivityCreated(savedInstanceState)
-        viewModel = ViewModelProvider(this).get(LoginViewModel::class.java)
-        // TODO: Use the ViewModel
-    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        Log.e("enter", "enter view")
+
         binding.loginbutton.setOnClickListener {
+            val sharedPreferences = requireContext().getSharedPreferences("userinfo", Context.MODE_PRIVATE)
+
+            // Write data to SharedPreferences
+            val editor = sharedPreferences.edit()
+           // Save the changes
 
             Log.e("enter", "enter button")
 
@@ -47,12 +48,17 @@ class LoginFragment : Fragment() {
                 binding.emailET.text.toString(), binding.passwordedit.text.toString()
             )
                 ?.subscribe({ (accessToken, refreshToken, accountType, accountStatus, accessExpireEpoch, subEndEpoch, email) ->
-
+                    editor.putString("username", binding.emailET.text.toString())
+                    editor.putString("password", binding.passwordedit.text.toString())
+                    editor.apply()
                     // Save any preferences or check any LoginResponse object properties in here
 
                     Log.e("sdfsdfsf", "logged in")
                     // Send the user to another activity in here
-                    findNavController().navigate(R.id.homeFragment)
+                    requireActivity().runOnUiThread{
+                        findNavController().navigate(R.id.homeFragment)
+
+                    }
                 })
                 { throwable ->
                     if (throwable is NetworkUnavailableException) {

@@ -31,13 +31,13 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-<!--        <receiver-->
-<!--            android:name="."-->
-<!--            android:exported="false">-->
-<!--            <intent-filter>-->
-<!--                <action android:name="com.myapp.action.DISCONNECT" />-->
-<!--            </intent-filter>-->
-<!--        </receiver>-->
+        <receiver
+            android:name=".data.VpnConnectionReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.myapp.action.DISCONNECT" />
+            </intent-filter>
+        </receiver>
     </application>
 
 </manifest>

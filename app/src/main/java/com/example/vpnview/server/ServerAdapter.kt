@@ -28,12 +28,29 @@ return ViewHolder(view)
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
 
+        val sharedPreferences = context.getSharedPreferences("userinfo", Context.MODE_PRIVATE)
 
+        // Write data to SharedPreferences
+        val editor = sharedPreferences.edit()
         val itemview=itemlist[position]
 //        bindImageFromUrl(holder.imageView,itemview.f)
         holder.city.text=itemview.city
         countrycode=itemview.countryCode
         holder.image.setImageDrawable(ContextCompat.getDrawable(context,getImage(countrycode)))
+        holder.fav.setOnClickListener {
+            editor.putString("name", itemview.name)
+            editor.putString("city", itemview.city)
+
+            editor.putString("country", itemview.country)
+            editor.putString("countryCode", itemview.countryCode)
+            editor.putFloat("latitude", itemview.latitude.toFloat())
+
+            editor.putFloat("longitude", itemview.longitude.toFloat())
+            editor.putInt("serverCount", itemview.servercount)
+
+
+            editor.apply()
+        }
         if(itemview.isFav){
 
         }
@@ -43,6 +60,7 @@ return ViewHolder(view)
     class ViewHolder(ItemView: View) : RecyclerView.ViewHolder(ItemView) {
         val city: TextView = itemView.findViewById(R.id.citynamelist)
         val image:ImageView=itemView.findViewById(R.id.flagitem)
+        val fav:ImageView=itemView.findViewById(R.id.favbutton)
     }
     override fun getItemCount(): Int {
         return itemlist.size

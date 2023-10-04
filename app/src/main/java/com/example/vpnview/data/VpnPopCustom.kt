@@ -8,5 +8,6 @@ data class VpnPopCustom(
     val countryCode: String,
     val latitude: Double,
     val longitude: Double,
+    val servercount:Int,
     var isFav: Boolean = false
 )
