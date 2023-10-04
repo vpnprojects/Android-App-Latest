@@ -7,7 +7,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.findNavController
-import androidx.navigation.fragment.findNavController
 import com.example.vpnview.databinding.ActivityMainBinding
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import kotlinx.coroutines.flow.collectLatest
@@ -46,6 +45,19 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    override fun onBackPressed() {
+        super.onBackPressed()
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                findNavController(R.id.fragmentContainerView).currentBackStack.collectLatest { list ->
+                    if (list.last().destination.id == R.id.homeFragment) {
+                        finish()
+                    }
+                }
+            }
+        }
+    }
+
     private fun bottomUIController(boolean: Boolean) {
         if (boolean) {
             binding.bottomNavigationView.visibility = View.VISIBLE
@@ -56,7 +68,6 @@ class MainActivity : AppCompatActivity() {
         }
 
     }
-
 
 
     private val navListener = BottomNavigationView.OnNavigationItemSelectedListener { item ->

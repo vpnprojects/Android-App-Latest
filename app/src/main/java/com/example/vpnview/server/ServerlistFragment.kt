@@ -6,14 +6,12 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.vpnview.ViewVpnApplication
 import com.example.vpnview.data.VpnPopCustom
 import com.example.vpnview.databinding.FragmentServerlistBinding
 import com.gentlebreeze.vpn.sdk.callback.ICallback
 import com.gentlebreeze.vpn.sdk.model.VpnPop
-import com.gentlebreeze.vpn.sdk.model.VpnServer
 import com.gentlebreeze.vpn.sdk.sort.SortOrder
 import com.gentlebreeze.vpn.sdk.sort.SortPop
 import com.gentlebreeze.vpn.sdk.sort.SortPopOption
@@ -23,23 +21,11 @@ class ServerlistFragment : Fragment() {
     private lateinit var adapter: ServerAdapter
     private var dataList: List<VpnPop>? = null
 
-    companion object {
-        fun newInstance() = ServerlistFragment()
-    }
-
-    private lateinit var viewModel: ServerlistViewModel
-
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         binding = FragmentServerlistBinding.inflate(inflater, container, false)
         return binding.root
-    }
-
-    override fun onActivityCreated(savedInstanceState: Bundle?) {
-        super.onActivityCreated(savedInstanceState)
-        viewModel = ViewModelProvider(this).get(ServerlistViewModel::class.java)
-        // TODO: Use the ViewModel
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -51,12 +37,12 @@ class ServerlistFragment : Fragment() {
     private fun initViewClick() {
         binding.citycons.setOnClickListener {
             binding.regionsRecyclerView.visibility = View.VISIBLE
-            binding.serverRecyclerView.visibility=View.GONE
+            binding.serverRecyclerView.visibility = View.GONE
             getVpnPopCallback()
         }
         binding.countrycons.setOnClickListener {
             binding.regionsRecyclerView.visibility = View.GONE
-            binding.serverRecyclerView.visibility=View.GONE
+            binding.serverRecyclerView.visibility = View.GONE
         }
     }
 
@@ -85,9 +71,9 @@ class ServerlistFragment : Fragment() {
                 toRecyclerList.add(tempItem)
             }
             dataList = vpnPopsList
-            val countrygroup=vpnPopsList.groupBy { it.countryCode }
-Log.e("group","${countrygroup}")
-            adapter.itemlist = toRecyclerList ?: listOf()
+            val countrygroup = vpnPopsList.groupBy { it.countryCode }
+            Log.e("group", "${countrygroup}")
+            adapter.itemlist = toRecyclerList
             adapter.notifyDataSetChanged()                // Manipulate vpnPop List like set it into a Recycler View Adapter
             Log.e("sdfsdfsf", "{$vpnPopsList}")
         }?.onError { throwable ->

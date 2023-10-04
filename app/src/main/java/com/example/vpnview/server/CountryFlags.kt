@@ -3,7 +3,7 @@ package com.example.vpnview.server
 import com.example.vpnview.R
 
 class CountryFlags {
-    fun  getImage(countrycode: String?): Int {
+    fun getImage(countrycode: String?): Int {
         return when (countrycode) {
             "004" -> R.drawable.flag_afghanistan
             "008" -> R.drawable.flag_albania

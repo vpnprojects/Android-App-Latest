@@ -10,7 +10,7 @@
 <ImageView
     android:layout_width="30dp"
     android:layout_height="30dp"
-android:id="@+id/flagitem"
+    android:id="@+id/flagitem"
     app:layout_constraintStart_toStartOf="parent"
     android:src="@drawable/flags"
     app:layout_constraintTop_toTopOf="@id/citynamelist"

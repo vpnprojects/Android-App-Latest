@@ -1,18 +1,15 @@
 package com.example.vpnview.LogIn
 
 import android.content.Context
-import android.content.SharedPreferences
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import com.example.vpnview.R
 import com.example.vpnview.ViewVpnApplication
-import com.example.vpnview.data.UserCredentials
 import com.example.vpnview.databinding.FragmentLoginBinding
 import com.gentlebreeze.http.api.NetworkUnavailableException
 import com.gentlebreeze.vpn.http.api.error.LoginErrorThrowable
@@ -25,7 +22,7 @@ class LoginFragment : Fragment() {
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         binding = FragmentLoginBinding.inflate(inflater, container, false)
         return binding.root
     }
@@ -36,11 +33,12 @@ class LoginFragment : Fragment() {
         Log.e("enter", "enter view")
 
         binding.loginbutton.setOnClickListener {
-            val sharedPreferences = requireContext().getSharedPreferences("userinfo", Context.MODE_PRIVATE)
+            val sharedPreferences =
+                requireContext().getSharedPreferences("userinfo", Context.MODE_PRIVATE)
 
             // Write data to SharedPreferences
             val editor = sharedPreferences.edit()
-           // Save the changes
+            // Save the changes
 
             Log.e("enter", "enter button")
 
@@ -55,7 +53,7 @@ class LoginFragment : Fragment() {
 
                     Log.e("sdfsdfsf", "logged in")
                     // Send the user to another activity in here
-                    requireActivity().runOnUiThread{
+                    requireActivity().runOnUiThread {
                         findNavController().navigate(R.id.homeFragment)
 
                     }

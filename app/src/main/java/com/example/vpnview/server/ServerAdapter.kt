@@ -12,18 +12,20 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.example.vpnview.R
 import com.example.vpnview.data.VpnPopCustom
-import com.gentlebreeze.vpn.sdk.model.VpnPop
 
-class ServerAdapter(var itemlist:List<VpnPopCustom>, context: Context): RecyclerView.Adapter<ServerAdapter.ViewHolder>() {
- var countrycode: String? = null
-lateinit var context:Context
+class ServerAdapter(var itemlist: List<VpnPopCustom>, context: Context) :
+    RecyclerView.Adapter<ServerAdapter.ViewHolder>() {
+    var countrycode: String? = null
+    lateinit var context: Context
+
     init {
         this.context = context
     }
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ServerAdapter.ViewHolder {
-val view=LayoutInflater.from(parent.context)
-    .inflate(R.layout.fragment_citelistitem, parent, false)
-return ViewHolder(view)
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+        val view = LayoutInflater.from(parent.context)
+            .inflate(R.layout.fragment_citelistitem, parent, false)
+        return ViewHolder(view)
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
@@ -32,11 +34,11 @@ return ViewHolder(view)
 
         // Write data to SharedPreferences
         val editor = sharedPreferences.edit()
-        val itemview=itemlist[position]
+        val itemview = itemlist[position]
 //        bindImageFromUrl(holder.imageView,itemview.f)
-        holder.city.text=itemview.city
-        countrycode=itemview.countryCode
-        holder.image.setImageDrawable(ContextCompat.getDrawable(context,getImage(countrycode)))
+        holder.city.text = itemview.city
+        countrycode = itemview.countryCode
+        holder.image.setImageDrawable(ContextCompat.getDrawable(context, getImage(countrycode)))
         holder.fav.setOnClickListener {
             editor.putString("name", itemview.name)
             editor.putString("city", itemview.city)
@@ -51,7 +53,7 @@ return ViewHolder(view)
 
             editor.apply()
         }
-        if(itemview.isFav){
+        if (itemview.isFav) {
 
         }
     }
@@ -59,13 +61,15 @@ return ViewHolder(view)
     // Holds the views for adding it to image and text
     class ViewHolder(ItemView: View) : RecyclerView.ViewHolder(ItemView) {
         val city: TextView = itemView.findViewById(R.id.citynamelist)
-        val image:ImageView=itemView.findViewById(R.id.flagitem)
-        val fav:ImageView=itemView.findViewById(R.id.favbutton)
+        val image: ImageView = itemView.findViewById(R.id.flagitem)
+        val fav: ImageView = itemView.findViewById(R.id.favbutton)
     }
+
     override fun getItemCount(): Int {
         return itemlist.size
     }
-    fun  getImage(countrycode: String?): Int {
+
+    fun getImage(countrycode: String?): Int {
         return when (countrycode) {
             "004" -> R.drawable.flag_afghanistan
             "008" -> R.drawable.flag_albania
@@ -291,6 +295,7 @@ return ViewHolder(view)
         }
 
     }
+
     private fun bindImageFromUrl(
         view: ImageView,
         imageUrl: String?,

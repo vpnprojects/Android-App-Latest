@@ -21,7 +21,7 @@ class SplashFragment : Fragment() {
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         return FragmentSplashBinding.inflate(layoutInflater).also { binding = it }.root
     }
 
@@ -31,11 +31,10 @@ class SplashFragment : Fragment() {
 //
 //        }
         handle.postDelayed({
-            if (ViewVpnApplication.vpnSdk?.isUserLoggedIn()==true){
+            if (ViewVpnApplication.vpnSdk?.isUserLoggedIn() == true) {
                 findNavController().navigate(R.id.homeFragment)
 
-            }
-            else {
+            } else {
                 findNavController().navigate(R.id.loginFragment)
             }
 

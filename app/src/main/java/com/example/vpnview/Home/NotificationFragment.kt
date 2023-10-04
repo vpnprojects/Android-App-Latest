@@ -1,18 +1,18 @@
 package com.example.vpnview.Home
 
-import androidx.lifecycle.ViewModelProvider
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import com.example.vpnview.R
-import com.example.vpnview.databinding.FragmentHomeBinding
 import com.example.vpnview.databinding.FragmentNotificationBinding
 
 class NotificationFragment : Fragment() {
-private lateinit var binding:FragmentNotificationBinding
+    private lateinit var binding: FragmentNotificationBinding
+
     companion object {
         fun newInstance() = NotificationFragment()
     }
@@ -22,9 +22,10 @@ private lateinit var binding:FragmentNotificationBinding
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
-        binding= FragmentNotificationBinding.inflate(inflater,container,false)
-        return binding.root    }
+    ): View {
+        binding = FragmentNotificationBinding.inflate(inflater, container, false)
+        return binding.root
+    }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)

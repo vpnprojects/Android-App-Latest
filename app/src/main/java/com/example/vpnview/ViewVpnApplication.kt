@@ -8,7 +8,7 @@ import com.gentlebreeze.vpn.sdk.IVpnSdk
 import com.gentlebreeze.vpn.sdk.VpnSdk
 import com.gentlebreeze.vpn.sdk.config.SdkConfig
 
-class ViewVpnApplication:Application() {
+class ViewVpnApplication : Application() {
     override fun onCreate() {
 
         super.onCreate()
@@ -31,7 +31,7 @@ class ViewVpnApplication:Application() {
                 MirrorsConfiguration(),
                 BuildConfig.IP_GEO,
                 BuildConfig.LOGIN_API,
-              com.gentlebreeze.vpn.sdk.BuildConfig.LOGOUT_API,
+                com.gentlebreeze.vpn.sdk.BuildConfig.LOGOUT_API,
                 BuildConfig.REFRESH_API,
                 BuildConfig.PROTOCOL_LIST_API,
                 BuildConfig.SERVER_LIST_API,
@@ -41,7 +41,8 @@ class ViewVpnApplication:Application() {
 
 
     }
-     fun disconnect(context: Context) {
+
+    fun disconnect(context: Context) {
 
         val notificationManager = context
             .getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
@@ -55,6 +56,7 @@ class ViewVpnApplication:Application() {
                 // Failed to disconnect
             }
     }
+
     companion object {
         var vpnSdk: IVpnSdk? = null
     }
