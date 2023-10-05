@@ -38,7 +38,7 @@ class HomeFragment : Fragment() {
     private lateinit var binding: FragmentHomeBinding
     var callbackState: ICallback<VpnState>? = null
     var isconnected: Boolean = false
-
+    var value:Boolean=false
 
 //    val appContext=requireContext().applicationContext
 
@@ -47,20 +47,20 @@ class HomeFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         binding = FragmentHomeBinding.inflate(inflater, container, false)
+        Log.e("createview","in createview")
         return binding.root
     }
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        Log.e("view create","in view created")
+value=arguments?.getBoolean("connect",false)?:false
+        Log.e("value","{$value}")
 
-        initClick()
-        initView()
+        if(value){
+            Log.e("enter value condition","in value")
 
-    }
-
-    private fun initClick() {
-        binding.disconnectedStateLayout.connectbutton.setOnClickListener {
             try {
                 if (ViewVpnApplication.vpnSdk?.isVpnServicePrepared() == true) {
                     createNotificationChannel(
@@ -110,6 +110,7 @@ class HomeFragment : Fragment() {
                             // Check the current connection information
                             val connectionInfo = ViewVpnApplication.vpnSdk!!.getConnectionInfo()
                             val connectedstate = ViewVpnApplication.vpnSdk?.getConnectionState()
+                            Log.e("in value condition conect","connected")
 
                             /*   CONNECTED: 0
                        CONNECTING: 1
@@ -124,17 +125,6 @@ class HomeFragment : Fragment() {
                         }, { throwable ->
                             Log.e("connect problem", "not connected")
                         })
-                    } else if (isconnected) {
-
-                        ViewVpnApplication.vpnSdk?.disconnect()?.subscribe({
-                            isconnected = false
-                        }
-
-
-                        ) { throwable ->
-                            Log.e("connect problem", "not disconnected")
-
-                        }
                     }
 
 
@@ -145,7 +135,107 @@ class HomeFragment : Fragment() {
                 ex.printStackTrace()
                 Log.e("prepare", "not prepared")
                 // Handle here any error if was impossible to execute prepare vpn
+            }        }
+        initClick()
+        initView()
+
+    }
+
+    private fun initClick() {
+        binding.disconnectedStateLayout.connectbutton.setOnClickListener {
+            Log.e("in connectedbutton","in connected button")
+
+            connectfunc()
+        }
+    }
+    private fun connectfunc(){
+        try {
+            if (ViewVpnApplication.vpnSdk?.isVpnServicePrepared() == true) {
+                createNotificationChannel(
+                    requireContext(),
+                    "1001",
+                    "VPN Notifications",
+                    "VPN Notifications"
+                )
+                val notification = VpnNotification(
+                    baseConnectionNotification.build(), 1
+                )
+
+                val notificationVpnRevoked = VpnNotification(
+                    vpnRevokedNotificationBuilder.build(), 2
+                )
+                val sharedPreferences =
+                    requireContext().getSharedPreferences("userinfo", Context.MODE_PRIVATE)
+
+                // Write data to SharedPreferences
+
+                val name = sharedPreferences.getString("name", "")
+                val city = sharedPreferences.getString("city", "")
+                val country = sharedPreferences.getString("country", "")
+                val countryCode = sharedPreferences.getString("countryCode", "")
+                val latitude = sharedPreferences.getFloat("latitude", 0.0F)
+                val longitude = sharedPreferences.getFloat("longitude", 0.0F)
+                val serverCount = sharedPreferences.getInt("serverCount", 0)
+
+
+                val tempItem = VpnPop(
+                    name!!,
+                    city!!,
+                    country!!,
+                    countryCode!!,
+                    latitude.toDouble(),
+                    longitude.toDouble(),
+                    serverCount,
+                )
+
+                if (isconnected == false) {
+                    ViewVpnApplication.vpnSdk?.connect(
+                        tempItem,
+                        notification,
+                        notificationVpnRevoked,
+                        vpnConnectionConfiguration
+                    )?.subscribe({
+                        // Check the current connection information
+                        val connectionInfo = ViewVpnApplication.vpnSdk!!.getConnectionInfo()
+                        val connectedstate = ViewVpnApplication.vpnSdk?.getConnectionState()
+                        Log.e("in connected button connect","connectd")
+
+                        /*   CONNECTED: 0
+                   CONNECTING: 1
+                   DISCONNECTED: 2
+                   DISCONNECTED_ERROR: 3*/
+                        Log.e("state", "${connectedstate}")
+                        if (connectedstate == 0) {
+                            isconnected = true
+
+                        }
+                        Timber.i("Server IP Address: ${connectionInfo.ipAddress}")
+                    }, { throwable ->
+                        Log.e("connect problem", "not connected")
+                    })
+                } else if (isconnected) {
+
+                    ViewVpnApplication.vpnSdk?.disconnect()?.subscribe({
+                        isconnected = false
+                        Log.e("in connected button disconnect","disconnected")
+
+                    }
+
+
+                    ) { throwable ->
+                        Log.e("connect problem", "not disconnected")
+
+                    }
+                }
+
+
+            } else {
+                ViewVpnApplication.vpnSdk?.prepareVpnService(this)
             }
+        } catch (ex: ActivityNotFoundException) {
+            ex.printStackTrace()
+            Log.e("prepare", "not prepared")
+            // Handle here any error if was impossible to execute prepare vpn
         }
     }
 
@@ -155,10 +245,11 @@ class HomeFragment : Fragment() {
             requireContext().getSharedPreferences("userinfo", Context.MODE_PRIVATE)
 
         // Write data to SharedPreferences
+        Log.e("in init view","in initview")
 
         val name = sharedPreferences.getString("name", "")
-        val city = sharedPreferences.getString("city", "")
-        val country = sharedPreferences.getString("country", "")
+        val city = sharedPreferences.getString("city", "California, server- 109")
+        val country = sharedPreferences.getString("country", "United State")
         val countryCode = sharedPreferences.getString("countryCode", "")
         val latitude = sharedPreferences.getFloat("latitude", 0.0F)
         val longitude = sharedPreferences.getFloat("longitude", 0.0F)
@@ -279,6 +370,7 @@ class HomeFragment : Fragment() {
             { vpnState ->
                 when (vpnState.connectionState) {
                     VpnState.CONNECTED -> {
+                        Log.e("in vpnstate connect","in connected state ui")
 
                         binding.disconnectedStateLayout.locationpinimage.setImageResource(R.drawable.locationglow)
                         binding.disconnectedStateLayout.connectbutton.setBackgroundResource(R.drawable.connectedbutton)
@@ -293,6 +385,8 @@ class HomeFragment : Fragment() {
                     }
 
                     VpnState.DISCONNECTED -> {
+                        Log.e("in disconnedted state","in disconnected state ui")
+
                         binding.disconnectedStateLayout.locationpinimage.setImageResource(R.drawable.location_pin)
 
                         binding.disconnectedStateLayout.connectbutton.setBackgroundResource(R.drawable.loginbutton)

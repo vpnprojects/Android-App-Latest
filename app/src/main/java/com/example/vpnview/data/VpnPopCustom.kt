@@ -1,5 +1,9 @@
 package com.example.vpnview.data
 
+import android.os.Parcelable
+import kotlinx.android.parcel.Parcelize
+
+@Parcelize
 data class VpnPopCustom(
 
     val name: String,
@@ -10,4 +14,4 @@ data class VpnPopCustom(
     val longitude: Double,
     val servercount: Int,
     var isFav: Boolean = false
-)
+): Parcelable

@@ -18,7 +18,7 @@ class LoginFragment : Fragment() {
     private lateinit var binding: FragmentLoginBinding
 
     private lateinit var viewModel: LoginViewModel
-
+var isprogressbarvisible=false
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -41,7 +41,10 @@ class LoginFragment : Fragment() {
             // Save the changes
 
             Log.e("enter", "enter button")
-
+if (isprogressbarvisible==false){
+    binding.progress.visibility=View.VISIBLE
+    isprogressbarvisible=true
+}
             ViewVpnApplication.vpnSdk?.loginWithUsername(
                 binding.emailET.text.toString(), binding.passwordedit.text.toString()
             )
@@ -50,8 +53,13 @@ class LoginFragment : Fragment() {
                     editor.putString("password", binding.passwordedit.text.toString())
                     editor.apply()
                     // Save any preferences or check any LoginResponse object properties in here
-
+if(isprogressbarvisible){
+    binding.progress.visibility=View.GONE
+    isprogressbarvisible=false
+}
                     Log.e("sdfsdfsf", "logged in")
+
+
                     // Send the user to another activity in here
                     requireActivity().runOnUiThread {
                         findNavController().navigate(R.id.homeFragment)

@@ -6,22 +6,32 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.example.vpnview.R
 import com.example.vpnview.data.VpnPopCustom
+import com.gentlebreeze.vpn.sdk.model.VpnPop
 
 class ServerAdapter(var itemlist: List<VpnPopCustom>, context: Context) :
     RecyclerView.Adapter<ServerAdapter.ViewHolder>() {
     var countrycode: String? = null
     lateinit var context: Context
+    var dataList = mutableListOf<VpnPopCustom>()
+
+    var onCLickChild: ((pos: VpnPopCustom) -> Unit)? = null
 
     init {
         this.context = context
     }
+    fun filterList(filterlist: List<VpnPopCustom>) {
 
+        itemlist = filterlist
+
+        notifyDataSetChanged()
+    }
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.fragment_citelistitem, parent, false)
@@ -53,6 +63,22 @@ class ServerAdapter(var itemlist: List<VpnPopCustom>, context: Context) :
 
             editor.apply()
         }
+        holder.root.setOnClickListener {
+            editor.putString("name", itemview.name)
+            editor.putString("city", itemview.city)
+
+            editor.putString("country", itemview.country)
+            editor.putString("countryCode", itemview.countryCode)
+            editor.putFloat("latitude", itemview.latitude.toFloat())
+
+            editor.putFloat("longitude", itemview.longitude.toFloat())
+            editor.putInt("serverCount", itemview.servercount)
+editor.putBoolean("connectvpn",true)
+
+            editor.apply()
+            onCLickChild?.invoke(itemview)
+
+        }
         if (itemview.isFav) {
 
         }
@@ -63,6 +89,7 @@ class ServerAdapter(var itemlist: List<VpnPopCustom>, context: Context) :
         val city: TextView = itemView.findViewById(R.id.citynamelist)
         val image: ImageView = itemView.findViewById(R.id.flagitem)
         val fav: ImageView = itemView.findViewById(R.id.favbutton)
+        val root:ConstraintLayout=itemView.findViewById(R.id.root)
     }
 
     override fun getItemCount(): Int {
@@ -302,4 +329,10 @@ class ServerAdapter(var itemlist: List<VpnPopCustom>, context: Context) :
     ) {
         Glide.with(view).load(imageUrl).diskCacheStrategy(DiskCacheStrategy.ALL).into(view)
     }
-}
+
+    fun initList(passedDataList: List<VpnPopCustom>) {
+        dataList.clear()
+        dataList.addAll(passedDataList)
+        notifyDataSetChanged()
+    }
+    }

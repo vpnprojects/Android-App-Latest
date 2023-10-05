@@ -1,6 +1,7 @@
 package com.example.vpnview
 
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Lifecycle
@@ -24,14 +25,16 @@ class MainActivity : AppCompatActivity() {
 
         val bottomnav = binding.bottomNavigationView
         bottomnav.setOnNavigationItemSelectedListener(navListener)
-
+//binding.bottomNavigationView.set
     }
+
 
     private fun initView() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 findNavController(R.id.fragmentContainerView).currentBackStack.collectLatest { list ->
                     if (list.last().destination.id == R.id.homeFragment) {
+                        Log.e("anr","anr")
                         bottomUIController(true)
                     } else if (list.last().destination.id == R.id.splash) {
                         bottomUIController(false)
@@ -40,6 +43,8 @@ class MainActivity : AppCompatActivity() {
                     } else if (list.last().destination.id == R.id.notificationFragment) {
                         bottomUIController(false)
                     }
+
+
                 }
             }
         }
@@ -79,14 +84,17 @@ class MainActivity : AppCompatActivity() {
             }
 
             R.id.settings -> {
+
                 findNavController(R.id.fragmentContainerView).navigate(R.id.settingsFragment)
             }
 
             R.id.location -> {
+
                 findNavController(R.id.fragmentContainerView).navigate(R.id.serverlistFragment)
             }
 
             R.id.support -> {
+
                 findNavController(R.id.fragmentContainerView).navigate(R.id.supportFragment)
             }
         }
