@@ -238,7 +238,7 @@ android:id="@+id/countrytext"
 
     </androidx.constraintlayout.widget.ConstraintLayout>
     <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/regionsRecyclerView"
+        android:id="@+id/cityAndFavRecycler"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginTop="10dp"
@@ -250,7 +250,7 @@ android:id="@+id/countrytext"
         />
 
     <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/serverRecyclerView"
+        android:id="@+id/countryRecycler"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginTop="10dp"
@@ -261,16 +261,16 @@ android:id="@+id/countrytext"
         android:visibility="visible"
 
         />
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/favrecylerview"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginTop="10dp"
-        app:layout_constraintTop_toBottomOf="@id/optionslayout"
-        tools:listitem="@layout/fragment_citelistitem"
-        app:layout_constraintEnd_toStartOf="parent"
-        app:spanCount="3"
-        android:visibility="gone"
+    <!--    <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/favrecylerview"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="10dp"
+            app:layout_constraintTop_toBottomOf="@id/optionslayout"
+            tools:listitem="@layout/fragment_citelistitem"
+            app:layout_constraintEnd_toStartOf="parent"
+            app:spanCount="3"
+            android:visibility="gone"
 
-        />
+            />-->
 </androidx.constraintlayout.widget.ConstraintLayout>
