@@ -6,13 +6,11 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.vpnview.R
-import com.example.vpnview.databinding.ItemviewCountryChildBinding
-import com.example.vpnview.server.ServerAdapter
-import com.gentlebreeze.vpn.sdk.model.VpnPop
+import com.example.vpnview.roomdatabase.VpnPopCustom
 
 class CountryChildAdapter : RecyclerView.Adapter<CountryChildAdapter.ViewHolder>() {
 
-    var dataList = mutableListOf<VpnPop>()
+    var dataList = mutableListOf<VpnPopCustom>()
     var onCLickChild: ((pos: Int) -> Unit)? = null
     override fun onCreateViewHolder(
         parent: ViewGroup, viewType: Int
@@ -41,7 +39,7 @@ class CountryChildAdapter : RecyclerView.Adapter<CountryChildAdapter.ViewHolder>
     }
 
 
-    fun initList(passedDataList: List<VpnPop>) {
+    fun initList(passedDataList: List<VpnPopCustom>) {
         dataList.clear()
         dataList.addAll(passedDataList)
         notifyDataSetChanged()

@@ -12,21 +12,20 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.example.vpnview.R
-import com.example.vpnview.data.VpnPopCustom
-import com.gentlebreeze.vpn.sdk.model.VpnPop
+import com.example.vpnview.roomdatabase.VpnPopCustom
 
 class ServerAdapter(var itemlist: List<VpnPopCustom>, context: Context) :
     RecyclerView.Adapter<ServerAdapter.ViewHolder>() {
     var countrycode: String? = null
     lateinit var context: Context
-    var dataList = mutableListOf<VpnPopCustom>()
-
-    var onCLickChild: ((pos: VpnPopCustom) -> Unit)? = null
+    var dataList = mutableListOf<com.example.vpnview.roomdatabase.VpnPopCustom>()
+    var onCLickChild: ((pos: com.example.vpnview.roomdatabase.VpnPopCustom) -> Unit)? = null
+    var onFavclick: ((pop: com.example.vpnview.roomdatabase.VpnPopCustom) -> Unit)? = null
 
     init {
         this.context = context
     }
-    fun filterList(filterlist: List<VpnPopCustom>) {
+    fun filterList(filterlist: List<com.example.vpnview.roomdatabase.VpnPopCustom>) {
 
         itemlist = filterlist
 
@@ -48,20 +47,27 @@ class ServerAdapter(var itemlist: List<VpnPopCustom>, context: Context) :
 //        bindImageFromUrl(holder.imageView,itemview.f)
         holder.city.text = itemview.city
         countrycode = itemview.countryCode
-        holder.image.setImageDrawable(ContextCompat.getDrawable(context, getImage(countrycode)))
+        var favselected:Boolean=itemview.isFav
+
+//        holder.image.setImageDrawable(ContextCompat.getDrawable(context, getImage(countrycode)))
         holder.fav.setOnClickListener {
-            editor.putString("name", itemview.name)
-            editor.putString("city", itemview.city)
+            if (favselected==false){
+                favselected=true
+                itemview.isFav=true
+                holder.fav.setImageResource(R.drawable.star2)
 
-            editor.putString("country", itemview.country)
-            editor.putString("countryCode", itemview.countryCode)
-            editor.putFloat("latitude", itemview.latitude.toFloat())
+            }
+            else{
+                favselected=false
+                holder.fav.setImageResource(R.drawable.star1)
+                itemview.isFav=false
 
-            editor.putFloat("longitude", itemview.longitude.toFloat())
-            editor.putInt("serverCount", itemview.servercount)
+
+            }
 
 
-            editor.apply()
+            onFavclick?.invoke(itemview)
+
         }
         holder.root.setOnClickListener {
             editor.putString("name", itemview.name)
@@ -72,7 +78,7 @@ class ServerAdapter(var itemlist: List<VpnPopCustom>, context: Context) :
             editor.putFloat("latitude", itemview.latitude.toFloat())
 
             editor.putFloat("longitude", itemview.longitude.toFloat())
-            editor.putInt("serverCount", itemview.servercount)
+            editor.putInt("serverCount", itemview.serverCount)
 editor.putBoolean("connectvpn",true)
 
             editor.apply()
@@ -80,7 +86,7 @@ editor.putBoolean("connectvpn",true)
 
         }
         if (itemview.isFav) {
-
+            holder.fav.setImageDrawable(ContextCompat.getDrawable(holder.fav.context, R.drawable.star2))
         }
     }
 
@@ -96,7 +102,7 @@ editor.putBoolean("connectvpn",true)
         return itemlist.size
     }
 
-    fun getImage(countrycode: String?): Int {
+   /* fun getImage(countrycode: String?): Int {
         return when (countrycode) {
             "004" -> R.drawable.flag_afghanistan
             "008" -> R.drawable.flag_albania
@@ -322,7 +328,7 @@ editor.putBoolean("connectvpn",true)
         }
 
     }
-
+*/
     private fun bindImageFromUrl(
         view: ImageView,
         imageUrl: String?,
@@ -330,9 +336,17 @@ editor.putBoolean("connectvpn",true)
         Glide.with(view).load(imageUrl).diskCacheStrategy(DiskCacheStrategy.ALL).into(view)
     }
 
-    fun initList(passedDataList: List<VpnPopCustom>) {
+    fun initList(passedDataList: List<com.example.vpnview.roomdatabase.VpnPopCustom>) {
         dataList.clear()
         dataList.addAll(passedDataList)
         notifyDataSetChanged()
+
+    }
+    override fun getItemId(position: Int): Long {
+        return position.toLong()
+    }
+
+    override fun getItemViewType(position: Int): Int {
+        return position
     }
     }

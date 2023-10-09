@@ -7,14 +7,12 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.example.vpnview.data.VpnPopCustom
 import com.example.vpnview.databinding.ItemviewCounrtyParentBinding
-import com.gentlebreeze.vpn.sdk.model.VpnPop
 
-class CountryParentAdapter (var itemlist: List<Pair<String,List<VpnPop>>>, context: Context): RecyclerView.Adapter<CountryParentAdapter.ViewHolder>() {
+class CountryParentAdapter (var itemlist: List<Pair<String,List<com.example.vpnview.roomdatabase.VpnPopCustom>>>, context: Context): RecyclerView.Adapter<CountryParentAdapter.ViewHolder>() {
 var isVisible:Boolean=false
-    var dataList = mutableListOf<List<VpnPop>>()
-    var onCLickChild: ((pos: Pair<String,List<VpnPop>>) -> Unit)? = null
+    var dataList = mutableListOf<List<com.example.vpnview.roomdatabase.VpnPopCustom>>()
+    var onCLickChild: ((pos: Pair<String,List<com.example.vpnview.roomdatabase.VpnPopCustom>>) -> Unit)? = null
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         return ViewHolder(
@@ -75,7 +73,7 @@ val country:TextView=binding.countryname
     }
 
 
-    fun initList(passedDataList: List<List<VpnPop>>) {
+    fun initList(passedDataList: List<List<com.example.vpnview.roomdatabase.VpnPopCustom>>) {
         dataList.clear()
         dataList.addAll(passedDataList)
         notifyDataSetChanged()

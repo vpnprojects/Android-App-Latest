@@ -7,6 +7,9 @@ import com.gentlebreeze.http.api.MirrorsConfiguration
 import com.gentlebreeze.vpn.sdk.IVpnSdk
 import com.gentlebreeze.vpn.sdk.VpnSdk
 import com.gentlebreeze.vpn.sdk.config.SdkConfig
+import dagger.hilt.android.HiltAndroidApp
+
+@HiltAndroidApp
 
 class ViewVpnApplication : Application() {
     override fun onCreate() {
