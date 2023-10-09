@@ -74,7 +74,9 @@ if (isprogressbarvisible==false){
                                 latitude = pop.latitude,
                                 longitude = pop.longitude,
                                 serverCount = pop.serverCount,
-                                isFav = false
+                                isFav = false,
+                                isserverconnected = false
+
                             )
 
                         }

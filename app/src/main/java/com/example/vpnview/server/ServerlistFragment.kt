@@ -3,12 +3,18 @@ package com.example.vpnview.server
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
+import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.vpnview.R
+import com.example.vpnview.ViewVpnApplication
 import com.example.vpnview.databinding.FragmentServerlistBinding
 import com.example.vpnview.roomdatabase.PopViewModal
 import com.example.vpnview.roomdatabase.VpnPopCustom
@@ -75,6 +81,7 @@ class ServerlistFragment : Fragment() {
                 countrydadapter.notifyDataSetChanged()
                 cityAndFavAdapter.itemlist = dataList!!
                 cityAndFavAdapter.initList(dataList!!)
+                Log.e("list","${poplist}")
             }
         }
     }
@@ -101,6 +108,14 @@ class ServerlistFragment : Fragment() {
         binding.citycons.setOnClickListener {
             binding.cityAndFavRecycler.visibility = View.VISIBLE
             binding.countryRecycler.visibility = View.GONE
+            binding.citytext.setTextColor(ContextCompat.getColor(requireContext(), R.color.bwgrey))
+            binding.countrytext.setTextColor(ContextCompat.getColor(requireContext(), R.color.menuicon))
+            binding.favtext.setTextColor(ContextCompat.getColor(requireContext(), R.color.menuicon))
+            binding.cityview.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.bwgrey))
+            binding.countryview.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.menuicon))
+            binding.favview.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.menuicon))
+
+
             isFavSelected = false
             viewModel.getPops()
         }
@@ -108,12 +123,58 @@ class ServerlistFragment : Fragment() {
             binding.cityAndFavRecycler.visibility = View.VISIBLE
             binding.countryRecycler.visibility = View.GONE
             isFavSelected = true
+            binding.citytext.setTextColor(ContextCompat.getColor(requireContext(), R.color.menuicon))
+            binding.countrytext.setTextColor(ContextCompat.getColor(requireContext(), R.color.menuicon))
+            binding.favtext.setTextColor(ContextCompat.getColor(requireContext(), R.color.bwgrey))
+            binding.favview.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.bwgrey))
+            binding.countryview.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.menuicon))
+            binding.cityview.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.menuicon))
+
             viewModel.getfavPops()
         }
         binding.countrycons.setOnClickListener {
             binding.cityAndFavRecycler.visibility = View.GONE
             binding.countryRecycler.visibility = View.VISIBLE
+            binding.citytext.setTextColor(ContextCompat.getColor(requireContext(), R.color.menuicon))
+            binding.countrytext.setTextColor(ContextCompat.getColor(requireContext(), R.color.bwgrey))
+            binding.favtext.setTextColor(ContextCompat.getColor(requireContext(), R.color.menuicon))
+            binding.countryview.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.bwgrey))
+            binding.favview.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.menuicon))
+            binding.cityview.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.menuicon))
+
         }
+        cityAndFavAdapter.onCLickChild = {pop->
+            viewModel.updateallpoptofalse()
+            val popentity = VpnPopCustom(
+                id = pop.id,
+                name = pop.name,
+                city = pop.city,
+                country = pop.country,
+                countryCode = pop.countryCode,
+                latitude = pop.latitude,
+                longitude = pop.longitude,
+                serverCount = pop.serverCount,
+                isFav = pop.isFav,
+                isserverconnected = pop.isserverconnected
+            )
+            Log.e("pop false","${pop}")
+            viewModel.updatepop(popentity)
+            Log.e("pop true","${pop}")
+
+            if (pop.isserverconnected){
+                findNavController().popBackStack()
+                findNavController().navigate(R.id.homeFragment, bundleOf(
+                    "connect" to true,
+                    "currId" to pop.id
+                ))
+            }
+            else{
+
+            }
+
+                        }
+
+
 
         cityAndFavAdapter.onFavclick = { pop ->
 
@@ -126,7 +187,8 @@ class ServerlistFragment : Fragment() {
                 latitude = pop.latitude,
                 longitude = pop.longitude,
                 serverCount = pop.serverCount,
-                isFav = pop.isFav
+                isFav = pop.isFav,
+                isserverconnected = pop.isserverconnected
             )
             viewModel.updatepop(popentity)
             viewModel.getfavPops()

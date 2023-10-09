@@ -20,7 +20,7 @@ class Favadapter(var favlist: List<VpnPopCustom>, context: Context) :
     }
 
     override fun getItemCount(): Int {
-return favlist.size   }
+        return favlist.size   }
 
     override fun onBindViewHolder(holder: Favadapter.ViewHolder, position: Int) {
         val itemview = favlist[position]

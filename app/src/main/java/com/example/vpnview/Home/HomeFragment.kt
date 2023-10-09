@@ -18,11 +18,13 @@ import android.view.ViewGroup
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import com.example.vpnview.R
 import com.example.vpnview.ViewVpnApplication
 import com.example.vpnview.data.VpnConnectionReceiver
 import com.example.vpnview.databinding.FragmentHomeBinding
+import com.example.vpnview.roomdatabase.PopViewModal
 import com.gentlebreeze.vpn.db.sqlite.BuildConfig
 import com.gentlebreeze.vpn.sdk.callback.ICallback
 import com.gentlebreeze.vpn.sdk.model.VpnConnectionConfiguration
@@ -38,124 +40,142 @@ class HomeFragment : Fragment() {
     private lateinit var binding: FragmentHomeBinding
     var callbackState: ICallback<VpnState>? = null
     var isconnected: Boolean = false
-    var value:Boolean=false
+    var value: Boolean = false
+    val viewModel: PopViewModal by activityViewModels()
 
 //    val appContext=requireContext().applicationContext
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
+        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View? {
         binding = FragmentHomeBinding.inflate(inflater, container, false)
-        Log.e("createview","in createview")
+        Log.e("createview", "in createview")
         return binding.root
     }
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        Log.e("view create","in view created")
-value=arguments?.getBoolean("connect",false)?:false
-        Log.e("value","{$value}")
+        Log.e("view create", "in view created")
+        value = arguments?.getBoolean("connect", false) ?: false
 
-        if(value){
-            Log.e("enter value condition","in value")
+        val connId = arguments?.getInt("currId", 0) ?: 0
+       val selectedpop= viewModel.getselectedpop()
+
+        Log.e("value", "{$selectedpop}")
+
+        if (value) {
+            Log.e("enter value condition", "in value")
 
             try {
-                if (ViewVpnApplication.vpnSdk?.isVpnServicePrepared() == true) {
-                    createNotificationChannel(
-                        requireContext(),
-                        "1001",
-                        "VPN Notifications",
-                        "VPN Notifications"
-                    )
-                    val notification = VpnNotification(
-                        baseConnectionNotification.build(), 1
-                    )
+                val connectedstate = ViewVpnApplication.vpnSdk?.getConnectionState()
 
-                    val notificationVpnRevoked = VpnNotification(
-                        vpnRevokedNotificationBuilder.build(), 2
-                    )
-                    val sharedPreferences =
-                        requireContext().getSharedPreferences("userinfo", Context.MODE_PRIVATE)
+                if (isconnected==false) {
+                    serverconnected()
+                    arguments?.putBoolean("connect", false)
 
-                    // Write data to SharedPreferences
-
-                    val name = sharedPreferences.getString("name", "")
-                    val city = sharedPreferences.getString("city", "")
-                    val country = sharedPreferences.getString("country", "")
-                    val countryCode = sharedPreferences.getString("countryCode", "")
-                    val latitude = sharedPreferences.getFloat("latitude", 0.0F)
-                    val longitude = sharedPreferences.getFloat("longitude", 0.0F)
-                    val serverCount = sharedPreferences.getInt("serverCount", 0)
-
-
-                    val tempItem = VpnPop(
-                        name!!,
-                        city!!,
-                        country!!,
-                        countryCode!!,
-                        latitude.toDouble(),
-                        longitude.toDouble(),
-                        serverCount,
-                    )
-
-                    if (isconnected == false) {
-                        ViewVpnApplication.vpnSdk?.connect(
-                            tempItem,
-                            notification,
-                            notificationVpnRevoked,
-                            vpnConnectionConfiguration
-                        )?.subscribe({
-                            // Check the current connection information
-                            val connectionInfo = ViewVpnApplication.vpnSdk!!.getConnectionInfo()
-                            val connectedstate = ViewVpnApplication.vpnSdk?.getConnectionState()
-                            Log.e("in value condition conect","connected")
-
-                            /*   CONNECTED: 0
-                       CONNECTING: 1
-                       DISCONNECTED: 2
-                       DISCONNECTED_ERROR: 3*/
-                            Log.e("state", "${connectedstate}")
-                            if (connectedstate == 0) {
-                                isconnected = true
-
-                            }
-                            Timber.i("Server IP Address: ${connectionInfo.ipAddress}")
-                        }, { throwable ->
-                            Log.e("connect problem", "not connected")
-                        })
-                    }
-
-
-                } else {
-                    ViewVpnApplication.vpnSdk?.prepareVpnService(this)
                 }
+               /* else{
+
+                    if(connId!=selectedpop.id.toInt()){
+                        serverconnected()
+
+                    }
+                }*/
+
+
             } catch (ex: ActivityNotFoundException) {
                 ex.printStackTrace()
                 Log.e("prepare", "not prepared")
                 // Handle here any error if was impossible to execute prepare vpn
-            }        }
+            }
+        }
         initClick()
         initView()
 
     }
+private fun serverconnected(){
+    if (ViewVpnApplication.vpnSdk?.isVpnServicePrepared() == true) {
+        createNotificationChannel(
+            requireContext(), "1001", "VPN Notifications", "VPN Notifications"
+        )
+        val notification = VpnNotification(
+            baseConnectionNotification.build(), 1
+        )
 
+        val notificationVpnRevoked = VpnNotification(
+            vpnRevokedNotificationBuilder.build(), 2
+        )
+        val sharedPreferences =
+            requireContext().getSharedPreferences("userinfo", Context.MODE_PRIVATE)
+
+        // Write data to SharedPreferences
+
+        val name = sharedPreferences.getString("name", "")
+        val city = sharedPreferences.getString("city", "")
+        val country = sharedPreferences.getString("country", "")
+        val countryCode = sharedPreferences.getString("countryCode", "")
+        val latitude = sharedPreferences.getFloat("latitude", 0.0F)
+        val longitude = sharedPreferences.getFloat("longitude", 0.0F)
+        val serverCount = sharedPreferences.getInt("serverCount", 0)
+
+
+        val tempItem = VpnPop(
+            name!!,
+            city!!,
+            country!!,
+            countryCode!!,
+            latitude.toDouble(),
+            longitude.toDouble(),
+            serverCount,
+        )
+
+        if (isconnected == false) {
+            ViewVpnApplication.vpnSdk?.connect(
+                tempItem,
+                notification,
+                notificationVpnRevoked,
+                vpnConnectionConfiguration
+            )?.subscribe({
+                // Check the current connection information
+                val connectionInfo = ViewVpnApplication.vpnSdk!!.getConnectionInfo()
+                val connectedstate = ViewVpnApplication.vpnSdk?.getConnectionState()
+                Log.e("in value condition conect", "connected")
+
+                /*   CONNECTED: 0
+           CONNECTING: 1
+           DISCONNECTED: 2
+           DISCONNECTED_ERROR: 3*/
+                Log.e("state", "${connectedstate}")
+                if (connectedstate == 0) {
+                    isconnected = true
+
+
+                }
+                Timber.i("Server IP Address: ${connectionInfo.ipAddress}")
+            }, { throwable ->
+                Log.e("connect problem", "not connected")
+            })
+        }
+
+
+    } else {
+        ViewVpnApplication.vpnSdk?.prepareVpnService(this)
+    }
+}
     private fun initClick() {
         binding.disconnectedStateLayout.connectbutton.setOnClickListener {
-            Log.e("in connectedbutton","in connected button")
+            Log.e("in connectedbutton", "in connected button")
 
             connectfunc()
         }
     }
-    private fun connectfunc(){
+
+    private fun connectfunc() {
         try {
             if (ViewVpnApplication.vpnSdk?.isVpnServicePrepared() == true) {
                 createNotificationChannel(
-                    requireContext(),
-                    "1001",
-                    "VPN Notifications",
-                    "VPN Notifications"
+                    requireContext(), "1001", "VPN Notifications", "VPN Notifications"
                 )
                 val notification = VpnNotification(
                     baseConnectionNotification.build(), 1
@@ -190,15 +210,12 @@ value=arguments?.getBoolean("connect",false)?:false
 
                 if (isconnected == false) {
                     ViewVpnApplication.vpnSdk?.connect(
-                        tempItem,
-                        notification,
-                        notificationVpnRevoked,
-                        vpnConnectionConfiguration
+                        tempItem, notification, notificationVpnRevoked, vpnConnectionConfiguration
                     )?.subscribe({
                         // Check the current connection information
                         val connectionInfo = ViewVpnApplication.vpnSdk!!.getConnectionInfo()
                         val connectedstate = ViewVpnApplication.vpnSdk?.getConnectionState()
-                        Log.e("in connected button connect","connectd")
+                        Log.e("in connected button connect", "connectd")
 
                         /*   CONNECTED: 0
                    CONNECTING: 1
@@ -217,7 +234,7 @@ value=arguments?.getBoolean("connect",false)?:false
 
                     ViewVpnApplication.vpnSdk?.disconnect()?.subscribe({
                         isconnected = false
-                        Log.e("in connected button disconnect","disconnected")
+                        Log.e("in connected button disconnect", "disconnected")
 
                     }
 
@@ -245,7 +262,7 @@ value=arguments?.getBoolean("connect",false)?:false
             requireContext().getSharedPreferences("userinfo", Context.MODE_PRIVATE)
 
         // Write data to SharedPreferences
-        Log.e("in init view","in initview")
+        Log.e("in init view", "in initview")
 
         val name = sharedPreferences.getString("name", "")
         val city = sharedPreferences.getString("city", "California, server- 109")
@@ -271,18 +288,11 @@ value=arguments?.getBoolean("connect",false)?:false
             )
 
             return NotificationCompat.Builder(
-                requireContext(),
-                "1001"
-            )
-                .setLocalOnly(false)
-                .setOngoing(true)
-                .setSmallIcon(R.drawable.notification)
-                .setLargeIcon(bitmapIconLarge)
-                .setVisibility(NotificationCompat.VISIBILITY_SECRET)
-                .setContentText("Connected")
-                .setContentIntent(pendingOpenAppIntent)
-                .setUsesChronometer(true)
-                .setShowWhen(true)
+                requireContext(), "1001"
+            ).setLocalOnly(false).setOngoing(true).setSmallIcon(R.drawable.notification)
+                .setLargeIcon(bitmapIconLarge).setVisibility(NotificationCompat.VISIBILITY_SECRET)
+                .setContentText("Connected").setContentIntent(pendingOpenAppIntent)
+                .setUsesChronometer(true).setShowWhen(true)
                 .addAction(0, "Disconnect", pendingDisconnectIntent)
         }
 
@@ -293,19 +303,15 @@ value=arguments?.getBoolean("connect",false)?:false
             )
 
             return NotificationCompat.Builder(
-                requireContext(),
-                "1001"
-            )
-                .setSmallIcon(R.drawable.notification)
-                .setLargeIcon(bitmapIconLarge)
+                requireContext(), "1001"
+            ).setSmallIcon(R.drawable.notification).setLargeIcon(bitmapIconLarge)
                 .setContentTitle("VPN Revoked")
                 .setContentText("The system revoked the VPN permission")
         }
     val vpnConnectionConfiguration: VpnConnectionConfiguration
         get() {
             // Create your own routine to saved and retrieve user credentials
-            val (_, _, _, _, _, vpnAuthUsername, vpnAuthPassword) =
-                ViewVpnApplication.vpnSdk!!.getAuthInfo()
+            val (_, _, _, _, _, vpnAuthUsername, vpnAuthPassword) = ViewVpnApplication.vpnSdk!!.getAuthInfo()
             val sharedPreferences =
                 requireContext().getSharedPreferences("userinfo", Context.MODE_PRIVATE)
 
@@ -313,14 +319,11 @@ value=arguments?.getBoolean("connect",false)?:false
             val username = vpnAuthUsername ?: sharedPreferences.getString("username", "")
             val password = vpnAuthPassword ?: sharedPreferences.getString("password", "")
 
-            return VpnConnectionConfiguration.Builder(username!!, password!!)
-                .scrambleOn(false)
-                .reconnectOn(true)
-                .port(VpnPortOptions.PORT_443)
+            return VpnConnectionConfiguration.Builder(username!!, password!!).scrambleOn(false)
+                .reconnectOn(true).port(VpnPortOptions.PORT_443)
                 .vpnProtocol(VpnProtocolOptions.PROTOCOL_UDP)
                 .connectionProtocol(VpnConnectionProtocolOptions.OPENVPN)
-                .debugLevel(if (BuildConfig.DEBUG) 5 else 0)
-                .build()
+                .debugLevel(if (BuildConfig.DEBUG) 5 else 0).build()
         }
     val pendingOpenAppIntent: PendingIntent
         get() {
@@ -329,13 +332,11 @@ value=arguments?.getBoolean("connect",false)?:false
             intentOpenApp.addCategory(Intent.CATEGORY_LAUNCHER)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 return PendingIntent.getActivity(
-                    requireContext(), 0,
-                    intentOpenApp, FLAG_MUTABLE or FLAG_UPDATE_CURRENT
+                    requireContext(), 0, intentOpenApp, FLAG_MUTABLE or FLAG_UPDATE_CURRENT
                 )
             } else {
                 return PendingIntent.getActivity(
-                    requireContext(), 0,
-                    intentOpenApp, FLAG_MUTABLE or 0
+                    requireContext(), 0, intentOpenApp, FLAG_MUTABLE or 0
                 )
             }
 
@@ -348,13 +349,11 @@ value=arguments?.getBoolean("connect",false)?:false
             intentDisconnect.action = VpnConnectionReceiver.ACTION_DISCONNECT
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 return PendingIntent.getBroadcast(
-                    requireContext(), 0,
-                    intentDisconnect, FLAG_MUTABLE or FLAG_UPDATE_CURRENT
+                    requireContext(), 0, intentDisconnect, FLAG_MUTABLE or FLAG_UPDATE_CURRENT
                 )
             } else {
                 return PendingIntent.getActivity(
-                    requireContext(), 0,
-                    intentDisconnect, FLAG_MUTABLE or 0
+                    requireContext(), 0, intentDisconnect, FLAG_MUTABLE or 0
                 )
             }
 
@@ -366,52 +365,45 @@ value=arguments?.getBoolean("connect",false)?:false
     }
 
     private fun registerVpnStateListener(): ICallback<VpnState>? =
-        ViewVpnApplication.vpnSdk?.listenToConnectState()?.subscribe(
-            { vpnState ->
-                when (vpnState.connectionState) {
-                    VpnState.CONNECTED -> {
-                        Log.e("in vpnstate connect","in connected state ui")
+        ViewVpnApplication.vpnSdk?.listenToConnectState()?.subscribe({ vpnState ->
+            when (vpnState.connectionState) {
+                VpnState.CONNECTED -> {
+                    Log.e("in vpnstate connect", "in connected state ui")
 
-                        binding.disconnectedStateLayout.locationpinimage.setImageResource(R.drawable.locationglow)
-                        binding.disconnectedStateLayout.connectbutton.setBackgroundResource(R.drawable.connectedbutton)
-                        binding.disconnectedStateLayout.connectext.text = "Disconnect"
-                        binding.disconnectedStateLayout.disconnectedText.setTextColor(
-                            ContextCompat.getColor(
-                                requireContext(),
-                                R.color.warngreen
-                            )
+                    binding.disconnectedStateLayout.locationpinimage.setImageResource(R.drawable.locationglow)
+                    binding.disconnectedStateLayout.connectbutton.setBackgroundResource(R.drawable.connectedbutton)
+                    binding.disconnectedStateLayout.connectext.text = "Disconnect"
+                    binding.disconnectedStateLayout.disconnectedText.setTextColor(
+                        ContextCompat.getColor(
+                            requireContext(), R.color.warngreen
                         )
-                        binding.disconnectedStateLayout.disconnectedText.text = "Connected"
-                    }
-
-                    VpnState.DISCONNECTED -> {
-                        Log.e("in disconnedted state","in disconnected state ui")
-
-                        binding.disconnectedStateLayout.locationpinimage.setImageResource(R.drawable.location_pin)
-
-                        binding.disconnectedStateLayout.connectbutton.setBackgroundResource(R.drawable.loginbutton)
-                        binding.disconnectedStateLayout.connectext.text = "Connect"
-                        binding.disconnectedStateLayout.disconnectedText.setTextColor(
-                            ContextCompat.getColor(
-                                requireContext(),
-                                R.color.red
-                            )
-                        )
-                        binding.disconnectedStateLayout.disconnectedText.text = "Not Connected"
-                    }
-
+                    )
+                    binding.disconnectedStateLayout.disconnectedText.text = "Connected"
                 }
+
+                VpnState.DISCONNECTED -> {
+                    Log.e("in disconnedted state", "in disconnected state ui")
+
+                    binding.disconnectedStateLayout.locationpinimage.setImageResource(R.drawable.location_pin)
+
+                    binding.disconnectedStateLayout.connectbutton.setBackgroundResource(R.drawable.loginbutton)
+                    binding.disconnectedStateLayout.connectext.text = "Connect"
+                    binding.disconnectedStateLayout.disconnectedText.setTextColor(
+                        ContextCompat.getColor(
+                            requireContext(), R.color.red
+                        )
+                    )
+                    binding.disconnectedStateLayout.disconnectedText.text = "Not Connected"
+                }
+
             }
-        ) { throwable ->
+        }) { throwable ->
             throwable.printStackTrace()
             Log.e("error in ui change", "error in ui change")
         }
 
     fun createNotificationChannel(
-        context: Context,
-        channelId: String,
-        channelName: String,
-        channelDescription: String
+        context: Context, channelId: String, channelName: String, channelDescription: String
     ) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel =

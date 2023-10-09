@@ -15,7 +15,7 @@ class PopViewModal @Inject constructor(
 ) : ViewModel() {
     val serverList =  MutableLiveData<List<VpnPopCustom>>()
     val favserverlist =  MutableLiveData<List<VpnPopCustom>>()
-
+val selectedpop=MutableLiveData<VpnPopCustom>()
     val isInsertCompleted = MutableLiveData(false)
     fun insert(pops: List<VpnPopCustom>) {
         CoroutineScope(Dispatchers.Main).launch {
@@ -43,6 +43,9 @@ class PopViewModal @Inject constructor(
         }
 
     }
+    fun getselectedpop():VpnPopCustom{
+        return mainRepository.getselectedpop()
+    }
     fun getfavPops() {
 
         CoroutineScope(Dispatchers.Main).launch {
@@ -61,6 +64,15 @@ class PopViewModal @Inject constructor(
         CoroutineScope(Dispatchers.Main).launch {
             CoroutineScope(Dispatchers.IO).launch {
                 mainRepository.updatepop(pop)
+            }.invokeOnCompletion { throwable ->
+
+            }
+        }
+    }
+    fun updateallpoptofalse() {
+        CoroutineScope(Dispatchers.Main).launch {
+            CoroutineScope(Dispatchers.IO).launch {
+                mainRepository.updateallpoptofalse()
             }.invokeOnCompletion { throwable ->
 
             }

@@ -17,6 +17,7 @@ data class VpnPopCustom(
     @ColumnInfo(name = "longitude") val longitude: Double,
     @ColumnInfo(name = "serverCount") val serverCount: Int,
     @ColumnInfo(name = "isFav") var isFav: Boolean,
+    @ColumnInfo(name="serverconnected") var isserverconnected:Boolean
 
 
     )

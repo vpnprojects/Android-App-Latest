@@ -8,35 +8,47 @@
     android:layout_marginHorizontal="20dp"
     android:id="@+id/root"
     tools:context=".server.CitelistitemFragment">
-<ImageView
-    android:layout_width="30dp"
-    android:layout_height="30dp"
-    android:id="@+id/flagitem"
-    app:layout_constraintStart_toStartOf="parent"
-    android:src="@drawable/flags"
-    app:layout_constraintTop_toTopOf="@id/citynamelist"
-    app:layout_constraintBottom_toBottomOf="@id/citynamelist"
-    android:layout_marginHorizontal="10dp"
 
-    />
-<TextView
-    android:id="@+id/citynamelist"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    app:layout_constraintStart_toEndOf="@id/flagitem"
-    app:layout_constraintTop_toTopOf="parent"
-    android:text="Sydney -1"
-    android:layout_marginHorizontal="20dp"
-    android:fontFamily="@font/inter_semibold"
-    android:textColor="@color/distextcolor"
-    android:textSize="17sp"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:id="@+id/cityconstraint"
+        >
+        <ImageView
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:id="@+id/flagitem"
+            app:layout_constraintStart_toStartOf="parent"
+            android:src="@drawable/flags"
+            app:layout_constraintTop_toTopOf="@id/citynamelist"
+            app:layout_constraintBottom_toBottomOf="@id/citynamelist"
+            android:layout_marginHorizontal="10dp"
 
-    />
+            />
+        <TextView
+            android:id="@+id/citynamelist"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toEndOf="@id/flagitem"
+            app:layout_constraintTop_toTopOf="parent"
+            android:text="Sydney -1"
+            android:layout_marginHorizontal="20dp"
+            android:fontFamily="@font/inter_semibold"
+            android:textColor="@color/distextcolor"
+            android:textSize="17sp"
+
+            />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
     <ImageView
         android:layout_width="24dp"
         android:layout_height="24dp"
-        app:layout_constraintTop_toTopOf="@id/citynamelist"
-        app:layout_constraintBottom_toBottomOf="@id/citynamelist"
+        app:layout_constraintTop_toTopOf="@id/cityconstraint"
+        app:layout_constraintBottom_toBottomOf="@id/cityconstraint"
         app:layout_constraintEnd_toStartOf="@id/citylistradio"
         android:src="@drawable/star1"
         android:layout_marginRight="10dp"
@@ -51,7 +63,7 @@
         android:theme="@style/radioButton"
         android:id="@+id/citylistradio"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/citynamelist"
-        app:layout_constraintBottom_toBottomOf="@id/citynamelist"
+        app:layout_constraintTop_toTopOf="@id/cityconstraint"
+        app:layout_constraintBottom_toBottomOf="@id/cityconstraint"
         />
 </androidx.constraintlayout.widget.ConstraintLayout>
