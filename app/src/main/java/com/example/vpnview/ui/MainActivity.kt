@@ -1,7 +1,6 @@
 package com.example.vpnview.ui
 
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Lifecycle
@@ -35,16 +34,22 @@ class MainActivity : AppCompatActivity() {
     private fun initView() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                findNavController(R.id.fragmentContainerView).currentBackStack.collectLatest { list ->
+                findNavController(R.id.fragmentContainerView).currentBackStack.collect { list ->
                     if (list.last().destination.id == R.id.homeFragment) {
-                        Log.e("anr", "anr")
                         bottomUIController(true)
+                        binding.bottomNavigationView.menu.getItem(0).isChecked = true
                     } else if (list.last().destination.id == R.id.splash) {
                         bottomUIController(false)
                     } else if (list.last().destination.id == R.id.diagonisticFragment) {
                         bottomUIController(true)
                     } else if (list.last().destination.id == R.id.notificationFragment) {
                         bottomUIController(false)
+                    } else if (list.last().destination.id == R.id.serverlistFragment) {
+                        binding.bottomNavigationView.menu.getItem(1).isChecked = true
+                    } else if (list.last().destination.id == R.id.supportFragment) {
+                        binding.bottomNavigationView.menu.getItem(2).isChecked = true
+                    } else if (list.last().destination.id == R.id.settingsFragment) {
+                        binding.bottomNavigationView.menu.getItem(3).isChecked = true
                     }
 
 

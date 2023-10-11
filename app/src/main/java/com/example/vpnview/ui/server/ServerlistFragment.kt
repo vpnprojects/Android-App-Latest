@@ -34,6 +34,7 @@ class ServerlistFragment : Fragment() {
     private var dataList: List<VpnPopCustom>? = null
     private var favdatalist: List<VpnPopCustom>? = null
     private lateinit var countrydadapter: CountryParentAdapter
+
     val viewModel: PopViewModal by activityViewModels()
     var isFavSelected = false
 
@@ -47,7 +48,7 @@ class ServerlistFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         initView()
-        initdata2()
+        initdata()
         initViewClick()
         initObserver()
     }
@@ -273,7 +274,62 @@ class ServerlistFragment : Fragment() {
                     R.color.menuicon
                 )
             )
+            countrydadapter.notifyDataSetChanged()
+        }
+        binding.fastestconstraint.setOnClickListener {
+            findNavController().popBackStack()
+            findNavController().navigate(
+                R.id.homeFragment, bundleOf(
+                    "connecttonearest" to true,
 
+                    )
+            )
+        }
+        countrydadapter.onClickParentfav={
+                pop ->
+
+            val popentity = VpnPopCustom(
+                name = pop.name,
+                city = pop.city,
+                country = pop.country,
+                countryCode = pop.countryCode,
+                latitude = pop.latitude,
+                longitude = pop.longitude,
+                serverCount = pop.serverCount,
+                isFav = pop.isFav,
+                isserverconnected = pop.isserverconnected
+            )
+            viewModel.updatepop(popentity)
+            viewModel.getfavPops()
+        }
+        countrydadapter.onClickParent={pop->
+            viewModel.updateallpoptofalse()
+            val popentity = VpnPopCustom(
+                name = pop.name,
+                city = pop.city,
+                country = pop.country,
+                countryCode = pop.countryCode,
+                latitude = pop.latitude,
+                longitude = pop.longitude,
+                serverCount = pop.serverCount,
+                isFav = pop.isFav,
+                isserverconnected = pop.isserverconnected
+            )
+            Log.e("pop false", "${pop}")
+            viewModel.updatepop(popentity)
+            Log.e("pop true", "${pop}")
+
+            if (pop.isserverconnected) {
+                findNavController().popBackStack()
+                findNavController().navigate(
+                    R.id.homeFragment, bundleOf(
+                        "connect" to true,
+
+                        )
+                )
+            } else {
+
+            }
         }
         cityAndFavAdapter.onCLickChild = { pop ->
             viewModel.updateallpoptofalse()
@@ -371,11 +427,28 @@ class ServerlistFragment : Fragment() {
 
     private fun filter(text: String) {
         val filteredlist = mutableListOf<VpnPopCustom>()
+        var filteredlist2= mutableListOf<Pair<String, List<com.example.vpnview.roomdatabase.VpnPopCustom>>>()
+        val group=dataList!!.groupBy { it.country }
+        for (item in group.toList()) {
+            if (item.first.toLowerCase().contains(text.toLowerCase())) {
 
-        for (item in dataList ?: listOf()) {
-            if (item.name.toLowerCase().contains(text.toLowerCase())) {
+                filteredlist2.add(item)
+            }
+        }
+        if (isFavSelected){
+            for (item in favdatalist ?: listOf()) {
+                if (item.name.toLowerCase().contains(text.toLowerCase())) {
 
-                filteredlist.add(item)
+                    filteredlist.add(item)
+                }
+            }
+        }
+      else{
+            for (item in dataList ?: listOf()) {
+                if (item.name.toLowerCase().contains(text.toLowerCase())) {
+
+                    filteredlist.add(item)
+                }
             }
         }
         if (filteredlist.isEmpty()) {
@@ -383,6 +456,12 @@ class ServerlistFragment : Fragment() {
         } else {
 
             cityAndFavAdapter.filterList(filteredlist)
+        }
+        if (filteredlist2.isEmpty()) {
+
+        } else {
+
+            countrydadapter.filterList(filteredlist2)
         }
     }
 

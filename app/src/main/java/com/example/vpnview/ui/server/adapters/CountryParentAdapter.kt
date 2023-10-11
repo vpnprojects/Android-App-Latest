@@ -1,6 +1,7 @@
 package com.example.vpnview.ui.server.adapters
 
 import android.content.Context
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -8,6 +9,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.vpnview.databinding.ItemviewCounrtyParentBinding
+import com.example.vpnview.roomdatabase.VpnPopCustom
 
 class CountryParentAdapter(
     var itemlist: List<Pair<String, List<com.example.vpnview.roomdatabase.VpnPopCustom>>>,
@@ -15,15 +17,21 @@ class CountryParentAdapter(
 ) : RecyclerView.Adapter<CountryParentAdapter.ViewHolder>() {
     var isVisible: Boolean = false
     var dataList = mutableListOf<List<com.example.vpnview.roomdatabase.VpnPopCustom>>()
-    var onCLickChild: ((pos: Pair<String, List<com.example.vpnview.roomdatabase.VpnPopCustom>>) -> Unit)? =
+    var onClickParent: ((pos: VpnPopCustom) -> Unit)? =
         null
-
+    var onClickParentfav: ((pos: VpnPopCustom) -> Unit)? =
+        null
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         return ViewHolder(
             ItemviewCounrtyParentBinding.inflate(LayoutInflater.from(parent.context), parent, false)
         )
     }
+    fun filterList(filterlist: List<Pair<String, List<com.example.vpnview.roomdatabase.VpnPopCustom>>>) {
 
+        itemlist = filterlist
+
+        notifyDataSetChanged()
+    }
     override fun getItemCount() = itemlist.size
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
@@ -40,11 +48,12 @@ class CountryParentAdapter(
             adapter = itemAdapter
         }
         itemAdapter.initList(dataItem.second)
+
+
         holder.binding.button.setOnClickListener {
             if (isVisible) {
                 binding.parentRecycler.visibility = View.GONE
                 isVisible = false
-
             } else {
                 binding.parentRecycler.visibility = View.VISIBLE
                 isVisible = true
@@ -53,16 +62,13 @@ class CountryParentAdapter(
 //        holder.binding.root.setOnClickListener {
 //                onCLickChild?.invoke(dataItem)
 //            }
-        itemAdapter.onCLickChild = {
-/*if (isVisible)    {
-    binding.parentRecycler.visibility= View.GONE
-    isVisible=false
+        itemAdapter.oncityCLickChild = {
+            Log.e("child","child clicked")
+            onClickParent?.invoke(it)
 
-}
-            else{
-    binding.parentRecycler.visibility= View.VISIBLE
-isVisible=true
-}*/
+        }
+        itemAdapter.onFavclick={
+          onClickParentfav?.invoke(it)
         }
 
     }

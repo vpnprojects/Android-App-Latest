@@ -1,7 +1,10 @@
 package com.example.vpnview.roomdatabase
 
+import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import com.example.vpnview.ViewVpnApplication
+import com.gentlebreeze.vpn.sdk.model.VpnGeoData
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -15,6 +18,7 @@ class PopViewModal @Inject constructor(
 ) : ViewModel() {
     val serverList = MutableLiveData<List<VpnPopCustom>>()
     val favserverlist = MutableLiveData<List<VpnPopCustom>>()
+    val vpnGeoData=MutableLiveData<VpnGeoData>()
     val selectedpop = MutableLiveData<VpnPopCustom>()
     val isInsertCompleted = MutableLiveData(false)
     fun insert(pops: List<VpnPopCustom>) {
@@ -42,6 +46,28 @@ class PopViewModal @Inject constructor(
             }
         }
 
+    }
+    fun getgeodata(){
+        CoroutineScope(Dispatchers.Main).launch {
+            var geodata:VpnGeoData?=null
+            CoroutineScope(Dispatchers.IO).launch {
+                ViewVpnApplication.vpnSdk?.fetchGeoInfo()?.subscribe({vpnGeoData ->
+                    geodata=vpnGeoData
+
+                })
+                {
+
+                }
+            }.invokeOnCompletion {
+
+                if (it==null&& geodata!=null){
+                  vpnGeoData.postValue(geodata!!)
+
+                }
+                Log.e("ipgeo", "${geodata}")
+
+            }
+        }
     }
 
     fun getLastSelectedServer(): VpnPopCustom {

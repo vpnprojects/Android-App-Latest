@@ -50,6 +50,7 @@ class LoginFragment : Fragment() {
                 binding.progress.visibility = View.VISIBLE
                 isprogressbarvisible = true
             }
+
             ViewVpnApplication.vpnSdk?.loginWithUsername(
                 binding.emailET.text.toString(), binding.passwordedit.text.toString()
             )
