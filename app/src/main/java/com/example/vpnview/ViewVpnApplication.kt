@@ -13,16 +13,7 @@ import dagger.hilt.android.HiltAndroidApp
 
 class ViewVpnApplication : Application() {
     override fun onCreate() {
-
         super.onCreate()
-
-//    public constructor(accountName: kotlin.String, apiKey: kotlin.String,
-//    authSuffix: kotlin.String, client: kotlin.String, apiHost: kotlin.String,
-//    apiHostMirrorConfiguration: com.gentlebreeze.http.api.MirrorsConfiguration,
-//    ipGeoUrl: kotlin.String, apiLoginEndpoint: kotlin.String,
-//    apiLogoutEndpoint: kotlin.String, apiTokenRefreshEndpoint: kotlin.String,
-//    apiProtocolListEndpoint: kotlin.String, apiServerListEndpoint: kotlin.String,
-//    apiLimitsEndpoint: kotlin.String) { /* compiled code */ }
 
         VpnSdk.init(
             this, SdkConfig(
@@ -41,7 +32,6 @@ class ViewVpnApplication : Application() {
                 com.gentlebreeze.vpn.sdk.BuildConfig.LIMITS_API
             )
         ).also { vpnSdk = it }
-
 
     }
 

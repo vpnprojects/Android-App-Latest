@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".settings.PricingFragment">
+    tools:context=".ui.settings.PricingFragment">
 
     <ScrollView
         android:layout_width="match_parent"
@@ -50,32 +50,33 @@
 
                     app:layout_constraintTop_toTopOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
+
             <TextView
                 android:id="@+id/pricingtext"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
                 android:layout_marginTop="20dp"
+                android:fontFamily="@font/inter_semibold"
                 android:text="Pricing"
                 android:textColor="@color/distextcolor"
-                android:fontFamily="@font/inter_semibold"
                 android:textSize="18sp"
-                />
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
             <TextView
-                android:layout_marginLeft="20dp"
-android:layout_marginTop="10dp"
+                android:id="@+id/planchoosetext"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:layout_constraintTop_toBottomOf="@id/pricingtext"
-                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginLeft="20dp"
+                android:layout_marginTop="10dp"
+                android:fontFamily="@font/inter_semibold"
                 android:text="Choose a plan"
                 android:textColor="#37464B"
-                android:fontFamily="@font/inter_semibold"
                 android:textSize="18sp"
-                android:id="@+id/planchoosetext"
-                />
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/pricingtext" />
+
             <View
                 android:id="@+id/view"
                 android:layout_width="wrap_content"
@@ -90,12 +91,12 @@ android:layout_marginTop="10dp"
                 />
 
             <ImageView
-                android:src="@drawable/tick"
                 android:id="@+id/selected"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
                 android:layout_marginTop="30dp"
+                android:src="@drawable/tick"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/view"
 
@@ -116,11 +117,11 @@ android:layout_marginTop="10dp"
             <ImageView
                 android:id="@+id/selected2"
 
-android:src="@drawable/tick"
-              android:layout_width="wrap_content"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
                 android:layout_marginTop="30dp"
+                android:src="@drawable/tick"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/selected" />
 
@@ -138,11 +139,11 @@ android:src="@drawable/tick"
 
             <ImageView
                 android:id="@+id/selected3"
-android:src="@drawable/tick"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
                 android:layout_marginTop="30dp"
+                android:src="@drawable/tick"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/selected2" />
 
@@ -160,11 +161,11 @@ android:src="@drawable/tick"
 
             <ImageView
                 android:id="@+id/selected4"
-android:src="@drawable/tick"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
                 android:layout_marginTop="30dp"
+                android:src="@drawable/tick"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/selected3" />
 
@@ -219,13 +220,13 @@ android:src="@drawable/tick"
 
 
                 <RadioButton
-android:theme="@style/radioButton"
                     android:id="@+id/monthlyradio"
-
                     android:layout_width="wrap_content"
+
                     android:layout_height="wrap_content"
                     android:minWidth="0dp"
                     android:minHeight="0dp"
+                    android:theme="@style/radioButton"
                     app:layout_constraintBottom_toBottomOf="@id/days"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="@id/months" />
@@ -334,6 +335,7 @@ android:theme="@style/radioButton"
                     android:id="@+id/sixper"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
                     android:background="@drawable/save"
                     android:fontFamily="@font/inter_bold"
                     android:paddingLeft="15dp"
@@ -341,7 +343,6 @@ android:theme="@style/radioButton"
                     android:text="SAVE 20% "
                     android:textColor="#3E87C8"
                     android:textSize="18sp"
-                    android:layout_marginLeft="10dp"
                     app:layout_constraintStart_toEndOf="@id/premiumtext"
                     app:layout_constraintTop_toTopOf="parent"
 
@@ -349,14 +350,14 @@ android:theme="@style/radioButton"
                     />
 
                 <RadioButton
-                    android:theme="@style/radioButton"
-
                     android:id="@+id/sixradio"
+
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="12dp"
                     android:minWidth="0dp"
                     android:minHeight="0dp"
+                    android:theme="@style/radioButton"
                     app:layout_constraintBottom_toBottomOf="@id/tfourdays"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="@id/premiumtext"

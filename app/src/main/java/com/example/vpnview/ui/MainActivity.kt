@@ -1,0 +1,106 @@
+package com.example.vpnview.ui
+
+import android.os.Bundle
+import android.util.Log
+import android.view.View
+import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.findNavController
+import com.example.vpnview.R
+import com.example.vpnview.databinding.ActivityMainBinding
+import com.google.android.material.bottomnavigation.BottomNavigationView
+import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
+
+@AndroidEntryPoint
+class MainActivity : AppCompatActivity() {
+    private lateinit var binding: ActivityMainBinding
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        initView()
+
+        val bottomnav = binding.bottomNavigationView
+        bottomnav.setOnNavigationItemSelectedListener(navListener)
+//binding.bottomNavigationView.setSel
+    }
+
+
+    private fun initView() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                findNavController(R.id.fragmentContainerView).currentBackStack.collectLatest { list ->
+                    if (list.last().destination.id == R.id.homeFragment) {
+                        Log.e("anr", "anr")
+                        bottomUIController(true)
+                    } else if (list.last().destination.id == R.id.splash) {
+                        bottomUIController(false)
+                    } else if (list.last().destination.id == R.id.diagonisticFragment) {
+                        bottomUIController(true)
+                    } else if (list.last().destination.id == R.id.notificationFragment) {
+                        bottomUIController(false)
+                    }
+
+
+                }
+            }
+        }
+    }
+
+    override fun onBackPressed() {
+        super.onBackPressed()
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                findNavController(R.id.fragmentContainerView).currentBackStack.collectLatest { list ->
+                    if (list.last().destination.id == R.id.homeFragment) {
+                        finish()
+                    }
+                }
+            }
+        }
+    }
+
+    private fun bottomUIController(boolean: Boolean) {
+        if (boolean) {
+            binding.bottomNavigationView.visibility = View.VISIBLE
+
+        } else {
+            binding.bottomNavigationView.visibility = View.GONE
+
+        }
+
+    }
+
+
+    private val navListener = BottomNavigationView.OnNavigationItemSelectedListener { item ->
+        when (item.itemId) {
+            R.id.home -> {
+                findNavController(R.id.fragmentContainerView).navigate(R.id.homeFragment)
+
+
+            }
+
+            R.id.settings -> {
+
+                findNavController(R.id.fragmentContainerView).navigate(R.id.settingsFragment)
+            }
+
+            R.id.location -> {
+
+                findNavController(R.id.fragmentContainerView).navigate(R.id.serverlistFragment)
+            }
+
+            R.id.support -> {
+
+                findNavController(R.id.fragmentContainerView).navigate(R.id.supportFragment)
+            }
+        }
+        true
+    }
+}

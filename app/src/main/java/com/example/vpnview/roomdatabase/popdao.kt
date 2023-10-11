@@ -9,17 +9,22 @@ import androidx.room.Update
 @Dao
 interface popdao {
     @Query("SELECT * FROM POP")
-     fun getAll(): List<VpnPopCustom>
-@Query("SELECT * FROM POP WHERE isFav=1")
-fun getFavserver():List<VpnPopCustom>
+    fun getAll(): List<VpnPopCustom>
+
+    @Query("SELECT * FROM POP WHERE isFav=1")
+    fun getFavserver(): List<VpnPopCustom>
+
     @Query("UPDATE POP SET serverconnected = 0")
     suspend fun updateAllToFalse()
+
     @Query("SELECT * FROM POP WHERE serverconnected=1")
-     fun getselectedserver():VpnPopCustom
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-     suspend fun insertAll(pops:List<VpnPopCustom>)
+    fun getselectedserver(): VpnPopCustom
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertAll(pops: List<VpnPopCustom>)
+
     @Update
-    suspend fun update(pop:VpnPopCustom)
+    suspend fun update(pop: VpnPopCustom)
 //    @Delete
 //    suspend fun delete(pop: VIEW)
 }

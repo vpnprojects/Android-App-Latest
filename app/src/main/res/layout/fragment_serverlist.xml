@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".server.ServerlistFragment">
+    tools:context=".ui.server.ServerlistFragment">
 
     <TextView
         android:id="@+id/servertitle"
@@ -80,10 +80,10 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/fastestconstraint"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="35dp"
-        android:id="@+id/fastestconstraint"
         app:layout_constraintEnd_toEndOf="@id/searchView"
         app:layout_constraintStart_toStartOf="@id/searchView"
         app:layout_constraintTop_toBottomOf="@id/searchView">
@@ -103,165 +103,161 @@
             android:layout_height="wrap_content"
 
             android:layout_marginLeft="10dp"
+            android:fontFamily="@font/inter_semibold"
             android:text="Fastest         --         Quick Connect"
+            android:textColor="@color/bwgrey"
             android:textSize="16sp"
             app:layout_constraintStart_toEndOf="@id/world"
             app:layout_constraintTop_toTopOf="parent"
-android:fontFamily="@font/inter_semibold"
-android:textColor="@color/bwgrey"
 
             />
+
         <ImageView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
             android:src="@drawable/arrowthin"
-            />
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 
     <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/optionslayout"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@id/fastestconstraint"
-        app:layout_constraintStart_toStartOf="@id/searchView"
-        app:layout_constraintEnd_toEndOf="@id/searchView"
-android:id="@+id/optionslayout"
         android:layout_marginTop="35dp"
->
-<androidx.constraintlayout.widget.ConstraintLayout
-    android:layout_width="0dp"
-    android:layout_height="wrap_content"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toTopOf="parent"
-    android:id="@+id/countrycons"
-    android:layout_marginHorizontal="10dp"
-    >
+        app:layout_constraintEnd_toEndOf="@id/searchView"
+        app:layout_constraintStart_toStartOf="@id/searchView"
+        app:layout_constraintTop_toBottomOf="@id/fastestconstraint">
 
-
-<TextView
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toTopOf="parent"
-    app:layout_constraintEnd_toEndOf="parent"
-    app:layout_constraintBottom_toBottomOf="parent"
-    android:text="Country"
-    android:textColor="@color/bwgrey"
-android:textSize="17sp"
-    android:fontFamily="@font/inter_semibold"
-    android:layout_marginHorizontal="20dp"
-android:id="@+id/countrytext"
-    />
-
-<View
-    android:id="@+id/countryview"
-    android:layout_width="0dp"
-    android:layout_height="1dp"
-    app:layout_constraintTop_toBottomOf="@id/countrytext"
-    app:layout_constraintEnd_toEndOf="parent"
-    app:layout_constraintStart_toStartOf="parent"
-    android:background="@color/bwgrey"
-
-    />
-</androidx.constraintlayout.widget.ConstraintLayout>
         <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/countrycons"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            app:layout_constraintTop_toTopOf="parent"
-            android:id="@+id/citycons"
             android:layout_marginHorizontal="10dp"
-         app:layout_constraintStart_toEndOf="@id/countrycons"
-            >
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
 
 
             <TextView
+                android:id="@+id/countrytext"
                 android:layout_width="wrap_content"
-                android:layout_marginHorizontal="30dp"
                 android:layout_height="wrap_content"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginHorizontal="20dp"
+                android:fontFamily="@font/inter_semibold"
+                android:text="Country"
+                android:textColor="@color/bwgrey"
+                android:textSize="17sp"
                 app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <View
+                android:id="@+id/countryview"
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:background="@color/bwgrey"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/countrytext"
+
+                />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/citycons"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="10dp"
+            app:layout_constraintStart_toEndOf="@id/countrycons"
+            app:layout_constraintTop_toTopOf="parent">
+
+
+            <TextView
+                android:id="@+id/citytext"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="30dp"
+                android:fontFamily="@font/inter_semibold"
                 android:text="City"
                 android:textColor="@color/menuicon"
                 android:textSize="17sp"
-                android:fontFamily="@font/inter_semibold"
-                android:id="@+id/citytext"
-                />
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
             <View
                 android:id="@+id/cityview"
                 android:layout_width="0dp"
                 android:layout_height="1dp"
-                app:layout_constraintTop_toBottomOf="@id/citytext"
+                android:background="@color/menuicon"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                android:background="@color/menuicon"
+                app:layout_constraintTop_toBottomOf="@id/citytext"
 
                 />
         </androidx.constraintlayout.widget.ConstraintLayout>
+
         <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/favcons"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            app:layout_constraintTop_toTopOf="parent"
-            android:id="@+id/favcons"
             android:layout_marginHorizontal="10dp"
             app:layout_constraintStart_toEndOf="@id/citycons"
-            >
+            app:layout_constraintTop_toTopOf="parent">
 
 
             <TextView
+                android:id="@+id/favtext"
                 android:layout_width="wrap_content"
-                android:layout_marginHorizontal="20dp"
                 android:layout_height="wrap_content"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent"
+                android:layout_marginHorizontal="20dp"
+                android:fontFamily="@font/inter_semibold"
                 android:text="Favorite"
                 android:textColor="@color/menuicon"
                 android:textSize="17sp"
-                android:fontFamily="@font/inter_semibold"
-                android:id="@+id/favtext"
-                />
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
             <View
                 android:id="@+id/favview"
                 android:layout_width="0dp"
                 android:layout_height="1dp"
-                app:layout_constraintTop_toBottomOf="@id/favtext"
+                android:background="@color/menuicon"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                android:background="@color/menuicon"
+                app:layout_constraintTop_toBottomOf="@id/favtext"
 
                 />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/cityAndFavRecycler"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginTop="10dp"
-        app:layout_constraintTop_toBottomOf="@id/optionslayout"
-        tools:listitem="@layout/fragment_citelistitem"
-        app:layout_constraintEnd_toStartOf="parent"
-        app:spanCount="3"
         android:visibility="gone"
-        />
+        app:layout_constraintEnd_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/optionslayout"
+        app:spanCount="3"
+        tools:listitem="@layout/fragment_citelistitem" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/countryRecycler"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginTop="10dp"
-        app:layout_constraintTop_toBottomOf="@id/optionslayout"
-        tools:listitem="@layout/itemview_counrty_parent"
-        app:layout_constraintEnd_toStartOf="parent"
-        app:spanCount="3"
         android:visibility="visible"
+        app:layout_constraintEnd_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/optionslayout"
+        app:spanCount="3"
+        tools:listitem="@layout/itemview_counrty_parent"
 
         />
     <!--    <androidx.recyclerview.widget.RecyclerView

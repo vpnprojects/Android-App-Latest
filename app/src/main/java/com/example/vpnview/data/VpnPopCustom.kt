@@ -14,4 +14,4 @@ data class VpnPopCustom(
     val longitude: Double,
     val servercount: Int,
     var isFav: Boolean = false
-): Parcelable
+) : Parcelable

@@ -13,9 +13,9 @@ import javax.inject.Inject
 class PopViewModal @Inject constructor(
     private val mainRepository: MainRepository
 ) : ViewModel() {
-    val serverList =  MutableLiveData<List<VpnPopCustom>>()
-    val favserverlist =  MutableLiveData<List<VpnPopCustom>>()
-val selectedpop=MutableLiveData<VpnPopCustom>()
+    val serverList = MutableLiveData<List<VpnPopCustom>>()
+    val favserverlist = MutableLiveData<List<VpnPopCustom>>()
+    val selectedpop = MutableLiveData<VpnPopCustom>()
     val isInsertCompleted = MutableLiveData(false)
     fun insert(pops: List<VpnPopCustom>) {
         CoroutineScope(Dispatchers.Main).launch {
@@ -34,18 +34,20 @@ val selectedpop=MutableLiveData<VpnPopCustom>()
         CoroutineScope(Dispatchers.Main).launch {
             var poplist: List<VpnPopCustom>? = null
             CoroutineScope(Dispatchers.IO).launch {
-                 poplist = mainRepository.getPops()
+                poplist = mainRepository.getPops()
             }.invokeOnCompletion {
-                if(it == null && poplist!= null){
+                if (it == null && poplist != null) {
                     serverList.postValue(poplist!!)
                 }
             }
         }
 
     }
-    fun getselectedpop():VpnPopCustom{
+
+    fun getLastSelectedServer(): VpnPopCustom {
         return mainRepository.getselectedpop()
     }
+
     fun getfavPops() {
 
         CoroutineScope(Dispatchers.Main).launch {
@@ -53,13 +55,14 @@ val selectedpop=MutableLiveData<VpnPopCustom>()
             CoroutineScope(Dispatchers.IO).launch {
                 favpoplist = mainRepository.getfavPops()
             }.invokeOnCompletion {
-                if(it == null && favpoplist!= null){
+                if (it == null && favpoplist != null) {
                     favserverlist.postValue(favpoplist!!)
                 }
             }
         }
 
     }
+
     fun updatepop(pop: VpnPopCustom) {
         CoroutineScope(Dispatchers.Main).launch {
             CoroutineScope(Dispatchers.IO).launch {
@@ -69,6 +72,7 @@ val selectedpop=MutableLiveData<VpnPopCustom>()
             }
         }
     }
+
     fun updateallpoptofalse() {
         CoroutineScope(Dispatchers.Main).launch {
             CoroutineScope(Dispatchers.IO).launch {

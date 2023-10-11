@@ -6,7 +6,7 @@
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="20dp"
     android:layout_marginVertical="10dp"
-    tools:context=".server.CitelistitemFragment">
+    tools:context=".ui.server.CitelistitemFragment">
 
     <ImageView
         android:id="@+id/flagitem"

@@ -13,14 +13,14 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 object DatabaseModule {
 
-        @Provides
-        @Singleton
-        fun providesDatabase(
-            @ApplicationContext context: Context,
-        ): Maindatabse = Room.databaseBuilder(
-            context,
-            Maindatabse::class.java,
-            "POP",
-        ).allowMainThreadQueries().build()
-    }
+    @Provides
+    @Singleton
+    fun providesDatabase(
+        @ApplicationContext context: Context,
+    ): Maindatabse = Room.databaseBuilder(
+        context,
+        Maindatabse::class.java,
+        "POP",
+    ).allowMainThreadQueries().build()
+}
 
