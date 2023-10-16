@@ -3,44 +3,57 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
     android:layout_marginHorizontal="20dp"
-    android:layout_marginTop="20sp">
+    android:layout_marginTop="20sp"
+    android:layout_height="wrap_content">
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/button"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:id="@+id/button"
         android:layout_marginVertical="10dp"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:id="@+id/flagitemcountry"
+            app:layout_constraintStart_toStartOf="parent"
+            android:src="@drawable/flags"
+            app:layout_constraintTop_toTopOf="@id/countryname"
+            app:layout_constraintBottom_toBottomOf="@id/countryname"
+            android:layout_marginHorizontal="10dp"
+
+            />
 
         <TextView
-            android:id="@+id/countryname"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/inter_semibold"
+            app:layout_constraintStart_toEndOf="@id/flagitemcountry"
+            android:id="@+id/countryname"
             android:text="country"
-            android:textColor="@color/distextcolor"
             android:textSize="20sp"
-            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginHorizontal="20dp"
+
+            android:textColor="@color/distextcolor"
+            android:fontFamily="@font/inter_semibold"
 
             app:layout_constraintTop_toTopOf="parent" />
 
         <ImageView
-            android:id="@+id/arrowdown"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="20dp"
-            android:src="@drawable/arrowcountrydown"
-            app:layout_constraintBottom_toBottomOf="@id/countryname"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@id/countryname"
+            app:layout_constraintBottom_toBottomOf="@id/countryname"
+            android:src="@drawable/arrowcountrydown"
+            android:layout_marginHorizontal="20dp"
+            android:id="@+id/arrowdown"
 
             />
     </androidx.constraintlayout.widget.ConstraintLayout>
-
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/parentRecycler"
         android:layout_width="match_parent"

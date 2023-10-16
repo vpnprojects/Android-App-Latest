@@ -102,6 +102,7 @@
             android:layout_height="55dp"
             android:layout_marginStart="10dp"
             android:background="@null"
+            android:inputType="textPassword"
             android:fontFamily="@font/inter_medium"
             android:hint="Write here"
             android:textColorHint="@color/hintcolor"
@@ -115,6 +116,7 @@
             app:layout_constraintVertical_bias="0.6" />
 
         <ImageView
+            android:id="@+id/passwordvisibility"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginRight="10dp"

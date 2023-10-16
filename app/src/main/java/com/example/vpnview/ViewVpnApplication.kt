@@ -14,8 +14,13 @@ import dagger.hilt.android.HiltAndroidApp
 class ViewVpnApplication : Application() {
     override fun onCreate() {
         super.onCreate()
-
-        VpnSdk.init(
+        providesVPNSdk()
+        /*VpnSdk.init(
+            this, SdkConfig.Builder(BuildConfig.ACCOUNT_NAME, BuildConfig.API_KEY, BuildConfig.AUTH_SUFFIX).client(
+        BuildConfig.CLIENT
+            ).apiHost()
+        )*/
+        /*VpnSdk.init(
             this, SdkConfig(
                 BuildConfig.ACCOUNT_NAME,
                 BuildConfig.API_KEY,
@@ -31,8 +36,36 @@ class ViewVpnApplication : Application() {
                 BuildConfig.SERVER_LIST_API,
                 com.gentlebreeze.vpn.sdk.BuildConfig.LIMITS_API
             )
-        ).also { vpnSdk = it }
+        ).also { vpnSdk = it }*/
 
+    }
+
+    fun providesVPNSdk(): IVpnSdk {
+        val vpnSdkConfig = SdkConfig.Builder(
+            BuildConfig.ACCOUNT_NAME,
+
+            BuildConfig.API_KEY,
+            BuildConfig.AUTH_SUFFIX
+        )
+            .client(BuildConfig.CLIENT)
+            .apiHost(BuildConfig.BASE_HOSTNAME)
+            .ipGeoUrl(BuildConfig.IP_GEO)
+            .apiLoginEndpoint(BuildConfig.LOGIN_API)
+            .apiTokenRefreshEndpoint(BuildConfig.REFRESH_API)
+            .apiProtocolListEndpoint(BuildConfig.PROTOCOL_LIST_API)
+            .apiServerListEndpoint(BuildConfig.SERVER_LIST_API)
+            .apiWireGuardConnectionEndpoint(
+                "https://api.wlvpn.com/"
+            )
+            .apiWireGuardUserPassAuthEndpoint(
+                "/generate"
+            )
+            .apiWireGuardBearerAuthEndpoint(
+                "v3/wireguard"
+            )
+            .build()
+
+        return VpnSdk.init(this, vpnSdkConfig).also { vpnSdk = it }
     }
 
     fun disconnect(context: Context) {

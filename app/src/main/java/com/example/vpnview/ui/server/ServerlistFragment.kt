@@ -20,7 +20,9 @@ import com.example.vpnview.roomdatabase.PopViewModal
 import com.example.vpnview.roomdatabase.VpnPopCustom
 import com.example.vpnview.ui.server.adapters.CityandFavAdapter
 import com.example.vpnview.ui.server.adapters.CountryParentAdapter
+import com.gentlebreeze.vpn.sdk.callback.ICallback
 import com.gentlebreeze.vpn.sdk.model.VpnConnectionProtocolOptions
+import com.gentlebreeze.vpn.sdk.model.VpnPop
 import com.gentlebreeze.vpn.sdk.sort.SortOrder
 import com.gentlebreeze.vpn.sdk.sort.SortPop
 import com.gentlebreeze.vpn.sdk.sort.SortPopOption
@@ -34,6 +36,7 @@ class ServerlistFragment : Fragment() {
     private var dataList: List<VpnPopCustom>? = null
     private var favdatalist: List<VpnPopCustom>? = null
     private lateinit var countrydadapter: CountryParentAdapter
+    private val vpnPopCallback: ICallback<List<VpnPop>>? = null
 
     val viewModel: PopViewModal by activityViewModels()
     var isFavSelected = false
@@ -107,6 +110,11 @@ class ServerlistFragment : Fragment() {
         }?.onError { throwable ->
             throwable.printStackTrace()
         }?.subscribe()
+    }
+
+    override fun onDestroy() {
+        vpnPopCallback?.unsubscribe()
+        super.onDestroy()
     }
 
     private fun initView() {

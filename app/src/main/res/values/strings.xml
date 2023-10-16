@@ -1,3 +1,25 @@
 <resources>
     <string name="app_name">VpnView</string>
+    <string name="wireguard_bearer_auth_api" translatable="false">v3/wireguard</string>
+    <string name="wireguard_credentials_auth_api" translatable="false">/generate</string>
+    <string name="wireguard_endpoint_main_api">https://api.wlvpn.com/</string>
+    <string name="support_label_diagnosis_message_format" translatable="false">
+        Android diagnosis generated on:\n
+        %1$s\n
+        ========================================\n
+        User:\n
+        %2$s\n
+        ========================================\n
+        System information:\n
+        %3$s\n
+        ========================================\n
+        Settings:\n
+        %4$s\n
+        ========================================\n
+        Logs:\n
+        %5$s
+        \n\n
+    </string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

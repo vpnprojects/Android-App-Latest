@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="20dp"
+    android:layout_marginVertical="20dp"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <ImageView
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:id="@+id/appdlogo"
+        app:layout_constraintStart_toStartOf="parent"
+        android:src="@drawable/flags"
+        app:layout_constraintTop_toTopOf="@id/appsname"
+        app:layout_constraintBottom_toBottomOf="@id/appsname"
+        android:layout_marginHorizontal="10dp"
+
+        />
+
+    <TextView
+        android:id="@+id/appsname"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toEndOf="@id/appdlogo"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/splittunneladd"
+        android:text="Photos"
+        android:layout_marginHorizontal="20dp"
+        android:fontFamily="@font/inter_medium"
+        android:textColor="@color/distextcolor"
+        android:textSize="16sp" />
+
+
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/closecircle"
+        android:id="@+id/splittunneladd"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/appsname"
+        app:layout_constraintBottom_toBottomOf="@id/appsname" />
+</androidx.constraintlayout.widget.ConstraintLayout>

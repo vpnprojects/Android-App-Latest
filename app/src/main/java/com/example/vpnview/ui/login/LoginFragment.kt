@@ -1,6 +1,11 @@
 package com.example.vpnview.ui.login
 
+import android.content.Context
+import android.content.pm.ApplicationInfo
+import android.content.pm.PackageManager
+import android.graphics.drawable.Drawable
 import android.os.Bundle
+import android.text.InputType
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -12,6 +17,9 @@ import com.example.vpnview.R
 import com.example.vpnview.ViewVpnApplication
 import com.example.vpnview.databinding.FragmentLoginBinding
 import com.example.vpnview.roomdatabase.PopViewModal
+import com.example.vpnview.roomdatabaseforapplist.AppCustom
+import com.example.vpnview.roomdatabaseforapplist.AppInfo
+import com.example.vpnview.roomdatabaseforapplist.AppViewModal
 import com.example.vpnview.utils.SessionManager
 import com.gentlebreeze.vpn.sdk.model.VpnConnectionProtocolOptions
 import com.gentlebreeze.vpn.sdk.sort.SortOrder
@@ -24,8 +32,11 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class LoginFragment : Fragment() {
     private lateinit var binding: FragmentLoginBinding
-
+    private var isPasswordVisible = false
+    val appnamelist = mutableListOf<AppInfo>()
+    val appiconlist = mutableListOf<Drawable>()
     val viewModel: PopViewModal by activityViewModels()
+    val appViewModal: AppViewModal by activityViewModels()
     var isprogressbarvisible = false
 
     @Inject
@@ -43,6 +54,10 @@ class LoginFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         Log.e("enter", "enter view")
 
+        binding.passwordvisibility.setOnClickListener {
+            isPasswordVisible = !isPasswordVisible
+            togglePasswordVisibility()
+        }
         binding.loginbutton.setOnClickListener {
 
             Log.e("enter", "enter button")
@@ -58,6 +73,7 @@ class LoginFragment : Fragment() {
                     sessionManager.setUserName(binding.emailET.text.toString())
                     sessionManager.setUserPass(binding.passwordedit.text.toString())
                     fetchallpops()
+                    insertapps()
                     if (isprogressbarvisible) {
                         binding.progress.visibility = View.GONE
                         isprogressbarvisible = false
@@ -67,6 +83,68 @@ class LoginFragment : Fragment() {
                     throwable.printStackTrace()
                 }
         }
+
+    }
+
+    private fun togglePasswordVisibility() {
+        if (isPasswordVisible) {
+            // Show password
+            binding.passwordedit.inputType = InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+            binding.passwordvisibility.setImageResource(R.drawable.eyeopen) // Change to closed eye icon
+        } else {
+            // Hide password
+            binding.passwordedit.inputType =
+                InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+            binding.passwordvisibility.setImageResource(R.drawable.eye) // Change to open eye icon
+        }
+        binding.passwordedit.setSelection(binding.passwordedit.text.length)
+    }
+
+    private fun insertapps() {
+        val packageManager = requireContext().packageManager
+
+
+        val packages = packageManager.getInstalledApplications(PackageManager.GET_META_DATA)
+        for (packageInfo in packages) {
+            val packageName = packageInfo.packageName
+
+            val appname = getAppNameFromPackageName(requireContext(), packageName)
+            val appIcon: Drawable? = try {
+                packageManager.getApplicationIcon(packageName)
+            } catch (e: PackageManager.NameNotFoundException) {
+                // Handle the exception or provide a default icon
+                // For example, use a system default icon or a custom default icon
+                android.content.res.Resources.getSystem()
+                    .getDrawable(android.R.drawable.sym_def_app_icon)
+            }
+
+
+            appiconlist.add(appIcon!!)
+            appnamelist.add(AppInfo(appIcon, packageName, appname ?: "Unknown App"))
+        }
+
+        val applist = appnamelist.map { app ->
+            AppCustom(
+                packagename = app.packageName,
+                appName = app.appName,
+                appIcon = app.appIcon.toString()!!,
+                isappselected = false
+            )
+        }
+
+        Log.e("app", "${applist}")
+        appViewModal.insertapps(applist)
+    }
+
+    fun getAppNameFromPackageName(context: Context, packageName: String): String? {
+        val packageManager: PackageManager = context.packageManager
+        val applicationInfo: ApplicationInfo? = try {
+            packageManager.getApplicationInfo(packageName, 0)
+        } catch (e: PackageManager.NameNotFoundException) {
+            null
+        }
+
+        return applicationInfo?.loadLabel(packageManager)?.toString()
 
     }
 

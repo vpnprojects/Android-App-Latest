@@ -6,14 +6,21 @@ import javax.inject.Inject
 class SessionManager @Inject constructor(private val preferences: SharedPreferences) {
 
     fun getUserName() = preferences.getString("username", "")
+
     fun setUserName(value: String) {
         preferences.edit().putString("username", value).apply()
+    }
+
+    fun getLogout() = preferences.getBoolean("logout", false)
+    fun setLogout(value: Boolean) {
+        preferences.edit().putBoolean("logout", value).apply()
     }
 
     fun getUserPass() = preferences.getString("password", "")
     fun setUserPass(value: String) {
         preferences.edit().putString("password", value).apply()
     }
+
     fun getCurrentlySelectedProtocol() = preferences.getString("currentlySelectedProtocol", "")
     fun setCurrentlySelectedProtocol(value: String) {
         preferences.edit().putString("currentlySelectedProtocol", value).apply()

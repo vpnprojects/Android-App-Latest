@@ -5,15 +5,23 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.app.ActivityCompat.finishAffinity
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.example.vpnview.R
 import com.example.vpnview.ViewVpnApplication
 import com.example.vpnview.databinding.FragmentSettingsBinding
+import com.example.vpnview.utils.SessionManager
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
+
+@AndroidEntryPoint
 
 class SettingsFragment : Fragment() {
     private lateinit var binding: FragmentSettingsBinding
 
+    @Inject
+    lateinit var sessionManager: SessionManager
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -27,6 +35,7 @@ class SettingsFragment : Fragment() {
         initView()
         initClickListener()
     }
+
     private fun initClickListener() {
         binding.diagonisticconstraint.setOnClickListener {
             findNavController().navigate(R.id.diagonisticFragment)
@@ -38,6 +47,9 @@ class SettingsFragment : Fragment() {
         binding.changeplanbutton.setOnClickListener {
             findNavController().navigate(R.id.pricingFragment)
         }
+        binding.splittunelconstraint.setOnClickListener {
+            findNavController().navigate(R.id.split_TunnelFragment)
+        }
         binding.logoutconstraint.setOnClickListener {
             ViewVpnApplication.vpnSdk?.logout()
                 ?.subscribe({ unit ->
@@ -47,7 +59,7 @@ class SettingsFragment : Fragment() {
                 }) { throwable ->
                     // Handle and manipulate errors in here
                     throwable.printStackTrace()
-                    Log.e("1233", "${throwable.message}")
+                    Log.e("logout error", "${throwable.message}")
 
                 }
         }

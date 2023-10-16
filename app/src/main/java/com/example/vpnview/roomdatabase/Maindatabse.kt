@@ -6,5 +6,5 @@ import androidx.room.RoomDatabase
 
 @Database(entities = [VpnPopCustom::class], version = 1, exportSchema = false)
 abstract class Maindatabse : RoomDatabase() {
-    abstract fun PopDao(): popdao
+    abstract fun PopDao(): PopDao
 }

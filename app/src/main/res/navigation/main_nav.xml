@@ -45,6 +45,11 @@
             app:destination="@id/diagonisticFragment"
 
             />
+        <action
+            android:id="@+id/action_optionsFragment_to_login"
+            app:destination="@id/loginFragment"
+
+            />
     </fragment>
     <fragment
         android:id="@+id/pricingFragment"
@@ -70,6 +75,11 @@
         android:name="com.example.vpnview.ui.server.CitelistitemFragment"
         android:label="fragment_citelistitem"
         tools:layout="@layout/fragment_citelistitem" />
+    <fragment
+        android:id="@+id/split_TunnelFragment"
+        android:name="com.example.vpnview.Split_TunnelFragment"
+        android:label="fragment_split__tunnel"
+        tools:layout="@layout/fragment_split__tunnel" />
 
 
 </navigation>

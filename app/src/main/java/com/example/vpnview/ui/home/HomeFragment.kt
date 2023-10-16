@@ -22,14 +22,17 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
+import com.example.vpnview.BuildConfig.IKE_REMOTE_ID
 import com.example.vpnview.R
 import com.example.vpnview.ViewVpnApplication
 import com.example.vpnview.data.VpnConnectionReceiver
 import com.example.vpnview.databinding.FragmentHomeBinding
 import com.example.vpnview.roomdatabase.PopViewModal
 import com.example.vpnview.roomdatabase.VpnPopCustom
+import com.example.vpnview.roomdatabaseforapplist.AppViewModal
 import com.example.vpnview.utils.SessionManager
 import com.gentlebreeze.http.api.NetworkUnavailableException
+import com.gentlebreeze.vpn.core.configuration.ApiAuthMode
 import com.gentlebreeze.vpn.db.sqlite.BuildConfig
 import com.gentlebreeze.vpn.sdk.callback.ICallback
 import com.gentlebreeze.vpn.sdk.model.VpnConnectionConfiguration
@@ -56,8 +59,10 @@ class HomeFragment : Fragment() {
     val viewModel: PopViewModal by activityViewModels()
     private var vpnGeoDataCallback: ICallback<VpnGeoData>? = null
     private var countDownTimer: CountDownTimer? = null
+    var appNamesList: List<String>? = null
     private var totalTimeInSeconds: Long = 0
     private val handler = Handler(Looper.getMainLooper())
+    val appViewModal: AppViewModal by activityViewModels()
 
     @Inject
     lateinit var sessionManager: SessionManager
@@ -116,6 +121,16 @@ class HomeFragment : Fragment() {
         }
     }
 
+    private fun initClick() {
+        binding.disconnectedStateLayout.connectbutton.setOnClickListener {
+            startConnectingToServer()
+        }
+        binding.disconnectedStateLayout.serverinfo.setOnClickListener {
+            findNavController().popBackStack()
+            findNavController().navigate(R.id.serverlistFragment)
+        }
+    }
+
     private fun startConnectingToServer() {
         if (ViewVpnApplication.vpnSdk?.isVpnServicePrepared() != true) {
             ViewVpnApplication.vpnSdk?.prepareVpnService(this)
@@ -138,7 +153,10 @@ class HomeFragment : Fragment() {
         if (isconnected == false) {
             ViewVpnApplication.vpnSdk?.connect(
                 tempServer, notification, notificationVpnRevoked, vpnConnectionConfiguration
-            )?.subscribe({}, { it ->
+            )?.subscribe({
+                Log.e("diselectedapp", "applist")
+
+            }, { it ->
                 if (it is NetworkUnavailableException) {
                     ViewVpnApplication.vpnSdk?.refreshToken(
                         sessionManager.getUserName()!!, sessionManager.getUserPass()!!
@@ -159,15 +177,6 @@ class HomeFragment : Fragment() {
         }
     }
 
-    private fun initClick() {
-        binding.disconnectedStateLayout.connectbutton.setOnClickListener {
-            startConnectingToServer()
-        }
-        binding.disconnectedStateLayout.serverinfo.setOnClickListener{
-            findNavController().popBackStack()
-            findNavController().navigate(R.id.serverlistFragment)
-        }
-    }
 
     private fun handleNotification(): Pair<VpnNotification, VpnNotification> {
         createNotificationChannel(
@@ -269,20 +278,65 @@ class HomeFragment : Fragment() {
                 VpnConnectionProtocolOptions.OPENVPN
             if (vpnText == "OpenVPN") {
                 selectedvpnprotocol = VpnConnectionProtocolOptions.OPENVPN
+
             } else if (vpnText == "Wireguard") {
-                selectedvpnprotocol = VpnConnectionProtocolOptions.WIREGUARD
+                selectedvpnprotocol = VpnConnectionProtocolOptions.WIREGUARD.apply {
+
+                }
             } else if (vpnText == "IKEv2") {
                 selectedvpnprotocol = VpnConnectionProtocolOptions.IKEV2
 
             } else if (vpnText == "IPSec") {
             }
+
+            appNamesList = appViewModal.getdiselectedapp().map { it.packagename }
+            Log.e("diselectedapp", "${appNamesList}")
+
+
+
+
+
             Log.e("selected protocol", "${selectedvpnprotocol}")
             return VpnConnectionConfiguration.Builder(username!!, password!!).scrambleOn(false)
                 .reconnectOn(true).port(VpnPortOptions.PORT_443)
                 .vpnProtocol(VpnProtocolOptions.PROTOCOL_UDP)
+                .apiAuthMode(ApiAuthMode.BEARER_TOKEN_AUTH).splitTunnelApps(appNamesList!!)
                 .connectionProtocol(selectedvpnprotocol).debugLevel(if (BuildConfig.DEBUG) 5 else 0)
                 .build()
         }
+
+    /*    private fun buildVpnConnectionConfig(
+        ): VpnConnectionConfiguration =
+            VpnConnectionConfiguration.Builder(
+                ViewVpnApplication.vpnSdk?.getAuthInfo()?.vpnAuthUsername ?: sessionManager.getUserName() ?: "",
+                ViewVpnApplication.vpnSdk?.getAuthInfo()?.vpnAuthPassword ?: sessionManager.getUserPass() ?: ""
+            )
+                .scrambleOn(false)
+                .reconnectOn(true)
+                .remoteId(IKE_REMOTE_ID)
+                .apply {
+
+                    val vpnText = sessionManager.getCurrentlySelectedProtocol()
+
+
+                    when(general.vpnProtocol.toVpnConnectionProtocol()){
+                        VpnConnectionProtocolOptions.OPENVPN -> {
+                            port(general.port.toVpnPort())
+                        }
+                        VpnConnectionProtocolOptions.WIREGUARD -> {
+                            apiAuthMode(ApiAuthMode.BEARER_TOKEN_AUTH)
+                        }
+                        else -> {
+                            // No op
+                        }
+                    }
+
+                }
+                .vpnProtocol(general.protocol.toVpnProtocol())
+                .shouldOverrideMobileMtu(false)
+                .connectionProtocol(general.vpnProtocol.toVpnConnectionProtocol())
+                .debugLevel(if (BuildConfig.DEBUG) 5 else 0)
+                .build()*/
     val pendingOpenAppIntent: PendingIntent
         get() {
             val intentOpenApp = Intent(requireContext(), HomeFragment::class.java)
@@ -414,7 +468,6 @@ class HomeFragment : Fragment() {
             override fun run() {
                 val startTimeInSeconds = ViewVpnApplication.vpnSdk?.getConnectedTimeInSeconds()!!
 
-                Log.e("startTimeInSeconds", "${startTimeInSeconds}")
 
 
                 val hours = (startTimeInSeconds / 3600).toInt()
@@ -447,18 +500,15 @@ class HomeFragment : Fragment() {
     fun getVpnPopCallback(): ICallback<VpnGeoData>? {
 
         return ViewVpnApplication.vpnSdk?.fetchGeoInfo()?.subscribe({ vpnGeoData: VpnGeoData ->
-            // Manipulate the geo info data in here
-            binding.disconnectedStateLayout.locationvalue.text =
-                ViewVpnApplication.vpnSdk?.getConnectionInfo()?.country
 
-//                binding.disconnectedStateLayout.locationvalue.text =
-//                    ViewVpnApplication.vpnSdk?.getConnectionInfo()?.country
+            binding.disconnectedStateLayout.locationvalue.text =
+                vpnGeoData.geoCity.toString()
+
             binding.disconnectedStateLayout.ipvalue.text = vpnGeoData.geoIp.toString()
 
             Log.e("ipgeo", "${vpnGeoData}")
         }, { throwable: Throwable ->
-            // Handle any error scenario in here
-            Unit
+
         })
     }
 

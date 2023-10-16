@@ -7,7 +7,7 @@ import androidx.room.Query
 import androidx.room.Update
 
 @Dao
-interface popdao {
+interface PopDao {
     @Query("SELECT * FROM POP")
     fun getAll(): List<VpnPopCustom>
 

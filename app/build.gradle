@@ -32,7 +32,7 @@ android {
         buildConfigField 'String', 'SERVER_LIST_API', '"servers"'
         buildConfigField 'String', 'IP_GEO', '"https://ipgeo.wlvpn.com/v2?apikey=2be8ad421fbf11e4925c87fe8e914288"'
         buildConfigField 'String', 'SDK_LOG_TAG', '"VPN_SDK"'
-        buildConfigField 'String', 'WIREGUARD_ENDPOINT', '"wg_endpoint"'
+        buildConfigField 'String', 'WIREGUARD_ENDPOINT', '"https://api.wlvpn.com/"'
         buildConfigField 'String', 'CREATE_ACCOUNT_ENDPOINT', '"create_account_endpoint"'
         // Store Values
 

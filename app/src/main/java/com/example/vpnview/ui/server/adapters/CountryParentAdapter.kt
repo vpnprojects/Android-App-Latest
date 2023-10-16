@@ -6,10 +6,13 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.vpnview.databinding.ItemviewCounrtyParentBinding
 import com.example.vpnview.roomdatabase.VpnPopCustom
+import com.example.vpnview.ui.server.forcountryflags.CountryCodeUtility
+import com.example.vpnview.ui.server.forcountryflags.CountryImageUtility
 
 class CountryParentAdapter(
     var itemlist: List<Pair<String, List<com.example.vpnview.roomdatabase.VpnPopCustom>>>,
@@ -21,11 +24,18 @@ class CountryParentAdapter(
         null
     var onClickParentfav: ((pos: VpnPopCustom) -> Unit)? =
         null
+    var context: Context
+
+    init {
+        this.context = context
+    }
+
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         return ViewHolder(
             ItemviewCounrtyParentBinding.inflate(LayoutInflater.from(parent.context), parent, false)
         )
     }
+
     fun filterList(filterlist: List<Pair<String, List<com.example.vpnview.roomdatabase.VpnPopCustom>>>) {
 
         itemlist = filterlist
@@ -38,7 +48,7 @@ class CountryParentAdapter(
 
         val binding = holder.binding
         val dataItem = itemlist[position]
-
+        var coubtrycodetonumeric: String? = null
         holder.binding.countryname.text = dataItem.first
         val itemAdapter = CountryChildAdapter()
 
@@ -48,7 +58,17 @@ class CountryParentAdapter(
             adapter = itemAdapter
         }
         itemAdapter.initList(dataItem.second)
+        for (i in dataItem.second) {
+            coubtrycodetonumeric = CountryCodeUtility.getnumericocde(i.countryCode)
 
+        }
+
+        holder.binding.flagitemcountry.setImageDrawable(
+            ContextCompat.getDrawable(
+                context,
+                CountryImageUtility.getImage(coubtrycodetonumeric)
+            )
+        )
 
         holder.binding.button.setOnClickListener {
             if (isVisible) {

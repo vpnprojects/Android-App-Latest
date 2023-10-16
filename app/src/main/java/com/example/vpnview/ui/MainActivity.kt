@@ -1,6 +1,8 @@
 package com.example.vpnview.ui
 
+import android.content.pm.PackageManager
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Lifecycle
@@ -14,6 +16,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
+
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
@@ -24,7 +27,21 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         initView()
+        val packageManager = packageManager
 
+        // Get a list of all installed apps
+
+        // Get a list of all installed apps
+        val packages = packageManager.getInstalledApplications(PackageManager.GET_META_DATA)
+
+        // Iterate through the list and print package names
+
+        // Iterate through the list and print package names
+        for (packageInfo in packages) {
+            val packageName = packageInfo.packageName
+            Log.e("Package Name", "$packageName")
+
+        }
         val bottomnav = binding.bottomNavigationView
         bottomnav.setOnNavigationItemSelectedListener(navListener)
 //binding.bottomNavigationView.setSel
