@@ -3,11 +3,13 @@ package com.example.vpnview
 import android.app.Application
 import android.app.NotificationManager
 import android.content.Context
+import com.example.vpnview.ui.logs.LogTree
 import com.gentlebreeze.http.api.MirrorsConfiguration
 import com.gentlebreeze.vpn.sdk.IVpnSdk
 import com.gentlebreeze.vpn.sdk.VpnSdk
 import com.gentlebreeze.vpn.sdk.config.SdkConfig
 import dagger.hilt.android.HiltAndroidApp
+import timber.log.Timber
 
 @HiltAndroidApp
 
@@ -37,6 +39,8 @@ class ViewVpnApplication : Application() {
                 com.gentlebreeze.vpn.sdk.BuildConfig.LIMITS_API
             )
         ).also { vpnSdk = it }*/
+
+        Timber.plant(LogTree())
 
     }
 

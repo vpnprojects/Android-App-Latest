@@ -66,6 +66,6 @@ class SettingsFragment : Fragment() {
     }
 
     private fun initView() {
-
+binding.emailidsettings.text = sessionManager.getUserName()
     }
 }

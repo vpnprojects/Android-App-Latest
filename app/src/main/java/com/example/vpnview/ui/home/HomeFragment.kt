@@ -14,6 +14,7 @@ import android.os.CountDownTimer
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -74,6 +75,7 @@ class HomeFragment : Fragment() {
         binding = FragmentHomeBinding.inflate(inflater, container, false)
         Log.e("createview", "in createview")
         return binding.root
+
     }
 
 
@@ -429,7 +431,7 @@ class HomeFragment : Fragment() {
                     binding.disconnectedStateLayout.locationpinimage.setImageResource(R.drawable.location_pin)
 
                     binding.disconnectedStateLayout.connectbutton.setBackgroundResource(R.drawable.loginbutton)
-                    binding.disconnectedStateLayout.connectext.text = "Connect"
+                    binding.disconnectedStateLayout.connectext.text = "CONNECT"
                     binding.disconnectedStateLayout.disconnectedText.setTextColor(
                         ContextCompat.getColor(
                             requireContext(), R.color.red

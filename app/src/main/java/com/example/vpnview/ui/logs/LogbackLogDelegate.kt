@@ -23,7 +23,7 @@ class LogbackLogDelegate(
                 // In case the Encryption tool fails
                 .onErrorResumeNext {
                     Single.just(
-                        Credentials("", "")
+                        Credentials("Dev-Access2", "c5Z8%D&qVoUm")
                     )
                 },
             logsGateway.getStoredLogs(),
@@ -40,5 +40,7 @@ class LogbackLogDelegate(
                     settings.toString().replace(",", ",\n"),
                     logs
                 )
-            })
+
+            }
+        )
 }

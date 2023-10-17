@@ -83,6 +83,7 @@ class MainActivity : AppCompatActivity() {
                     if (list.last().destination.id == R.id.homeFragment) {
                         finish()
                     }
+
                 }
             }
         }

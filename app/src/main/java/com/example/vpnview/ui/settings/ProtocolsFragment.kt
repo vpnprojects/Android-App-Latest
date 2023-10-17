@@ -49,6 +49,7 @@ class ProtocolsFragment : Fragment() {
             sessionManager.setCurrentlySelectedProtocol(radioButton.text.toString())
         }
         val vpnText = sessionManager.getCurrentlySelectedProtocol()
+
         if (vpnText == "OpenVPN") {
             binding.openradio.isChecked = true
         } else if (vpnText == "Wireguard") {
@@ -60,7 +61,7 @@ class ProtocolsFragment : Fragment() {
         } else {
             binding.ikradio.isChecked = false
             binding.ipradio.isChecked = false
-            binding.openradio.isChecked = false
+            binding.openradio.isChecked = true
             binding.wireradio.isChecked = false
 
 

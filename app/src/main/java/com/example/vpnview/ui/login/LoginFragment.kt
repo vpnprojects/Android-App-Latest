@@ -1,9 +1,11 @@
 package com.example.vpnview.ui.login
 
 import android.content.Context
+import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
+import android.net.Uri
 import android.os.Bundle
 import android.text.InputType
 import android.util.Log
@@ -58,6 +60,16 @@ class LoginFragment : Fragment() {
             isPasswordVisible = !isPasswordVisible
             togglePasswordVisibility()
         }
+        binding.accountdetails.setOnClickListener {
+            gotowebsite()
+        }
+        binding.signup.setOnClickListener {
+            gotowebsite()
+
+        }
+        binding.privacypolicy.setOnClickListener {
+            gotowebsite()
+        }
         binding.loginbutton.setOnClickListener {
 
             Log.e("enter", "enter button")
@@ -84,6 +96,12 @@ class LoginFragment : Fragment() {
                 }
         }
 
+    }
+
+    private fun gotowebsite() {
+        val websiteUrl = "https://www.wlvpn.com/" // Replace with the URL you want to open
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(websiteUrl))
+        startActivity(intent)
     }
 
     private fun togglePasswordVisibility() {

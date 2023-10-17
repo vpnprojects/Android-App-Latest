@@ -196,13 +196,13 @@ class ServerlistFragment : Fragment() {
             binding.countryview.setBackgroundColor(
                 ContextCompat.getColor(
                     requireContext(),
-                    R.color.menuicon
+                    R.color.white
                 )
             )
             binding.favview.setBackgroundColor(
                 ContextCompat.getColor(
                     requireContext(),
-                    R.color.menuicon
+                    R.color.white
                 )
             )
 
@@ -236,13 +236,13 @@ class ServerlistFragment : Fragment() {
             binding.countryview.setBackgroundColor(
                 ContextCompat.getColor(
                     requireContext(),
-                    R.color.menuicon
+                    R.color.white
                 )
             )
             binding.cityview.setBackgroundColor(
                 ContextCompat.getColor(
                     requireContext(),
-                    R.color.menuicon
+                    R.color.white
                 )
             )
 
@@ -273,13 +273,13 @@ class ServerlistFragment : Fragment() {
             binding.favview.setBackgroundColor(
                 ContextCompat.getColor(
                     requireContext(),
-                    R.color.menuicon
+                    R.color.white
                 )
             )
             binding.cityview.setBackgroundColor(
                 ContextCompat.getColor(
                     requireContext(),
-                    R.color.menuicon
+                    R.color.white
                 )
             )
             countrydadapter.notifyDataSetChanged()
