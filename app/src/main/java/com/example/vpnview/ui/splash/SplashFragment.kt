@@ -10,11 +10,17 @@ import androidx.navigation.fragment.findNavController
 import com.example.vpnview.R
 import com.example.vpnview.ViewVpnApplication
 import com.example.vpnview.databinding.FragmentSplashBinding
+import com.example.vpnview.utils.SessionManager
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
+@AndroidEntryPoint
 class SplashFragment : Fragment() {
     var handle = Handler()
     private lateinit var binding: FragmentSplashBinding
 
+    @Inject
+    lateinit var sessionManager: SessionManager
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -25,16 +31,16 @@ class SplashFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-//        lifecycleScope.launchWhenResumed{
-//
-//        }
+
         handle.postDelayed({
+
             if (ViewVpnApplication.vpnSdk?.isUserLoggedIn() == true) {
                 findNavController().navigate(R.id.homeFragment)
 
             } else {
                 findNavController().navigate(R.id.loginFragment)
             }
+
 
         }, 1000)
     }

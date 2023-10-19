@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
+import android.content.res.ColorStateList
 import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.os.Bundle
@@ -12,6 +13,7 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
@@ -53,6 +55,7 @@ class LoginFragment : Fragment() {
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+
         super.onViewCreated(view, savedInstanceState)
         Log.e("enter", "enter view")
 
@@ -71,7 +74,21 @@ class LoginFragment : Fragment() {
             gotowebsite()
         }
         binding.loginbutton.setOnClickListener {
+            if (binding.emailET.text.isEmpty() || binding.passwordedit.text.isEmpty()) {
+                binding.emailemptywarning.visibility = View.VISIBLE
+                binding.passwordemptywaringin.visibility = View.VISIBLE
+                isprogressbarvisible = true
 
+                val toast = Toast(context)
+                toast.duration = Toast.LENGTH_SHORT
+                toast.view = layoutInflater.inflate(R.layout.layout_toast, null)
+                toast.show()
+            } else {
+                binding.emailemptywarning.visibility = View.INVISIBLE
+                binding.passwordemptywaringin.visibility = View.INVISIBLE
+                isprogressbarvisible = false
+
+            }
             Log.e("enter", "enter button")
             if (isprogressbarvisible == false) {
                 binding.progress.visibility = View.VISIBLE
@@ -82,6 +99,8 @@ class LoginFragment : Fragment() {
                 binding.emailET.text.toString(), binding.passwordedit.text.toString()
             )
                 ?.subscribe({ (accessToken, refreshToken, accountType, accountStatus, accessExpireEpoch, subEndEpoch, email) ->
+                    Log.e("login subsribe", "enter button")
+
                     sessionManager.setUserName(binding.emailET.text.toString())
                     sessionManager.setUserPass(binding.passwordedit.text.toString())
                     fetchallpops()
@@ -92,6 +111,8 @@ class LoginFragment : Fragment() {
                     }
                 })
                 { throwable ->
+                    Log.e("login throable", "enter button")
+
                     throwable.printStackTrace()
                 }
         }

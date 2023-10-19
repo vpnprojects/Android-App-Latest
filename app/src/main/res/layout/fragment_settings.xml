@@ -182,19 +182,28 @@
 
             app:layout_constraintTop_toTopOf="parent" />
 
-
-        <androidx.appcompat.widget.SwitchCompat
-            android:id="@+id/swOnOffacb"
-            android:layout_width="60dp"
-            android:layout_height="20dp"
-            android:thumb="@drawable/custom_thumb"
+        <ImageView
+            android:id="@+id/killswitcharrowdown"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/arrowthin"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:showText="false"
-            app:track="@drawable/custom_track"
+            app:layout_constraintTop_toTopOf="parent" />
 
 
-            />
+        <!--
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/swOnOffacb"
+                    android:layout_width="60dp"
+                    android:layout_height="20dp"
+                    android:thumb="@drawable/custom_thumb"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:showText="false"
+                    app:track="@drawable/custom_track"
+
+
+                    />-->
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

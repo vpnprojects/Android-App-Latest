@@ -153,7 +153,7 @@
 
                 <RadioButton
                     android:id="@+id/ikradio"
-
+                    android:visibility="gone"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="15dp"
@@ -174,6 +174,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="30dp"
                     android:layout_marginTop="10dp"
+                    android:visibility="gone"
                     android:fontFamily="@font/inter_semibold"
                     android:text="The IKEv2 protocol, or Internet Key Exchange version 2, is a widely used protocol for setting up secure communication channels in virtual private networks (VPNs)."
                     android:textColor="@color/distextcolor"
@@ -191,6 +192,7 @@
                     android:fontFamily="@font/inter_bold"
                     android:minWidth="0dp"
                     android:minHeight="0dp"
+                    android:visibility="gone"
 
                     android:text="IPSec"
                     android:textColor="@color/distextcolor"
@@ -208,6 +210,7 @@
                     android:fontFamily="@font/inter_semibold"
                     android:text="The IPSec protocol is a widely used secure network protocol that provides encryption and authentication for the transmission of data over IP networks."
                     android:textColor="@color/distextcolor"
+                    android:visibility="gone"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="@id/ipradio"
                     app:layout_constraintTop_toBottomOf="@id/ipradio" />

@@ -1,5 +1,6 @@
 package com.example.vpnview.ui.home
 
+import android.animation.Animator
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -8,13 +9,13 @@ import android.app.PendingIntent.FLAG_UPDATE_CURRENT
 import android.content.Context
 import android.content.Intent
 import android.graphics.BitmapFactory
+import android.graphics.Typeface
 import android.os.Build
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
-import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -23,7 +24,7 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
-import com.example.vpnview.BuildConfig.IKE_REMOTE_ID
+import com.airbnb.lottie.LottieDrawable
 import com.example.vpnview.R
 import com.example.vpnview.ViewVpnApplication
 import com.example.vpnview.data.VpnConnectionReceiver
@@ -64,10 +65,11 @@ class HomeFragment : Fragment() {
     private var totalTimeInSeconds: Long = 0
     private val handler = Handler(Looper.getMainLooper())
     val appViewModal: AppViewModal by activityViewModels()
+    var isconnecting = false
+    var shouldAvoidDisconnect = false
 
     @Inject
     lateinit var sessionManager: SessionManager
-
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -84,7 +86,7 @@ class HomeFragment : Fragment() {
 
         initClick()
         initView()
-
+//        sessionManager.setLogout(false)
         checkIfComingFromServerFragment()
         totalTimeInSeconds = ViewVpnApplication.vpnSdk?.getConnectedTimeInSeconds()!!
 //        startCountdown()
@@ -94,46 +96,70 @@ class HomeFragment : Fragment() {
         val value = arguments?.getBoolean("connect", false) ?: false
         val connecttonearest = arguments?.getBoolean("connecttonearest", false) ?: false
         if (connecttonearest) {
-            startconnectingtonearestserver()
+            isconnected = true
+
+            startconnectingtonearestserver(connecttonearest)
         }
         if (value) {
-            if (!isconnected) {
-                Log.e("is connected value", "${isconnected}")
+            Log.e("in value", "${isconnected}")
+            isconnected = true
+            startConnectingToServer(value)
 
-                startConnectingToServer()
-            }
 
         }
     }
 
-    private fun startconnectingtonearestserver() {
+    private fun startconnectingtonearestserver(value: Boolean) {
 
         if (ViewVpnApplication.vpnSdk?.isVpnServicePrepared() != true) {
             ViewVpnApplication.vpnSdk?.prepareVpnService(this)
         }
         val (notification, notificationVpnRevoked) = handleNotification()
-        ViewVpnApplication.vpnSdk?.connectToNearest(
-            notification, notificationVpnRevoked, vpnConnectionConfiguration
+        if (isconnected == false) {
+            ViewVpnApplication.vpnSdk?.connectToNearest(
+                notification, notificationVpnRevoked, vpnConnectionConfiguration
 
-        )?.subscribe({ it ->
-            Log.e("nearest subscribe", "${it}")
+            )?.subscribe({ it ->
+                Log.e("nearest subscribe", "${it}")
 
-        }) { it ->
-            Log.e("nearest problem", "${it.message}")
+            }) { it ->
+                Log.e("nearest problem", "${it.message}")
+            }
+
+        } else {
+            ViewVpnApplication.vpnSdk?.disconnect()?.subscribe({
+
+
+            }) { throwable ->
+                Log.e("connect problem", "not disconnected, ${throwable.message}")
+            }
+            if (value) {
+                ViewVpnApplication.vpnSdk?.connectToNearest(
+                    notification, notificationVpnRevoked, vpnConnectionConfiguration
+
+                )?.subscribe({ it ->
+                    Log.e("nearest subscribe", "${it}")
+
+                }) { it ->
+                    Log.e("nearest problem", "${it.message}")
+                }
+
+            }
         }
+
+
     }
 
     private fun initClick() {
         binding.disconnectedStateLayout.connectbutton.setOnClickListener {
-            startConnectingToServer()
+            startConnectingToServer(false)
         }
         binding.disconnectedStateLayout.serverinfo.setOnClickListener {
-            findNavController().popBackStack()
             findNavController().navigate(R.id.serverlistFragment)
         }
     }
 
-    private fun startConnectingToServer() {
+    private fun startConnectingToServer(value: Boolean) {
         if (ViewVpnApplication.vpnSdk?.isVpnServicePrepared() != true) {
             ViewVpnApplication.vpnSdk?.prepareVpnService(this)
         }
@@ -153,30 +179,52 @@ class HomeFragment : Fragment() {
         Log.e("is startConnectingToServer function", "${isconnected}")
 
         if (isconnected == false) {
-            ViewVpnApplication.vpnSdk?.connect(
+            connettovpn(
                 tempServer, notification, notificationVpnRevoked, vpnConnectionConfiguration
-            )?.subscribe({
-                Log.e("diselectedapp", "applist")
-
-            }, { it ->
-                if (it is NetworkUnavailableException) {
-                    ViewVpnApplication.vpnSdk?.refreshToken(
-                        sessionManager.getUserName()!!, sessionManager.getUserPass()!!
-                    )?.subscribe({
-                        Log.e("refresh token", "${it}")
-                    }) {
-
-                    }
-                }
-
-                Log.e("connect problem", "not connected ${it.message}")
-            })
+            )
         } else {
-            ViewVpnApplication.vpnSdk?.disconnect()?.subscribe({}) { throwable ->
+            ViewVpnApplication.vpnSdk?.disconnect()?.subscribe({
+
+
+            }) { throwable ->
                 Log.e("connect problem", "not disconnected, ${throwable.message}")
+            }
+            if (value) {
+                connettovpn(
+                    tempServer, notification, notificationVpnRevoked, vpnConnectionConfiguration
+                )
 
             }
+//            connettovpn(tempServer,notification,notificationVpnRevoked,vpnConnectionConfiguration)
+
         }
+    }
+
+    private fun connettovpn(
+        tempServer: VpnPop,
+        notification: VpnNotification,
+        notificationVpnRevoked: VpnNotification,
+        vpnConnectionConfiguration: VpnConnectionConfiguration
+    ) {
+        ViewVpnApplication.vpnSdk?.connect(
+            tempServer, notification, notificationVpnRevoked, vpnConnectionConfiguration
+        )?.subscribe({
+            Log.e("VpnConnect Funtion", "in connect function of vpn")
+//                registerVpnStateListener()
+
+        }, { it ->
+            if (it is NetworkUnavailableException) {
+                ViewVpnApplication.vpnSdk?.refreshToken(
+                    sessionManager.getUserName()!!, sessionManager.getUserPass()!!
+                )?.subscribe({
+                    Log.e("refresh token", "${it}")
+                }) {
+
+                }
+            }
+
+            Log.e("connect problem", "not connected ${it.message}")
+        })
     }
 
 
@@ -389,6 +437,35 @@ class HomeFragment : Fragment() {
         ViewVpnApplication.vpnSdk?.listenToConnectState()?.subscribe({ vpnState ->
             when (vpnState.connectionState) {
                 VpnState.CONNECTED -> {
+                    isconnecting = false
+                    Log.e("in connected", "connected")
+                    binding.disconnectedStateLayout.mainAnim.visibility = View.VISIBLE
+                    binding.disconnectedStateLayout.mainAnim.setAnimation("connected.json")
+                    binding.disconnectedStateLayout.mainAnim.repeatCount = 0
+                    binding.disconnectedStateLayout.mainAnim.playAnimation()
+                    binding.disconnectedStateLayout.mainAnim.addAnimatorListener(object :
+                        Animator.AnimatorListener {
+                        override fun onAnimationStart(p0: Animator) {
+//                            binding.disconnectedStateLayout.disconnectedText.text = "Connecting..."
+                        }
+
+                        override fun onAnimationEnd(p0: Animator) {
+                            binding.disconnectedStateLayout.disconnectedText.text = "Connected"
+                        }
+
+                        override fun onAnimationCancel(p0: Animator) {
+                        }
+
+                        override fun onAnimationRepeat(p0: Animator) {
+                            binding.disconnectedStateLayout.mainAnim.repeatCount = 0
+                        }
+
+                    })
+                    binding.disconnectedStateLayout.disconnectedlogo.visibility = View.INVISIBLE
+                    binding.disconnectedStateLayout.locipinfo.alpha = 1.0f
+                    binding.disconnectedStateLayout.timer.visibility = View.VISIBLE
+                    binding.disconnectedStateLayout.connectbutton.visibility = View.VISIBLE
+
                     Log.e("time", "${ViewVpnApplication.vpnSdk?.getConnectedTimeInSeconds()}")
                     startTimer()
 
@@ -405,9 +482,16 @@ class HomeFragment : Fragment() {
                         )
                     )
                     binding.disconnectedStateLayout.iptitle.text = "Protected IP:"
+                    binding.disconnectedStateLayout.connectingbutton.visibility = View.GONE
+
                     binding.disconnectedStateLayout.locationpinimage.setImageResource(R.drawable.locationglow)
                     binding.disconnectedStateLayout.connectbutton.setBackgroundResource(R.drawable.connectedbutton)
                     binding.disconnectedStateLayout.connectext.text = "Disconnect"
+                    binding.disconnectedStateLayout.connectext.setTextColor(
+                        ContextCompat.getColor(
+                            requireContext(), R.color.distextcolor
+                        )
+                    )
                     binding.disconnectedStateLayout.disconnectedText.setTextColor(
                         ContextCompat.getColor(
                             requireContext(), R.color.warngreen
@@ -421,10 +505,24 @@ class HomeFragment : Fragment() {
                 }
 
                 VpnState.DISCONNECTED -> {
+                    if (!shouldAvoidDisconnect) {
+                        isconnecting = false
+                        shouldAvoidDisconnect = true
+                    }
+                    Log.e("in disconnected", "disconnected")
+                    binding.disconnectedStateLayout.connectingbutton.visibility = View.GONE
+
+                    binding.disconnectedStateLayout.disconnectedlogo.visibility = View.VISIBLE
+                    binding.disconnectedStateLayout.mainAnim.visibility = View.INVISIBLE
+                    binding.disconnectedStateLayout.timer.visibility = View.VISIBLE
+
                     Handler(Looper.getMainLooper()).postDelayed({
                         getVpnPopCallback()
 
                     }, 500)
+                    binding.disconnectedStateLayout.locipinfo.alpha = 1.0f
+                    binding.disconnectedStateLayout.connectbutton.visibility = View.VISIBLE
+
                     //                    getgeodatafromlivedata()
                     binding.disconnectedStateLayout.iptitle.text = "Unprotected IP:"
 
@@ -441,6 +539,56 @@ class HomeFragment : Fragment() {
                     isconnected = false
                 }
 
+                VpnState.CONNECTING -> {
+                    binding.disconnectedStateLayout.mainAnim.visibility = View.VISIBLE
+
+                    if (!isconnecting) {
+                        Log.e("in connecting", "connecting")
+
+                        isconnecting = true
+                        binding.disconnectedStateLayout.mainAnim.setAnimation("connecting.json")
+
+                        binding.disconnectedStateLayout.mainAnim.playAnimation()
+                        binding.disconnectedStateLayout.mainAnim.repeatCount =
+                            LottieDrawable.INFINITE
+                    }
+
+                    isconnected = false
+                    shouldAvoidDisconnect = true
+
+                    Handler(Looper.getMainLooper()).postDelayed({
+                        shouldAvoidDisconnect = false
+                    }, 1000)
+
+                    Handler(Looper.getMainLooper()).postDelayed({
+                        getVpnPopCallback()
+                    }, 500)
+
+                    binding.disconnectedStateLayout.disconnectedlogo.visibility = View.INVISIBLE
+                    binding.disconnectedStateLayout.locipinfo.alpha = 0.2f
+                    binding.disconnectedStateLayout.connectingbutton.visibility = View.VISIBLE
+                    binding.disconnectedStateLayout.disconnectedText.text = "Connecting..."
+                    binding.disconnectedStateLayout.disconnectedText.setTextColor(
+                        ContextCompat.getColor(
+                            requireContext(), R.color.grey
+                        )
+                    )
+                    binding.disconnectedStateLayout.disconnectedText.typeface =
+                        Typeface.create("inter", Typeface.BOLD)
+                    binding.disconnectedStateLayout.timer.visibility = View.INVISIBLE
+                    binding.disconnectedStateLayout.connectbutton.visibility = View.GONE
+                    binding.disconnectedStateLayout.connectext.text = "Connecting..."
+                    binding.disconnectedStateLayout.connectext.setTextColor(
+                        ContextCompat.getColor(
+                            requireContext(), R.color.grey
+                        )
+                    )
+
+                    binding.disconnectedStateLayout.connectext.typeface =
+                        Typeface.create("inter", Typeface.BOLD)
+                    binding.disconnectedStateLayout.timer.visibility = View.INVISIBLE
+
+                }
             }
         }) { throwable ->
             throwable.printStackTrace()
@@ -469,7 +617,6 @@ class HomeFragment : Fragment() {
         handler.post(object : Runnable {
             override fun run() {
                 val startTimeInSeconds = ViewVpnApplication.vpnSdk?.getConnectedTimeInSeconds()!!
-
 
 
                 val hours = (startTimeInSeconds / 3600).toInt()
@@ -503,8 +650,7 @@ class HomeFragment : Fragment() {
 
         return ViewVpnApplication.vpnSdk?.fetchGeoInfo()?.subscribe({ vpnGeoData: VpnGeoData ->
 
-            binding.disconnectedStateLayout.locationvalue.text =
-                vpnGeoData.geoCity.toString()
+            binding.disconnectedStateLayout.locationvalue.text = vpnGeoData.geoCity.toString()
 
             binding.disconnectedStateLayout.ipvalue.text = vpnGeoData.geoIp.toString()
 

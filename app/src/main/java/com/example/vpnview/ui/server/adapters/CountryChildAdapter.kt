@@ -17,6 +17,7 @@ class CountryChildAdapter : RecyclerView.Adapter<CountryChildAdapter.ViewHolder>
     var dataList = mutableListOf<VpnPopCustom>()
     var oncityCLickChild: ((pos: com.example.vpnview.roomdatabase.VpnPopCustom) -> Unit)? = null
     var onFavclick: ((pop: com.example.vpnview.roomdatabase.VpnPopCustom) -> Unit)? = null
+    private var currentCheckedPosition = RecyclerView.NO_POSITION
 
     override fun onCreateViewHolder(
         parent: ViewGroup, viewType: Int
@@ -33,7 +34,7 @@ class CountryChildAdapter : RecyclerView.Adapter<CountryChildAdapter.ViewHolder>
         holder.city.text = dataItem.city
         var isserverconnected: Boolean = dataItem.isserverconnected
         var favselected: Boolean = dataItem.isFav
-        Log.e("fav selected","${favselected}")
+        Log.e("fav selected", "${favselected}")
         if (favselected == false) {
 
             holder.fav.setImageResource(R.drawable.star1)
@@ -42,6 +43,14 @@ class CountryChildAdapter : RecyclerView.Adapter<CountryChildAdapter.ViewHolder>
             holder.fav.setImageResource(R.drawable.star2)
 
 
+        }
+        holder.cityradio.setOnClickListener {
+            currentCheckedPosition = if (position == currentCheckedPosition) {
+                RecyclerView.NO_POSITION // Uncheck the RadioButton if it's already checked
+            } else {
+                position // Check the RadioButton
+            }
+            notifyDataSetChanged()
         }
         holder.fav.setOnClickListener {
             if (favselected == false) {
@@ -96,7 +105,7 @@ class CountryChildAdapter : RecyclerView.Adapter<CountryChildAdapter.ViewHolder>
 
         val city: TextView = ItemView.findViewById(R.id.citynamelist)
         val cityradio: RadioButton = ItemView.findViewById(R.id.citylistradio)
-        val countryconstraint:ConstraintLayout=ItemView.findViewById(R.id.countryconstraint)
+        val countryconstraint: ConstraintLayout = ItemView.findViewById(R.id.root)
         val fav: ImageView = itemView.findViewById(R.id.favbuttonchild)
 
 //            ItemView.root.setOnClickListener {

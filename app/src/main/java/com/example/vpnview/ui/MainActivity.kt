@@ -13,7 +13,6 @@ import com.example.vpnview.R
 import com.example.vpnview.databinding.ActivityMainBinding
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 
@@ -62,11 +61,16 @@ class MainActivity : AppCompatActivity() {
                     } else if (list.last().destination.id == R.id.notificationFragment) {
                         bottomUIController(false)
                     } else if (list.last().destination.id == R.id.serverlistFragment) {
+                        bottomUIController(true)
+
                         binding.bottomNavigationView.menu.getItem(1).isChecked = true
                     } else if (list.last().destination.id == R.id.supportFragment) {
                         binding.bottomNavigationView.menu.getItem(2).isChecked = true
                     } else if (list.last().destination.id == R.id.settingsFragment) {
                         binding.bottomNavigationView.menu.getItem(3).isChecked = true
+                    } else if (list.last().destination.id == R.id.loginFragment) {
+                        bottomUIController(false)
+
                     }
 
 
@@ -76,17 +80,31 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onBackPressed() {
-        super.onBackPressed()
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) {
-                findNavController(R.id.fragmentContainerView).currentBackStack.collectLatest { list ->
-                    if (list.last().destination.id == R.id.homeFragment) {
-                        finish()
-                    }
 
-                }
-            }
+        val navigation =
+            findNavController(R.id.fragmentContainerView).currentBackStackEntry?.destination?.id/*if (getSupportFragmentManager().getBackStackEntryCount() > 1){
+            getSupportFragmentManager().popBackStack();
+        }else {
+            finish();
+            super.onBackPressed()
+        }*/
+        if (navigation == R.id.homeFragment) {
+            finish()
+
+        } else if (navigation == R.id.supportFragment) {
+            findNavController(R.id.fragmentContainerView).popBackStack()
+        } else if (navigation == R.id.settingsFragment) {
+            findNavController(R.id.fragmentContainerView).popBackStack()
+        } else if (navigation == R.id.serverlistFragment) {
+            findNavController(R.id.fragmentContainerView).popBackStack()
+        } else if (navigation == R.id.loginFragment) {
+            finish()
+        } else if (navigation == R.id.splash) {
+            findNavController(R.id.fragmentContainerView).popBackStack()
+        } else {
+            super.onBackPressed()
         }
+
     }
 
     private fun bottomUIController(boolean: Boolean) {

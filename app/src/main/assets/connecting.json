@@ -1,0 +1,1404 @@
+{
+  "v": "5.9.0",
+  "fr": 30,
+  "ip": 0,
+  "op": 60,
+  "w": 254,
+  "h": 253,
+  "nm": "checkmark",
+  "ddd": 0,
+  "assets": [
+    {
+      "id": "image_0",
+      "w": 164,
+      "h": 50,
+      "u": "",
+      "p": "data:image/png;base64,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",
+      "e": 1
+    },
+    {
+      "id": "comp_0",
+      "nm": "Layer 1 Outlines Comp 1",
+      "fr": 30,
+      "layers": [
+        {
+          "ddd": 0,
+          "ind": 1,
+          "ty": 4,
+          "nm": "Layer 1 Outlines",
+          "sr": 1,
+          "ks": {
+            "o": {
+              "a": 0,
+              "k": 100,
+              "ix": 11
+            },
+            "r": {
+              "a": 0,
+              "k": 0,
+              "ix": 10
+            },
+            "p": {
+              "a": 0,
+              "k": [
+                150.5,
+                126,
+                0
+              ],
+              "ix": 2,
+              "l": 2
+            },
+            "a": {
+              "a": 0,
+              "k": [
+                74.75,
+                70.25,
+                0
+              ],
+              "ix": 1,
+              "l": 2
+            },
+            "s": {
+              "a": 0,
+              "k": [
+                100,
+                100,
+                100
+              ],
+              "ix": 6,
+              "l": 2
+            }
+          },
+          "ao": 0,
+          "shapes": [
+            {
+              "ty": "gr",
+              "it": [
+                {
+                  "ind": 0,
+                  "ty": "sh",
+                  "ix": 1,
+                  "ks": {
+                    "a": 0,
+                    "k": {
+                      "i": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          18.001,
+                          -36.941
+                        ],
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          1.126,
+                          2.401
+                        ],
+                        [
+                          3.353,
+                          7.15
+                        ],
+                        [
+                          4.175,
+                          8.972
+                        ],
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          -6.706,
+                          -14.301
+                        ],
+                        [
+                          -2.253,
+                          -4.802
+                        ],
+                        [
+                          -0.324,
+                          -0.69
+                        ],
+                        [
+                          -61.834,
+                          42.769
+                        ]
+                      ],
+                      "o": [
+                        [
+                          -63.726,
+                          44.078
+                        ],
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          -0.635,
+                          -1.354
+                        ],
+                        [
+                          -2.254,
+                          -4.802
+                        ],
+                        [
+                          -6.704,
+                          -14.299
+                        ],
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          4.17,
+                          8.961
+                        ],
+                        [
+                          3.352,
+                          7.149
+                        ],
+                        [
+                          0.372,
+                          0.793
+                        ],
+                        [
+                          17.992,
+                          -36.535
+                        ],
+                        [
+                          0,
+                          0
+                        ]
+                      ],
+                      "v": [
+                        [
+                          74.5,
+                          -70
+                        ],
+                        [
+                          -37.869,
+                          64.441
+                        ],
+                        [
+                          -40.577,
+                          70
+                        ],
+                        [
+                          -43.207,
+                          64.4
+                        ],
+                        [
+                          -40.528,
+                          63.046
+                        ],
+                        [
+                          -43.207,
+                          64.4
+                        ],
+                        [
+                          -43.208,
+                          64.398
+                        ],
+                        [
+                          -44.197,
+                          62.292
+                        ],
+                        [
+                          -46.876,
+                          56.583
+                        ],
+                        [
+                          -55.575,
+                          38.041
+                        ],
+                        [
+                          -73.012,
+                          1.218
+                        ],
+                        [
+                          -74.5,
+                          -1.981
+                        ],
+                        [
+                          -67.348,
+                          -1.981
+                        ],
+                        [
+                          -50.215,
+                          35.336
+                        ],
+                        [
+                          -41.518,
+                          53.876
+                        ],
+                        [
+                          -40.472,
+                          56.104
+                        ],
+                        [
+                          65.099,
+                          -70
+                        ]
+                      ],
+                      "c": true
+                    },
+                    "ix": 2
+                  },
+                  "nm": "Path 1",
+                  "mn": "ADBE Vector Shape - Group",
+                  "hd": false
+                },
+                {
+                  "ty": "fl",
+                  "c": {
+                    "a": 1,
+                    "k": [
+                      {
+                        "i": {
+                          "x": [
+                            0.833
+                          ],
+                          "y": [
+                            0.833
+                          ]
+                        },
+                        "o": {
+                          "x": [
+                            0.167
+                          ],
+                          "y": [
+                            0.167
+                          ]
+                        },
+                        "t": 76,
+                        "s": [
+                          0.949019610882,
+                          0.572549045086,
+                          0,
+                          1
+                        ]
+                      },
+                      {
+                        "t": 90,
+                        "s": [
+                          0.431372578939,
+                          0.803921628466,
+                          0.137254901961,
+                          1
+                        ]
+                      }
+                    ],
+                    "ix": 4
+                  },
+                  "o": {
+                    "a": 0,
+                    "k": 100,
+                    "ix": 5
+                  },
+                  "r": 1,
+                  "bm": 0,
+                  "nm": "Fill 1",
+                  "mn": "ADBE Vector Graphic - Fill",
+                  "hd": false
+                },
+                {
+                  "ty": "tr",
+                  "p": {
+                    "a": 0,
+                    "k": [
+                      74.75,
+                      70.25
+                    ],
+                    "ix": 2
+                  },
+                  "a": {
+                    "a": 0,
+                    "k": [
+                      0,
+                      0
+                    ],
+                    "ix": 1
+                  },
+                  "s": {
+                    "a": 0,
+                    "k": [
+                      100,
+                      100
+                    ],
+                    "ix": 3
+                  },
+                  "r": {
+                    "a": 0,
+                    "k": 0,
+                    "ix": 6
+                  },
+                  "o": {
+                    "a": 0,
+                    "k": 100,
+                    "ix": 7
+                  },
+                  "sk": {
+                    "a": 0,
+                    "k": 0,
+                    "ix": 4
+                  },
+                  "sa": {
+                    "a": 0,
+                    "k": 0,
+                    "ix": 5
+                  },
+                  "nm": "Transform"
+                }
+              ],
+              "nm": "Group 1",
+              "np": 2,
+              "cix": 2,
+              "bm": 0,
+              "ix": 1,
+              "mn": "ADBE Vector Group",
+              "hd": false
+            }
+          ],
+          "ip": 0,
+          "op": 450,
+          "st": 0,
+          "bm": 0
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "ddd": 0,
+      "ind": 1,
+      "ty": 4,
+      "nm": "Layer 2 Outlines",
+      "sr": 1,
+      "ks": {
+        "o": {
+          "a": 0,
+          "k": 100,
+          "ix": 11
+        },
+        "r": {
+          "a": 0,
+          "k": 0,
+          "ix": 10
+        },
+        "p": {
+          "a": 0,
+          "k": [
+            126.908,
+            125.342,
+            0
+          ],
+          "ix": 2,
+          "l": 2
+        },
+        "a": {
+          "a": 0,
+          "k": [
+            94.159,
+            93.593,
+            0
+          ],
+          "ix": 1,
+          "l": 2
+        },
+        "s": {
+          "a": 0,
+          "k": [
+            100,
+            100,
+            100
+          ],
+          "ix": 6,
+          "l": 2
+        }
+      },
+      "ao": 0,
+      "shapes": [
+        {
+          "ty": "gr",
+          "it": [
+            {
+              "ind": 0,
+              "ty": "sh",
+              "ix": 1,
+              "ks": {
+                "a": 0,
+                "k": {
+                  "i": [
+                    [
+                      16.215,
+                      25.822
+                    ],
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      -14.27,
+                      10.941
+                    ],
+                    [
+                      -1.306,
+                      0.922
+                    ],
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      -5.724,
+                      5.572
+                    ],
+                    [
+                      14.8,
+                      -12.085
+                    ],
+                    [
+                      22.583,
+                      0
+                    ],
+                    [
+                      0,
+                      -51.946
+                    ],
+                    [
+                      -43.336,
+                      -8.177
+                    ]
+                  ],
+                  "o": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      29.63,
+                      -54.93
+                    ],
+                    [
+                      0.499,
+                      -0.443
+                    ],
+                    [
+                      2.401,
+                      -1.753
+                    ],
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      7.279,
+                      -4.999
+                    ],
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      -16.14,
+                      -13.471
+                    ],
+                    [
+                      -51.513,
+                      0
+                    ],
+                    [
+                      0,
+                      46
+                    ],
+                    [
+                      -12.424,
+                      -26.136
+                    ]
+                  ],
+                  "v": [
+                    [
+                      -73.611,
+                      -15.91
+                    ],
+                    [
+                      -35.548,
+                      -16.268
+                    ],
+                    [
+                      -15.693,
+                      29.727
+                    ],
+                    [
+                      63.184,
+                      -66.587
+                    ],
+                    [
+                      65.988,
+                      -68.689
+                    ],
+                    [
+                      69.751,
+                      -71.316
+                    ],
+                    [
+                      69.775,
+                      -71.316
+                    ],
+                    [
+                      93.908,
+                      -89.456
+                    ],
+                    [
+                      55.774,
+                      -73.507
+                    ],
+                    [
+                      -0.637,
+                      -93.343
+                    ],
+                    [
+                      -93.908,
+                      0.711
+                    ],
+                    [
+                      -17.264,
+                      93.343
+                    ]
+                  ],
+                  "c": true
+                },
+                "ix": 2
+              },
+              "nm": "Path 1",
+              "mn": "ADBE Vector Shape - Group",
+              "hd": false
+            },
+            {
+              "ty": "fl",
+              "c": {
+                "a": 1,
+                "k": [
+                  {
+                    "i": {
+                      "x": [
+                        0.833
+                      ],
+                      "y": [
+                        0.833
+                      ]
+                    },
+                    "o": {
+                      "x": [
+                        0.167
+                      ],
+                      "y": [
+                        0.167
+                      ]
+                    },
+                    "t": 108,
+                    "s": [
+                      0.478431402468,
+                      0.478431402468,
+                      0.478431402468,
+                      1
+                    ]
+                  },
+                  {
+                    "t": 120,
+                    "s": [
+                      0.243137255311,
+                      0.529411792755,
+                      0.784313738346,
+                      1
+                    ]
+                  }
+                ],
+                "ix": 4
+              },
+              "o": {
+                "a": 0,
+                "k": 100,
+                "ix": 5
+              },
+              "r": 1,
+              "bm": 0,
+              "nm": "Fill 1",
+              "mn": "ADBE Vector Graphic - Fill",
+              "hd": false
+            },
+            {
+              "ty": "tr",
+              "p": {
+                "a": 0,
+                "k": [
+                  94.158,
+                  93.593
+                ],
+                "ix": 2
+              },
+              "a": {
+                "a": 0,
+                "k": [
+                  0,
+                  0
+                ],
+                "ix": 1
+              },
+              "s": {
+                "a": 0,
+                "k": [
+                  100,
+                  100
+                ],
+                "ix": 3
+              },
+              "r": {
+                "a": 0,
+                "k": 0,
+                "ix": 6
+              },
+              "o": {
+                "a": 0,
+                "k": 100,
+                "ix": 7
+              },
+              "sk": {
+                "a": 0,
+                "k": 0,
+                "ix": 4
+              },
+              "sa": {
+                "a": 0,
+                "k": 0,
+                "ix": 5
+              },
+              "nm": "Transform"
+            }
+          ],
+          "nm": "Group 1",
+          "np": 2,
+          "cix": 2,
+          "bm": 0,
+          "ix": 1,
+          "mn": "ADBE Vector Group",
+          "hd": false
+        }
+      ],
+      "ip": 0,
+      "op": 450,
+      "st": 0,
+      "bm": 0
+    },
+    {
+      "ddd": 0,
+      "ind": 2,
+      "ty": 4,
+      "nm": "Layer 3 Outlines",
+      "sr": 1,
+      "ks": {
+        "o": {
+          "a": 0,
+          "k": 100,
+          "ix": 11
+        },
+        "r": {
+          "a": 0,
+          "k": 0,
+          "ix": 10
+        },
+        "p": {
+          "a": 0,
+          "k": [
+            167.775,
+            158.315,
+            0
+          ],
+          "ix": 2,
+          "l": 2
+        },
+        "a": {
+          "a": 0,
+          "k": [
+            52.015,
+            73.935,
+            0
+          ],
+          "ix": 1,
+          "l": 2
+        },
+        "s": {
+          "a": 0,
+          "k": [
+            100,
+            100,
+            100
+          ],
+          "ix": 6,
+          "l": 2
+        }
+      },
+      "ao": 0,
+      "shapes": [
+        {
+          "ty": "gr",
+          "it": [
+            {
+              "ind": 0,
+              "ty": "sh",
+              "ix": 1,
+              "ks": {
+                "a": 0,
+                "k": {
+                  "i": [
+                    [
+                      0.187,
+                      -3.541
+                    ],
+                    [
+                      -7.178,
+                      7.775
+                    ],
+                    [
+                      -0.711,
+                      0
+                    ],
+                    [
+                      0,
+                      51.942
+                    ],
+                    [
+                      6.623,
+                      12.718
+                    ]
+                  ],
+                  "o": [
+                    [
+                      0.115,
+                      -0.894
+                    ],
+                    [
+                      0.703,
+                      0.016
+                    ],
+                    [
+                      51.51,
+                      0
+                    ],
+                    [
+                      0,
+                      -14.462
+                    ],
+                    [
+                      -87.803,
+                      75.726
+                    ]
+                  ],
+                  "v": [
+                    [
+                      -51.765,
+                      73.685
+                    ],
+                    [
+                      -43.073,
+                      61.741
+                    ],
+                    [
+                      -41.503,
+                      61.789
+                    ],
+                    [
+                      51.765,
+                      -32.261
+                    ],
+                    [
+                      40.927,
+                      -73.685
+                    ]
+                  ],
+                  "c": true
+                },
+                "ix": 2
+              },
+              "nm": "Path 1",
+              "mn": "ADBE Vector Shape - Group",
+              "hd": false
+            },
+            {
+              "ty": "fl",
+              "c": {
+                "a": 1,
+                "k": [
+                  {
+                    "i": {
+                      "x": [
+                        0.833
+                      ],
+                      "y": [
+                        0.833
+                      ]
+                    },
+                    "o": {
+                      "x": [
+                        0.167
+                      ],
+                      "y": [
+                        0.167
+                      ]
+                    },
+                    "t": 108,
+                    "s": [
+                      0.133333333333,
+                      0.156862745098,
+                      0.16862745098,
+                      1
+                    ]
+                  },
+                  {
+                    "t": 120,
+                    "s": [
+                      0.403921574354,
+                      0.509803950787,
+                      0.54509806633,
+                      1
+                    ]
+                  }
+                ],
+                "ix": 4
+              },
+              "o": {
+                "a": 0,
+                "k": 100,
+                "ix": 5
+              },
+              "r": 1,
+              "bm": 0,
+              "nm": "Fill 1",
+              "mn": "ADBE Vector Graphic - Fill",
+              "hd": false
+            },
+            {
+              "ty": "tr",
+              "p": {
+                "a": 0,
+                "k": [
+                  52.015,
+                  73.935
+                ],
+                "ix": 2
+              },
+              "a": {
+                "a": 0,
+                "k": [
+                  0,
+                  0
+                ],
+                "ix": 1
+              },
+              "s": {
+                "a": 0,
+                "k": [
+                  100,
+                  100
+                ],
+                "ix": 3
+              },
+              "r": {
+                "a": 0,
+                "k": 0,
+                "ix": 6
+              },
+              "o": {
+                "a": 0,
+                "k": 100,
+                "ix": 7
+              },
+              "sk": {
+                "a": 0,
+                "k": 0,
+                "ix": 4
+              },
+              "sa": {
+                "a": 0,
+                "k": 0,
+                "ix": 5
+              },
+              "nm": "Transform"
+            }
+          ],
+          "nm": "Group 1",
+          "np": 2,
+          "cix": 2,
+          "bm": 0,
+          "ix": 1,
+          "mn": "ADBE Vector Group",
+          "hd": false
+        }
+      ],
+      "ip": 0,
+      "op": 450,
+      "st": 0,
+      "bm": 0
+    },
+    {
+      "ddd": 0,
+      "ind": 3,
+      "ty": 0,
+      "nm": "Layer 1 Outlines Comp 1",
+      "refId": "comp_0",
+      "sr": 1,
+      "ks": {
+        "o": {
+          "a": 1,
+          "k": [
+            {
+              "i": {
+                "x": [
+                  0.833
+                ],
+                "y": [
+                  0.833
+                ]
+              },
+              "o": {
+                "x": [
+                  0.167
+                ],
+                "y": [
+                  0.167
+                ]
+              },
+              "t": 108,
+              "s": [
+                100
+              ]
+            },
+            {
+              "t": 120,
+              "s": [
+                0
+              ]
+            }
+          ],
+          "ix": 11
+        },
+        "r": {
+          "a": 0,
+          "k": 0,
+          "ix": 10
+        },
+        "p": {
+          "a": 0,
+          "k": [
+            127,
+            126.5,
+            0
+          ],
+          "ix": 2,
+          "l": 2
+        },
+        "a": {
+          "a": 0,
+          "k": [
+            127,
+            126.5,
+            0
+          ],
+          "ix": 1,
+          "l": 2
+        },
+        "s": {
+          "a": 0,
+          "k": [
+            100,
+            100,
+            100
+          ],
+          "ix": 6,
+          "l": 2
+        }
+      },
+      "ao": 0,
+      "hasMask": true,
+      "masksProperties": [
+        {
+          "inv": false,
+          "mode": "a",
+          "pt": {
+            "a": 1,
+            "k": [
+              {
+                "i": {
+                  "x": 0.667,
+                  "y": 1
+                },
+                "o": {
+                  "x": 0.333,
+                  "y": 0
+                },
+                "t": 58,
+                "s": [
+                  {
+                    "i": [
+                      [
+                        59.647,
+                        0
+                      ],
+                      [
+                        0,
+                        -59.647
+                      ],
+                      [
+                        -59.647,
+                        0
+                      ],
+                      [
+                        0,
+                        59.647
+                      ]
+                    ],
+                    "o": [
+                      [
+                        -59.647,
+                        0
+                      ],
+                      [
+                        0,
+                        59.647
+                      ],
+                      [
+                        59.647,
+                        0
+                      ],
+                      [
+                        0,
+                        -59.647
+                      ]
+                    ],
+                    "v": [
+                      [
+                        -36.5,
+                        24
+                      ],
+                      [
+                        -144.5,
+                        132
+                      ],
+                      [
+                        -36.5,
+                        240
+                      ],
+                      [
+                        71.5,
+                        132
+                      ]
+                    ],
+                    "c": true
+                  }
+                ]
+              },
+              {
+                "i": {
+                  "x": 0.667,
+                  "y": 1
+                },
+                "o": {
+                  "x": 0.333,
+                  "y": 0
+                },
+                "t": 70,
+                "s": [
+                  {
+                    "i": [
+                      [
+                        59.647,
+                        0
+                      ],
+                      [
+                        0,
+                        -59.647
+                      ],
+                      [
+                        -59.647,
+                        0
+                      ],
+                      [
+                        0,
+                        59.647
+                      ]
+                    ],
+                    "o": [
+                      [
+                        -59.647,
+                        0
+                      ],
+                      [
+                        0,
+                        59.647
+                      ],
+                      [
+                        59.647,
+                        0
+                      ],
+                      [
+                        0,
+                        -59.647
+                      ]
+                    ],
+                    "v": [
+                      [
+                        2.5,
+                        73.5
+                      ],
+                      [
+                        -105.5,
+                        181.5
+                      ],
+                      [
+                        2.5,
+                        289.5
+                      ],
+                      [
+                        110.5,
+                        181.5
+                      ]
+                    ],
+                    "c": true
+                  }
+                ]
+              },
+              {
+                "t": 85,
+                "s": [
+                  {
+                    "i": [
+                      [
+                        59.647,
+                        0
+                      ],
+                      [
+                        0,
+                        -59.647
+                      ],
+                      [
+                        -59.647,
+                        0
+                      ],
+                      [
+                        0,
+                        59.647
+                      ]
+                    ],
+                    "o": [
+                      [
+                        -59.647,
+                        0
+                      ],
+                      [
+                        0,
+                        59.647
+                      ],
+                      [
+                        59.647,
+                        0
+                      ],
+                      [
+                        0,
+                        -59.647
+                      ]
+                    ],
+                    "v": [
+                      [
+                        150.5,
+                        10.5
+                      ],
+                      [
+                        42.5,
+                        118.5
+                      ],
+                      [
+                        150.5,
+                        226.5
+                      ],
+                      [
+                        258.5,
+                        118.5
+                      ]
+                    ],
+                    "c": true
+                  }
+                ]
+              }
+            ],
+            "ix": 1
+          },
+          "o": {
+            "a": 0,
+            "k": 100,
+            "ix": 3
+          },
+          "x": {
+            "a": 0,
+            "k": 0,
+            "ix": 4
+          },
+          "nm": "Mask 1"
+        }
+      ],
+      "w": 254,
+      "h": 253,
+      "ip": 0,
+      "op": 450,
+      "st": 0,
+      "bm": 0
+    },
+    {
+      "ddd": 0,
+      "ind": 4,
+      "ty": 2,
+      "nm": "Layer 4",
+      "refId": "image_0",
+      "sr": 1,
+      "ks": {
+        "o": {
+          "a": 0,
+          "k": 100,
+          "ix": 11
+        },
+        "r": {
+          "a": 1,
+          "k": [
+            {
+              "i": {
+                "x": [
+                  0.833
+                ],
+                "y": [
+                  0.833
+                ]
+              },
+              "o": {
+                "x": [
+                  0.167
+                ],
+                "y": [
+                  0.167
+                ]
+              },
+              "t": 0,
+              "s": [
+                90
+              ]
+            },
+            {
+              "t": 60,
+              "s": [
+                -270
+              ]
+            }
+          ],
+          "ix": 10
+        },
+        "p": {
+          "a": 0,
+          "k": [
+            127,
+            125,
+            0
+          ],
+          "ix": 2,
+          "l": 2
+        },
+        "a": {
+          "a": 0,
+          "k": [
+            89.211,
+            123.722,
+            0
+          ],
+          "ix": 1,
+          "l": 2
+        },
+        "s": {
+          "a": 0,
+          "k": [
+            100,
+            100,
+            100
+          ],
+          "ix": 6,
+          "l": 2
+        }
+      },
+      "ao": 0,
+      "ip": 0,
+      "op": 450,
+      "st": 0,
+      "bm": 0
+    }
+  ],
+  "markers": []
+}

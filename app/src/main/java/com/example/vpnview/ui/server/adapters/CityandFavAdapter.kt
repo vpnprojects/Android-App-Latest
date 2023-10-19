@@ -24,6 +24,7 @@ class CityandFavAdapter(var itemlist: List<VpnPopCustom>, context: Context) :
     var dataList = mutableListOf<com.example.vpnview.roomdatabase.VpnPopCustom>()
     var onCLickChild: ((pos: com.example.vpnview.roomdatabase.VpnPopCustom) -> Unit)? = null
     var onFavclick: ((pop: com.example.vpnview.roomdatabase.VpnPopCustom) -> Unit)? = null
+    private var currentCheckedPosition = RecyclerView.NO_POSITION
 
     init {
         this.context = context
@@ -99,6 +100,14 @@ class CityandFavAdapter(var itemlist: List<VpnPopCustom>, context: Context) :
 
 
         }
+        holder.cityradio.setOnClickListener {
+            currentCheckedPosition = if (position == currentCheckedPosition) {
+                RecyclerView.NO_POSITION // Uncheck the RadioButton if it's already checked
+            } else {
+                position // Check the RadioButton
+            }
+            notifyDataSetChanged()
+        }
         holder.citycontrycons.setOnClickListener {
             editor.putString("name", itemview.name)
             editor.putString("city", itemview.city)
@@ -145,7 +154,7 @@ class CityandFavAdapter(var itemlist: List<VpnPopCustom>, context: Context) :
         val city: TextView = itemView.findViewById(R.id.citynamelist)
         val image: ImageView = itemView.findViewById(R.id.flagitem)
         val fav: ImageView = itemView.findViewById(R.id.favbutton)
-        val citycontrycons: ConstraintLayout = itemView.findViewById(R.id.cityconstraint)
+        val citycontrycons: ConstraintLayout = itemView.findViewById(R.id.root)
         val cityradio: RadioButton = itemView.findViewById(R.id.citylistradio)
     }
 
