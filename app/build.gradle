@@ -102,10 +102,13 @@ dependencies {
     // RxJava
     implementation("io.reactivex.rxjava2:rxjava:2.2.20")
     implementation("io.reactivex.rxjava2:rxandroid:2.1.1")
+    //pdf
+    implementation 'com.tom-roush:pdfbox-android:2.0.27.0'
 
     // RxKotlin
     implementation("io.reactivex.rxjava2:rxkotlin:2.4.0")
     //Internal libraries
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
 
     implementation("com.netprotect.licenses:app:1.0.80577")
     implementation("com.netprotect.nativencrkeyption:nativencrkeyption:1.1.0140581-SNAPSHOT")

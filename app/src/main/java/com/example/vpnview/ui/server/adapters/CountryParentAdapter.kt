@@ -53,11 +53,16 @@ class CountryParentAdapter(
         val itemAdapter = CountryChildAdapter()
 
         with(binding.parentRecycler) {
-            setHasFixedSize(true)
             layoutManager = LinearLayoutManager(binding.root.context, RecyclerView.VERTICAL, false)
+
             adapter = itemAdapter
         }
         itemAdapter.initList(dataItem.second)
+
+        binding.parentRecycler.post {
+            binding.parentRecycler.smoothScrollToPosition(itemAdapter.itemCount - 1)
+        }
+
         for (i in dataItem.second) {
             coubtrycodetonumeric = CountryCodeUtility.getnumericocde(i.countryCode)
 
@@ -92,6 +97,7 @@ class CountryParentAdapter(
         }
 
     }
+
 
     inner class ViewHolder(val binding: ItemviewCounrtyParentBinding) :
         RecyclerView.ViewHolder(binding.root) {

@@ -14,6 +14,11 @@ import androidx.fragment.app.Fragment
 import com.example.vpnview.databinding.FragmentSupportBinding
 import com.example.vpnview.ui.logs.LogbackLogsGateway
 import com.example.vpnview.utils.SessionManager
+import com.tom_roush.pdfbox.pdmodel.PDDocument
+import com.tom_roush.pdfbox.pdmodel.PDPage
+import com.tom_roush.pdfbox.pdmodel.PDPageContentStream
+import com.tom_roush.pdfbox.pdmodel.common.PDRectangle
+import com.tom_roush.pdfbox.pdmodel.font.PDType1Font
 import dagger.hilt.android.AndroidEntryPoint
 import java.io.BufferedReader
 import java.io.File
@@ -83,16 +88,61 @@ class SupportFragment : Fragment() {
         val logGateWay = LogbackLogsGateway(context?.filesDir?.path!!)
 
         val destinationFile =
-            File(requireActivity().application.filesDir, "downloaded_diagnostics_log.txt")
+            File(requireActivity().application.filesDir, "downloaded_diagnostics_log.pdf")
 
         binding.serverinfo.setOnClickListener {
             if (destinationFile.exists()) {
                 sendMail(destinationFile)
             } else {
                 Log.e("file create", "file created")
-                val destinationFile = File(context?.filesDir, "downloaded_diagnostics_log.txt")
+                val destinationFile = File(context?.filesDir, "downloaded_diagnostics_log.pdf")
                 logGateWay.downloadLogsFile(destinationFile)
-                sendMail(destinationFile)
+                val pdfDestinationFile = File(
+                    context?.filesDir,
+                    "downloaded_diagnostics_log.pdf"
+                ) // PDF destination file
+
+                try {
+                    val downloadedContent = destinationFile.readText()
+                    val lines = downloadedContent.split("\n")
+
+                    // Create a PDF document
+                    val document = PDDocument()
+                    val fontSize = 12f
+                    val font = PDType1Font.TIMES_ROMAN
+
+                    var currentPage: PDPage? = null
+                    var contentStream: PDPageContentStream? = null
+                    var yPosition = 750f // Set the starting Y position
+
+                    for (line in lines) {
+                        if (currentPage == null || yPosition < 40f) {
+                            // Create a new page when the current page is full
+                            currentPage = PDPage(PDRectangle.A4)
+                            document.addPage(currentPage)
+                            yPosition = 750f
+                            contentStream?.close()
+                            contentStream = PDPageContentStream(document, currentPage)
+                            contentStream.setFont(font, fontSize)
+                        }
+
+                        contentStream?.beginText()
+                        contentStream?.newLineAtOffset(50f, yPosition)
+                        contentStream?.showText(line)
+                        contentStream?.endText()
+                        yPosition -= fontSize // Move to the next line
+                    }
+
+                    contentStream?.close()
+                    document.save(pdfDestinationFile) // Save the PDF to the destination file
+                    document.close()
+
+                    Log.e("downloaded path", "${context?.filesDir}")
+
+                } catch (e: Exception) {
+                    Log.e("Error reading downloaded file", e.toString())
+                }
+                sendMail(pdfDestinationFile)
 
             }
         }
@@ -107,7 +157,7 @@ class SupportFragment : Fragment() {
             data = Uri.parse(MAILTO)
             clipData = ClipData.newUri(
                 requireActivity().application.contentResolver,
-                "\"downloaded_diagnostics_log.txt\"",
+                "\"downloaded_diagnostics_log.pdf\"",
                 fileUri
             )
             addFlags(FLAG_ACTIVITY_NEW_TASK)
@@ -124,7 +174,7 @@ class SupportFragment : Fragment() {
 
     private fun initData(): String {
         val destinationFile =
-            File(requireActivity().application.filesDir, "downloaded_diagnostics_log.txt")
+            File(requireActivity().application.filesDir, "downloaded_diagnostics_log.pdf")
 
         try {
             val fileReader = FileReader(destinationFile)

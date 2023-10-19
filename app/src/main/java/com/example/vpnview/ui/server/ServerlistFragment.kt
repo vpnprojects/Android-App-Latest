@@ -150,6 +150,10 @@ class ServerlistFragment : Fragment() {
                 val countrygroup = dataList!!.groupBy { it.country }
                 countrydadapter.itemlist = countrygroup.toList()
                 countrydadapter.notifyDataSetChanged()
+                binding.countryRecycler.post {
+                    binding.countryRecycler.scrollToPosition(countrydadapter.itemCount)
+                }
+
                 cityAndFavAdapter.itemlist = dataList!!
                 cityAndFavAdapter.initList(dataList!!)
                 Log.e("list", "${poplist}")
