@@ -5,9 +5,11 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.TaskStackBuilder
+import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
@@ -20,7 +22,6 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.FileProvider
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
-import androidx.test.core.app.ApplicationProvider.getApplicationContext
 import com.example.vpnview.BuildConfig
 import com.example.vpnview.R
 import com.example.vpnview.databinding.FragmentDiagonisticBinding
@@ -35,10 +36,12 @@ import com.tom_roush.pdfbox.pdmodel.PDDocument
 import com.tom_roush.pdfbox.pdmodel.PDPage
 import com.tom_roush.pdfbox.pdmodel.PDPageContentStream
 import com.tom_roush.pdfbox.pdmodel.common.PDRectangle
-import com.tom_roush.pdfbox.pdmodel.font.PDFont
 import com.tom_roush.pdfbox.pdmodel.font.PDType1Font
 import java.io.File
 import java.lang.ref.WeakReference
+
+
+private const val MAILTO = "mailto:"
 
 class DiagonisticFragment : Fragment() {
     private lateinit var binding: FragmentDiagonisticBinding
@@ -115,7 +118,7 @@ class DiagonisticFragment : Fragment() {
             contentStream?.close()
             document.save(pdfDestinationFile) // Save the PDF to the destination file
             document.close()
-
+            sendMail(pdfDestinationFile)
             showDownloadCompleteNotification(pdfDestinationFile)
             Log.e("downloaded path", "${context?.filesDir}")
 
@@ -123,6 +126,30 @@ class DiagonisticFragment : Fragment() {
             Log.e("Error reading downloaded file", e.toString())
         }
     }
+
+    private fun sendMail(destinationFile: File) {
+        val fileUri = FileProvider.getUriForFile(
+            requireActivity().application, "com.example.vpnview.fileprovider", destinationFile
+        )
+
+        Intent(Intent.ACTION_SENDTO).apply {
+            data = Uri.parse(MAILTO)
+            clipData = ClipData.newUri(
+                requireActivity().application.contentResolver,
+                "\"downloaded_diagnostics_log.pdf\"",
+                fileUri
+            )
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            putExtra(Intent.EXTRA_EMAIL, arrayOf("support@vpnview.com"))
+            putExtra(Intent.EXTRA_SUBJECT, "Support ViewVpn")
+            putExtra(Intent.EXTRA_STREAM, fileUri)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            resolveActivity(requireActivity().application.packageManager)?.let {
+                startActivity(this)
+            }
+        }
+    }
+
 
     private fun showDownloadCompleteNotification(downloadedFile: File) {
         val notificationId = 1009
@@ -146,29 +173,26 @@ class DiagonisticFragment : Fragment() {
             notificationManager.createNotificationChannel(notificationChannel)
         }
         val fileUri = FileProvider.getUriForFile(
-            requireContext()!!,
-            "com.example.vpnview.fileprovider",
-            downloadedFile
+            requireContext()!!, "com.example.vpnview.fileprovider", downloadedFile
         )
         notificationIntent.setDataAndType(fileUri, "text/plain")
         notificationIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
 
-        val pendingIntent = TaskStackBuilder.create(requireContext())
-            .addNextIntent(notificationIntent)
-            .getPendingIntent(0, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE)
+        val pendingIntent =
+            TaskStackBuilder.create(requireContext()).addNextIntent(notificationIntent)
+                .getPendingIntent(
+                    0,
+                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE
+                )
 
         val notification = NotificationCompat.Builder(requireContext(), notificationChannelId)
-            .setSmallIcon(R.drawable.notification)
-            .setContentTitle(notificationTitle)
-            .setContentText(notificationContent)
-            .setContentIntent(pendingIntent)
-            .setAutoCancel(true)
+            .setSmallIcon(R.drawable.notification).setContentTitle(notificationTitle)
+            .setContentText(notificationContent).setContentIntent(pendingIntent).setAutoCancel(true)
             .build()
 
         val notificationManager = NotificationManagerCompat.from(requireContext())
         if (ActivityCompat.checkSelfPermission(
-                requireContext(),
-                Manifest.permission.POST_NOTIFICATIONS
+                requireContext(), Manifest.permission.POST_NOTIFICATIONS
             ) != PackageManager.PERMISSION_GRANTED
         ) {
             // TODO: Consider calling

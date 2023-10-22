@@ -59,9 +59,6 @@ class CountryParentAdapter(
         }
         itemAdapter.initList(dataItem.second)
 
-        binding.parentRecycler.post {
-            binding.parentRecycler.smoothScrollToPosition(itemAdapter.itemCount - 1)
-        }
 
         for (i in dataItem.second) {
             coubtrycodetonumeric = CountryCodeUtility.getnumericocde(i.countryCode)
@@ -81,9 +78,12 @@ class CountryParentAdapter(
                 isVisible = false
             } else {
                 binding.parentRecycler.visibility = View.VISIBLE
+                binding.parentRecycler.scrollToPosition(itemAdapter.itemCount - 1)
+
                 isVisible = true
             }
         }
+//        binding.parentRecycler.smoothScrollToPosition(itemAdapter.itemCount-1)
 //        holder.binding.root.setOnClickListener {
 //                onCLickChild?.invoke(dataItem)
 //            }

@@ -150,10 +150,11 @@ class ServerlistFragment : Fragment() {
                 val countrygroup = dataList!!.groupBy { it.country }
                 countrydadapter.itemlist = countrygroup.toList()
                 countrydadapter.notifyDataSetChanged()
-                binding.countryRecycler.post {
-                    binding.countryRecycler.scrollToPosition(countrydadapter.itemCount)
+                Log.e("countrylist", "${countrygroup}")
+                /*binding.countryRecycler.post {
+                    binding.countryRecycler.smoothScrollToPosition(countrydadapter.itemCount)
                 }
-
+*/
                 cityAndFavAdapter.itemlist = dataList!!
                 cityAndFavAdapter.initList(dataList!!)
                 Log.e("list", "${poplist}")
@@ -449,7 +450,7 @@ class ServerlistFragment : Fragment() {
         }
         if (isFavSelected){
             for (item in favdatalist ?: listOf()) {
-                if (item.name.toLowerCase().contains(text.toLowerCase())) {
+                if (item.name!!.toLowerCase().contains(text.toLowerCase())) {
 
                     filteredlist.add(item)
                 }
@@ -457,7 +458,7 @@ class ServerlistFragment : Fragment() {
         }
       else{
             for (item in dataList ?: listOf()) {
-                if (item.name.toLowerCase().contains(text.toLowerCase())) {
+                if (item.name!!.toLowerCase().contains(text.toLowerCase())) {
 
                     filteredlist.add(item)
                 }

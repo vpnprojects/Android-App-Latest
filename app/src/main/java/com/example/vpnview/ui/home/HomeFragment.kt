@@ -21,6 +21,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
+import androidx.core.os.postDelayed
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
@@ -67,6 +68,7 @@ class HomeFragment : Fragment() {
     val appViewModal: AppViewModal by activityViewModels()
     var isconnecting = false
     var shouldAvoidDisconnect = false
+    var isanim = false
 
     @Inject
     lateinit var sessionManager: SessionManager
@@ -97,10 +99,12 @@ class HomeFragment : Fragment() {
         val connecttonearest = arguments?.getBoolean("connecttonearest", false) ?: false
         if (connecttonearest) {
             isconnected = true
-
+            isanim = true
             startconnectingtonearestserver(connecttonearest)
         }
         if (value) {
+            isanim = true
+
             Log.e("in value", "${isconnected}")
             isconnected = true
             startConnectingToServer(value)
@@ -152,6 +156,7 @@ class HomeFragment : Fragment() {
 
     private fun initClick() {
         binding.disconnectedStateLayout.connectbutton.setOnClickListener {
+            isanim = true
             startConnectingToServer(false)
         }
         binding.disconnectedStateLayout.serverinfo.setOnClickListener {
@@ -160,44 +165,50 @@ class HomeFragment : Fragment() {
     }
 
     private fun startConnectingToServer(value: Boolean) {
+
+
         if (ViewVpnApplication.vpnSdk?.isVpnServicePrepared() != true) {
             ViewVpnApplication.vpnSdk?.prepareVpnService(this)
         }
 
         val (notification, notificationVpnRevoked) = handleNotification()
         val lastSelectedServer = viewModel.getLastSelectedServer()
-
-        val tempServer = VpnPop(
-            lastSelectedServer.name,
-            lastSelectedServer.city,
-            lastSelectedServer.country,
-            lastSelectedServer.countryCode,
-            lastSelectedServer.latitude,
-            lastSelectedServer.longitude,
-            lastSelectedServer.serverCount,
-        )
-        Log.e("is startConnectingToServer function", "${isconnected}")
-
-        if (isconnected == false) {
-            connettovpn(
-                tempServer, notification, notificationVpnRevoked, vpnConnectionConfiguration
+        if (lastSelectedServer != null) {
+            val tempServer = VpnPop(
+                lastSelectedServer.name ?: "",
+                lastSelectedServer.city,
+                lastSelectedServer.country,
+                lastSelectedServer.countryCode,
+                lastSelectedServer.latitude,
+                lastSelectedServer.longitude,
+                lastSelectedServer.serverCount,
             )
-        } else {
-            ViewVpnApplication.vpnSdk?.disconnect()?.subscribe({
-
-
-            }) { throwable ->
-                Log.e("connect problem", "not disconnected, ${throwable.message}")
-            }
-            if (value) {
+            if (isconnected == false) {
                 connettovpn(
                     tempServer, notification, notificationVpnRevoked, vpnConnectionConfiguration
                 )
+            } else {
+                ViewVpnApplication.vpnSdk?.disconnect()?.subscribe({
 
-            }
+
+                }) { throwable ->
+                    Log.e("connect problem", "not disconnected, ${throwable.message}")
+                }
+                if (value) {
+                    connettovpn(
+                        tempServer, notification, notificationVpnRevoked, vpnConnectionConfiguration
+                    )
+
+                }
 //            connettovpn(tempServer,notification,notificationVpnRevoked,vpnConnectionConfiguration)
 
+            }
         }
+
+
+        Log.e("is startConnectingToServer function", "${isconnected}")
+
+
     }
 
     private fun connettovpn(
@@ -299,7 +310,7 @@ class HomeFragment : Fragment() {
                 requireContext(), "1001"
             ).setLocalOnly(false).setOngoing(true).setSmallIcon(R.drawable.notification)
                 .setLargeIcon(bitmapIconLarge).setVisibility(NotificationCompat.VISIBILITY_SECRET)
-                .setContentText("connecting").setContentIntent(pendingOpenAppIntent)
+                .setContentText("connected").setContentIntent(pendingOpenAppIntent)
                 .setUsesChronometer(true).setShowWhen(true)
                 .addAction(0, "Disconnect", pendingDisconnectIntent)
         }
@@ -437,37 +448,117 @@ class HomeFragment : Fragment() {
         ViewVpnApplication.vpnSdk?.listenToConnectState()?.subscribe({ vpnState ->
             when (vpnState.connectionState) {
                 VpnState.CONNECTED -> {
-                    isconnecting = false
+//                    isconnecting = false
                     Log.e("in connected", "connected")
-                    binding.disconnectedStateLayout.mainAnim.visibility = View.VISIBLE
-                    binding.disconnectedStateLayout.mainAnim.setAnimation("connected.json")
-                    binding.disconnectedStateLayout.mainAnim.repeatCount = 0
-                    binding.disconnectedStateLayout.mainAnim.playAnimation()
-                    binding.disconnectedStateLayout.mainAnim.addAnimatorListener(object :
-                        Animator.AnimatorListener {
-                        override fun onAnimationStart(p0: Animator) {
-//                            binding.disconnectedStateLayout.disconnectedText.text = "Connecting..."
-                        }
+                    if (isanim) {
+                        binding.disconnectedStateLayout.mainAnim.visibility = View.VISIBLE
+                        binding.disconnectedStateLayout.mainAnim.setAnimation("connected.json")
+                        binding.disconnectedStateLayout.mainAnim.repeatCount = 0
+                        binding.disconnectedStateLayout.mainAnim.playAnimation()
+                        binding.disconnectedStateLayout.mainAnim.addAnimatorListener(object :
+                            Animator.AnimatorListener {
+                            override fun onAnimationStart(p0: Animator) {
+                                binding.disconnectedStateLayout.disconnectedText.setTextColor(
+                                    ContextCompat.getColor(
+                                        requireContext(), R.color.grey
+                                    )
+                                )
+                                binding.disconnectedStateLayout.locipinfo.alpha = 0.5f
 
-                        override fun onAnimationEnd(p0: Animator) {
+                                binding.disconnectedStateLayout.disconnectedlogo.visibility =
+                                    View.INVISIBLE
+
+                                binding.disconnectedStateLayout.timer.visibility = View.INVISIBLE
+
+                                binding.disconnectedStateLayout.disconnectedText.text =
+                                    "Connecting..."
+                                binding.disconnectedStateLayout.connectingbutton.visibility =
+                                    View.VISIBLE
+                                binding.disconnectedStateLayout.connectbutton.visibility = View.GONE
+                                binding.disconnectedStateLayout.iptitle.text = "Unprotected IP:"
+
+                                binding.disconnectedStateLayout.locationpinimage.setImageResource(R.drawable.location_pin)
+
+                            }
+
+                            override fun onAnimationEnd(p0: Animator) {
+//                                binding.disconnectedStateLayout.disconnectedText.setTextColor(
+//                                    ContextCompat.getColor(
+//                                        requireContext(), R.color.warngreen
+//                                    )
+//                                )
+//
+//                                binding.disconnectedStateLayout.locipinfo.alpha = 1.0f
+//
+//                                binding.disconnectedStateLayout.timer.visibility = View.VISIBLE
+//                                binding.disconnectedStateLayout.disconnectedlogo.visibility=View.VISIBLE
+//
+//                                binding.disconnectedStateLayout.disconnectedlogo.setImageResource(R.drawable.connectedlogo)
+//                                binding.disconnectedStateLayout.disconnectedText.text = "Connected"
+                            }
+
+                            override fun onAnimationCancel(p0: Animator) {
+                            }
+
+                            override fun onAnimationRepeat(p0: Animator) {
+                                binding.disconnectedStateLayout.mainAnim.repeatCount = 0
+                            }
+
+                        })
+
+                        Handler(Looper.getMainLooper()).postDelayed({
+                            binding.disconnectedStateLayout.disconnectedText.setTextColor(
+                                ContextCompat.getColor(
+                                    requireContext(), R.color.warngreen
+                                )
+                            )
+
+                            binding.disconnectedStateLayout.locipinfo.alpha = 1.0f
+                            binding.disconnectedStateLayout.iptitle.text = "Protected IP:"
+
+                            binding.disconnectedStateLayout.timer.visibility = View.VISIBLE
+                            binding.disconnectedStateLayout.disconnectedlogo.visibility =
+                                View.INVISIBLE
+                            binding.disconnectedStateLayout.locationpinimage.setImageResource(R.drawable.locationglow)
+
+//                            binding.disconnectedStateLayout.disconnectedlogo.setImageResource(R.drawable.connectedlogo)
                             binding.disconnectedStateLayout.disconnectedText.text = "Connected"
-                        }
+                            binding.disconnectedStateLayout.connectingbutton.visibility = View.GONE
+                            binding.disconnectedStateLayout.connectbutton.visibility = View.VISIBLE
+                            binding.disconnectedStateLayout.connectbutton.setBackgroundResource(R.drawable.connectedbutton)
 
-                        override fun onAnimationCancel(p0: Animator) {
-                        }
 
-                        override fun onAnimationRepeat(p0: Animator) {
-                            binding.disconnectedStateLayout.mainAnim.repeatCount = 0
-                        }
+                        }, 1000)
 
-                    })
-                    binding.disconnectedStateLayout.disconnectedlogo.visibility = View.INVISIBLE
-                    binding.disconnectedStateLayout.locipinfo.alpha = 1.0f
-                    binding.disconnectedStateLayout.timer.visibility = View.VISIBLE
+                        Log.e("in connectinganim", "")
+
+                        isanim = false
+                    } else {
+                        Log.e("in connectedanim", "")
+                        binding.disconnectedStateLayout.disconnectedlogo.visibility = View.VISIBLE
+                        binding.disconnectedStateLayout.connectingbutton.visibility = View.INVISIBLE
+                        binding.disconnectedStateLayout.connectbutton.visibility = View.VISIBLE
+                        binding.disconnectedStateLayout.connectbutton.setBackgroundResource(R.drawable.connectedbutton)
+                        binding.disconnectedStateLayout.disconnectedlogo.setImageResource(R.drawable.connectedlogo)
+                        binding.disconnectedStateLayout.disconnectedText.setTextColor(
+                            ContextCompat.getColor(
+                                requireContext(), R.color.warngreen
+                            )
+                        )
+                        binding.disconnectedStateLayout.locationpinimage.setImageResource(R.drawable.locationglow)
+
+                        binding.disconnectedStateLayout.disconnectedText.text = "Connected"
+                        binding.disconnectedStateLayout.timer.visibility = View.VISIBLE
+                        binding.disconnectedStateLayout.locipinfo.alpha = 1.0f
+
+
+                    }
+                    startTimer()
+
+//                    = View.INVISIBLE
                     binding.disconnectedStateLayout.connectbutton.visibility = View.VISIBLE
 
                     Log.e("time", "${ViewVpnApplication.vpnSdk?.getConnectedTimeInSeconds()}")
-                    startTimer()
 
 
                     Handler(Looper.getMainLooper()).postDelayed({
@@ -482,37 +573,32 @@ class HomeFragment : Fragment() {
                         )
                     )
                     binding.disconnectedStateLayout.iptitle.text = "Protected IP:"
-                    binding.disconnectedStateLayout.connectingbutton.visibility = View.GONE
 
-                    binding.disconnectedStateLayout.locationpinimage.setImageResource(R.drawable.locationglow)
-                    binding.disconnectedStateLayout.connectbutton.setBackgroundResource(R.drawable.connectedbutton)
                     binding.disconnectedStateLayout.connectext.text = "Disconnect"
                     binding.disconnectedStateLayout.connectext.setTextColor(
                         ContextCompat.getColor(
                             requireContext(), R.color.distextcolor
                         )
                     )
-                    binding.disconnectedStateLayout.disconnectedText.setTextColor(
-                        ContextCompat.getColor(
-                            requireContext(), R.color.warngreen
-                        )
-                    )
-                    binding.disconnectedStateLayout.disconnectedText.text = "Connected"
+
                     isconnected = true
+
                     arguments?.putBoolean("connect", false)
                     arguments?.putBoolean("connecttonearest", false)
 
                 }
 
-                VpnState.DISCONNECTED -> {
-                    if (!shouldAvoidDisconnect) {
-                        isconnecting = false
-                        shouldAvoidDisconnect = true
-                    }
+                VpnState.DISCONNECTED -> {/* if (!shouldAvoidDisconnect) {
+                         isconnecting = false
+                         shouldAvoidDisconnect = true
+                     }*/
+
                     Log.e("in disconnected", "disconnected")
-                    binding.disconnectedStateLayout.connectingbutton.visibility = View.GONE
+                    binding.disconnectedStateLayout.connectingbutton.visibility = View.INVISIBLE
 
                     binding.disconnectedStateLayout.disconnectedlogo.visibility = View.VISIBLE
+                    binding.disconnectedStateLayout.disconnectedlogo.setImageResource(R.drawable.disconnectedlogo)
+
                     binding.disconnectedStateLayout.mainAnim.visibility = View.INVISIBLE
                     binding.disconnectedStateLayout.timer.visibility = View.VISIBLE
 
@@ -542,24 +628,27 @@ class HomeFragment : Fragment() {
                 VpnState.CONNECTING -> {
                     binding.disconnectedStateLayout.mainAnim.visibility = View.VISIBLE
 
-                    if (!isconnecting) {
-                        Log.e("in connecting", "connecting")
 
-                        isconnecting = true
-                        binding.disconnectedStateLayout.mainAnim.setAnimation("connecting.json")
+                    Log.e("in connecting", "connecting")
 
-                        binding.disconnectedStateLayout.mainAnim.playAnimation()
-                        binding.disconnectedStateLayout.mainAnim.repeatCount =
-                            LottieDrawable.INFINITE
-                    }
 
-                    isconnected = false
-                    shouldAvoidDisconnect = true
+                    binding.disconnectedStateLayout.mainAnim.setAnimation("connecting.json")
 
-                    Handler(Looper.getMainLooper()).postDelayed({
-                        shouldAvoidDisconnect = false
-                    }, 1000)
+                    binding.disconnectedStateLayout.mainAnim.playAnimation()
+                    binding.disconnectedStateLayout.mainAnim.repeatCount =
+                        LottieDrawable.INFINITE
 
+
+                    Log.e("maxframe", "${binding.disconnectedStateLayout.mainAnim}")
+
+
+
+                    isconnected = false/*   shouldAvoidDisconnect = true
+
+                       Handler(Looper.getMainLooper()).postDelayed({
+                           shouldAvoidDisconnect = false
+                       }, 1000)
+   */
                     Handler(Looper.getMainLooper()).postDelayed({
                         getVpnPopCallback()
                     }, 500)
@@ -567,6 +656,8 @@ class HomeFragment : Fragment() {
                     binding.disconnectedStateLayout.disconnectedlogo.visibility = View.INVISIBLE
                     binding.disconnectedStateLayout.locipinfo.alpha = 0.2f
                     binding.disconnectedStateLayout.connectingbutton.visibility = View.VISIBLE
+                    binding.disconnectedStateLayout.connectbutton.visibility = View.GONE
+
                     binding.disconnectedStateLayout.disconnectedText.text = "Connecting..."
                     binding.disconnectedStateLayout.disconnectedText.setTextColor(
                         ContextCompat.getColor(
@@ -576,7 +667,6 @@ class HomeFragment : Fragment() {
                     binding.disconnectedStateLayout.disconnectedText.typeface =
                         Typeface.create("inter", Typeface.BOLD)
                     binding.disconnectedStateLayout.timer.visibility = View.INVISIBLE
-                    binding.disconnectedStateLayout.connectbutton.visibility = View.GONE
                     binding.disconnectedStateLayout.connectext.text = "Connecting..."
                     binding.disconnectedStateLayout.connectext.setTextColor(
                         ContextCompat.getColor(

@@ -12,8 +12,9 @@ class SessionManager @Inject constructor(private val preferences: SharedPreferen
     }
 
     fun getLogout() = preferences.getBoolean("logout", true)
-    fun setLogout(value: Boolean) {
-        preferences.edit().putBoolean("logout", value).apply()
+    fun setLastselectedsServer(value: Boolean) {
+        preferences.edit().putBoolean("lastselectedserver", value).apply()
+
     }
 
     fun getUserPass() = preferences.getString("password", "")
