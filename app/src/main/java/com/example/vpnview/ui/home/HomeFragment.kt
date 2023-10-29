@@ -21,7 +21,6 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
-import androidx.core.os.postDelayed
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
@@ -33,6 +32,8 @@ import com.example.vpnview.databinding.FragmentHomeBinding
 import com.example.vpnview.roomdatabase.PopViewModal
 import com.example.vpnview.roomdatabase.VpnPopCustom
 import com.example.vpnview.roomdatabaseforapplist.AppViewModal
+import com.example.vpnview.ui.server.forcountryflags.CountryCodeUtility
+import com.example.vpnview.ui.server.forcountryflags.CountryImageUtility
 import com.example.vpnview.utils.SessionManager
 import com.gentlebreeze.http.api.NetworkUnavailableException
 import com.gentlebreeze.vpn.core.configuration.ApiAuthMode
@@ -63,9 +64,11 @@ class HomeFragment : Fragment() {
     private var vpnGeoDataCallback: ICallback<VpnGeoData>? = null
     private var countDownTimer: CountDownTimer? = null
     var appNamesList: List<String>? = null
+    val appViewModal: AppViewModal by activityViewModels()
+    var coubtrycodetonumeric: String? = null
+
     private var totalTimeInSeconds: Long = 0
     private val handler = Handler(Looper.getMainLooper())
-    val appViewModal: AppViewModal by activityViewModels()
     var isconnecting = false
     var shouldAvoidDisconnect = false
     var isanim = false
@@ -205,7 +208,6 @@ class HomeFragment : Fragment() {
             }
         }
 
-
         Log.e("is startConnectingToServer function", "${isconnected}")
 
 
@@ -278,7 +280,14 @@ class HomeFragment : Fragment() {
 
                 )
                 viewModel.updatepop(pop)
-
+                coubtrycodetonumeric =
+                    CountryCodeUtility.getnumericocde(copiedObj.countryCode.toString())
+                binding.disconnectedStateLayout.flag.setImageDrawable(
+                    ContextCompat.getDrawable(
+                        requireContext(),
+                        CountryImageUtility.getImage(coubtrycodetonumeric)
+                    )
+                )
 
                 binding.disconnectedStateLayout.root.visibility = View.VISIBLE
                 binding.disconnectedStateLayout.countryname.text = copiedObj.country
@@ -294,6 +303,15 @@ class HomeFragment : Fragment() {
             binding.disconnectedStateLayout.root.visibility = View.VISIBLE
             binding.disconnectedStateLayout.countryname.text = lastSelectedServer.country
             binding.disconnectedStateLayout.cityinfo.text = lastSelectedServer.city
+
+            coubtrycodetonumeric =
+                CountryCodeUtility.getnumericocde(lastSelectedServer.countryCode.toString())
+            binding.disconnectedStateLayout.flag.setImageDrawable(
+                ContextCompat.getDrawable(
+                    requireContext(),
+                    CountryImageUtility.getImage(coubtrycodetonumeric)
+                )
+            )
             binding.disconnectedStateLayout.notification.setOnClickListener {
                 findNavController().navigate(R.id.notificationFragment)
             }
@@ -334,14 +352,22 @@ class HomeFragment : Fragment() {
             val username = sessionManager.getUserName()
             val password = sessionManager.getUserPass()
             val vpnText = sessionManager.getCurrentlySelectedProtocol()
-
+            val tcpupdprotocolselection = sessionManager.getCurrentlySelectedtcpudpProtocol()
+            var tcpudprotocol: VpnProtocolOptions = VpnProtocolOptions.PROTOCOL_UDP
             var selectedvpnprotocol: VpnConnectionProtocolOptions =
                 VpnConnectionProtocolOptions.OPENVPN
+            if (tcpupdprotocolselection == "UDP") {
+                tcpudprotocol = VpnProtocolOptions.PROTOCOL_UDP
+            } else if (tcpupdprotocolselection == "TCP") {
+                tcpudprotocol = VpnProtocolOptions.PROTOCOL_TCP
+
+            }
             if (vpnText == "OpenVPN") {
                 selectedvpnprotocol = VpnConnectionProtocolOptions.OPENVPN
 
             } else if (vpnText == "Wireguard") {
                 selectedvpnprotocol = VpnConnectionProtocolOptions.WIREGUARD.apply {
+                    tcpudprotocol = VpnProtocolOptions.PROTOCOL_UDP
 
                 }
             } else if (vpnText == "IKEv2") {
@@ -358,9 +384,10 @@ class HomeFragment : Fragment() {
 
 
             Log.e("selected protocol", "${selectedvpnprotocol}")
+            Log.e("selected tcpudpprotocol", "${tcpudprotocol}")
+            Log.e("tcp or udp", "${tcpupdprotocolselection}")
             return VpnConnectionConfiguration.Builder(username!!, password!!).scrambleOn(false)
-                .reconnectOn(true).port(VpnPortOptions.PORT_443)
-                .vpnProtocol(VpnProtocolOptions.PROTOCOL_UDP)
+                .reconnectOn(true).port(VpnPortOptions.PORT_443).vpnProtocol(tcpudprotocol)
                 .apiAuthMode(ApiAuthMode.BEARER_TOKEN_AUTH).splitTunnelApps(appNamesList!!)
                 .connectionProtocol(selectedvpnprotocol).debugLevel(if (BuildConfig.DEBUG) 5 else 0)
                 .build()
@@ -626,6 +653,7 @@ class HomeFragment : Fragment() {
                 }
 
                 VpnState.CONNECTING -> {
+
                     binding.disconnectedStateLayout.mainAnim.visibility = View.VISIBLE
 
 
@@ -635,8 +663,8 @@ class HomeFragment : Fragment() {
                     binding.disconnectedStateLayout.mainAnim.setAnimation("connecting.json")
 
                     binding.disconnectedStateLayout.mainAnim.playAnimation()
-                    binding.disconnectedStateLayout.mainAnim.repeatCount =
-                        LottieDrawable.INFINITE
+                    binding.disconnectedStateLayout.mainAnim.repeatCount = LottieDrawable.INFINITE
+
 
 
                     Log.e("maxframe", "${binding.disconnectedStateLayout.mainAnim}")

@@ -73,7 +73,7 @@
             android:layout_height="wrap_content"
             android:layout_marginLeft="15dp"
             android:fontFamily="@font/inter_semibold"
-            android:text="Email us"
+            android:text="Email Support"
             android:textColor="@color/logintext"
             android:textSize="15sp"
             app:layout_constraintStart_toEndOf="@id/sms"

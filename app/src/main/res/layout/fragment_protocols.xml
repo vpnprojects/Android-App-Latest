@@ -119,24 +119,42 @@
                     android:layout_marginLeft="30dp"
                     android:layout_marginTop="10dp"
                     android:fontFamily="@font/inter_semibold"
-                    android:text="Wire Guard is a VPN protocol the way that a client (like your computer or phone) communicates with a VPN server. It only supports UDP, which uses no handshake protocols."
+
+                    android:textFontWeight="500"
                     android:textColor="@color/distextcolor"
+                    android:text="@string/wireguard"
                     app:layout_constraintEnd_toEndOf="parent" />
 
-                <RadioButton
-                    android:id="@+id/openradio"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="15dp"
-                    android:fontFamily="@font/inter_bold"
-                    android:minWidth="0dp"
-                    android:minHeight="0dp"
-                    android:text="OpenVPN"
-                    android:textColor="@color/distextcolor"
-                    android:textSize="17sp"
-                    android:theme="@style/radioButton"
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
 
-                    />
+                    <RadioButton
+                        android:id="@+id/openradio"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="15dp"
+                        android:fontFamily="@font/inter_bold"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        android:text="OpenVPN"
+                        android:textColor="@color/distextcolor"
+                        android:textSize="17sp"
+                        android:theme="@style/radioButton"
+
+                        />
+
+                    <ImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:src="@drawable/arrowcountrydown"
+                        android:layout_marginTop="15dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        android:id="@+id/openvpnback" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
 
                 <TextView
@@ -145,7 +163,9 @@
                     android:layout_marginLeft="30dp"
                     android:layout_marginTop="10dp"
                     android:fontFamily="@font/inter_semibold"
-                    android:text="The OpenVPN protocol is an open-source VPN protocol that provides secure and reliable connections for remote access."
+
+                    android:textFontWeight="500"
+                    android:text="@string/openvpntext"
                     android:textColor="@color/distextcolor"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="@id/openradio"
@@ -217,6 +237,76 @@
             </RadioGroup>
 
 
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+
+                android:padding="10dp"
+                android:id="@+id/tcpupdprotocolconstraint"
+                android:visibility="gone"
+                android:orientation="horizontal"
+                android:background="@drawable/serverprotocol"
+                app:layout_constraintTop_toBottomOf="@id/radiogroup"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginBottom="30dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/protocoltext"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    android:text="Protocol"
+                    android:textColor="#37464B"
+                    android:textSize="18sp"
+                    android:layout_marginLeft="20dp"
+                    android:layout_marginTop="15dp"
+                    android:fontFamily="@font/inter_semibold" />
+
+                <RadioGroup
+                    android:id="@+id/tcpudpradiogroup"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintTop_toTopOf="@id/protocoltext"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    android:layout_marginHorizontal="50dp"
+                    app:layout_constraintBottom_toBottomOf="@id/protocoltext"
+                    android:orientation="horizontal">
+
+                    <RadioButton
+                        android:id="@+id/udpradio"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/inter_bold"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:text="UDP"
+                        android:textColor="@color/distextcolor"
+                        android:textSize="17sp"
+                        android:theme="@style/radioButton"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <RadioButton
+                        android:id="@+id/tcpradio"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/inter_bold"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:text="TCP"
+                        android:textColor="@color/distextcolor"
+                        android:textSize="17sp"
+                        android:theme="@style/radioButton"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+
+                </RadioGroup>
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
 </LinearLayout>

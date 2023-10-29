@@ -52,13 +52,13 @@
             android:fontFamily="@font/inter_semibold"
             android:hint="Type here"
             android:inputType="text"
-            android:textSize="15sp"
             android:maxLines="1"
             android:paddingStart="15dp"
             android:paddingEnd="10dp"
             android:textAlignment="viewStart"
             android:textColor="#97AEB5"
             android:textCursorDrawable="@null"
+            android:textSize="15sp"
             tools:ignore="MissingPrefix" />
 
         <LinearLayout
@@ -85,6 +85,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="35dp"
+        android:background="@drawable/button"
         app:layout_constraintEnd_toEndOf="@id/searchView"
         app:layout_constraintStart_toStartOf="@id/searchView"
         app:layout_constraintTop_toBottomOf="@id/searchView">
@@ -137,7 +138,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="10dp"
-
+            android:background="@drawable/selectedbutton"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
@@ -161,6 +162,7 @@
                 android:layout_width="0dp"
                 android:layout_height="1dp"
                 android:background="@color/bwgrey"
+                android:visibility="gone"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/countrytext"
@@ -173,6 +175,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="10dp"
+            android:background="@drawable/button"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/favcons"
             app:layout_constraintStart_toEndOf="@id/countrycons"
@@ -197,6 +200,7 @@
                 android:id="@+id/cityview"
                 android:layout_width="0dp"
                 android:layout_height="1dp"
+                android:visibility="gone"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/citytext"
@@ -209,6 +213,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="10dp"
+            android:background="@drawable/button"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
@@ -231,6 +236,7 @@
                 android:id="@+id/favview"
                 android:layout_width="0dp"
                 android:layout_height="1dp"
+                android:visibility="gone"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/favtext"
@@ -258,8 +264,8 @@
         android:layout_marginTop="10dp"
         android:visibility="visible"
 
-        app:layout_constraintEnd_toStartOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/optionslayout"
         tools:listitem="@layout/itemview_counrty_parent"
 

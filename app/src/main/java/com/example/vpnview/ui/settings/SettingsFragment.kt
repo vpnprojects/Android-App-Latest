@@ -26,6 +26,7 @@ import javax.inject.Inject
 class SettingsFragment : Fragment() {
     private lateinit var binding: FragmentSettingsBinding
     var handle = Handler()
+    var isprogressbarvisible = false
 
     @Inject
     lateinit var sessionManager: SessionManager
@@ -63,18 +64,19 @@ class SettingsFragment : Fragment() {
             findNavController().navigate(R.id.split_TunnelFragment)
         }
         binding.logoutconstraint.setOnClickListener {
-//            sessionManager.setLogout(true)
-//            findNavController().popBackStack()
-//            findNavController().navigate(R.id.loginFragment)
-
-            if (ViewVpnApplication.vpnSdk?.isUserLoggedIn() == true) {
-
-                Log.e("userloggedin", "true")
-
+            if (isprogressbarvisible == false) {
+                binding.progress.visibility = View.VISIBLE
+                isprogressbarvisible = true
             }
+
             CoroutineScope(Dispatchers.IO).launch {
+
                 ViewVpnApplication.vpnSdk?.logout()
                     ?.subscribe({ unit ->
+                        if (isprogressbarvisible) {
+                            binding.progress.visibility = View.GONE
+                            isprogressbarvisible = false
+                        }
                         // Handle any action after a successful log out
                         findNavController().popBackStack()
                         findNavController().navigate(R.id.loginFragment)
@@ -88,6 +90,27 @@ class SettingsFragment : Fragment() {
                     }
             }
         }
+
+        /*
+                binding.logoutconstraint.setOnClickListener {
+
+                    CoroutineScope(Dispatchers.IO).launch {
+                        ViewVpnApplication.vpnSdk?.logout()
+                            ?.subscribe({ unit ->
+                                // Handle any action after a successful log out
+                                findNavController().popBackStack()
+                                findNavController().navigate(R.id.loginFragment)
+
+                            }) { throwable ->
+                                // Handle and manipulate errors in here
+                                throwable.printStackTrace()
+
+                                Log.e("logout error", "${throwable.cause}")
+
+                            }
+                    }
+                }
+        */
     }
 
     private fun initView() {

@@ -3,6 +3,22 @@
     <string name="wireguard_bearer_auth_api" translatable="false">v3/wireguard</string>
     <string name="wireguard_credentials_auth_api" translatable="false">/generate</string>
     <string name="wireguard_endpoint_main_api">https://api.wlvpn.com/</string>
+    <string name="wireguard">WireGuard is a modern and efficient VPN protocol that was designed with the goal of providing secure and high-performance network connections.
+        \n\n•<b>High Performance:</b> WireGuard is known for its exceptional speed and performance. It is designed to be lightweight and fast, making it suitable for both low-end devices and high-speed connections.
+        Its minimalistic codebase and efficient cryptographic algorithms contribute to low overhead and reduced latency.
+        \n\n•<b>Security:</b> WireGuard has a strong emphasis on security. It uses modern cryptographic techniques, including the Noise protocol framework, which is highly regarded for its security properties.
+        The protocol was designed with a focus on simplicity and minimizing the attack surface, which helps to reduce potential vulnerabilities.
+        \n\n•<b>Simplicity:</b> WireGuard is known for its simplicity and ease of use. The protocol is lightweight and concise.
+        This simplicity can reduce the chances of configuration errors and security issues."
+</string>
+
+    <string name="openvpntext">OpenVPN combines strong security with robust encryption and a well-established track record for reliability, making it a trusted choice for securing network connections.
+        \n\n•<b>Strong Encryption:</b> OpenVPN employs robust encryption methods, ensuring that your data remains confidential and secure during transmission.
+    \n\n•<b>Authentication:</b> It provides various authentication methods, adding an extra layer of security to verify users\' identities.
+        \n\n•<b>Proven Track Record:</b> OpenVPN has a long history of reliable and secure performance, with an established track record of network security.
+
+    </string>
+
     <string name="support_label_diagnosis_message_format" translatable="false">
         Android diagnosis generated on:\n
         %1$s\n

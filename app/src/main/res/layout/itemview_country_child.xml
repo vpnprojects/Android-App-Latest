@@ -6,15 +6,16 @@
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="20dp"
     android:id="@+id/root"
-    android:layout_marginVertical="10dp"
+    android:layout_marginVertical="15dp"
     tools:context=".ui.server.CitelistitemFragment">
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        android:id="@+id/countryconstraint"
-        >
+        android:id="@+id/countryconstraint">
+
         <ImageView
             android:id="@+id/flagitem"
             android:layout_width="30dp"

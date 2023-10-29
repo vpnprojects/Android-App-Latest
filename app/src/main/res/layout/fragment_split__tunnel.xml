@@ -19,8 +19,8 @@
 
             <ImageView
                 android:id="@+id/arrowback"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
                 android:layout_marginLeft="10dp"
                 android:layout_marginTop="20dp"
                 android:src="@drawable/arrowblue"
@@ -31,29 +31,33 @@
 
             <TextView
                 android:id="@+id/backtext"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="60dp"
+                android:layout_height="40dp"
                 android:layout_marginTop="20dp"
                 android:fontFamily="@font/inter_bold"
                 android:text="Back"
                 android:textColor="@color/blue"
                 app:layout_constraintStart_toEndOf="@id/arrowback"
 
-                app:layout_constraintTop_toTopOf="parent" />
+                app:layout_constraintTop_toTopOf="@id/arrowback"
+                app:layout_constraintBottom_toBottomOf="@id/arrowback" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
             android:fontFamily="@font/inter_semibold"
             android:text="Split Tunnel"
             android:textColor="@color/distextcolor"
-            android:textSize="18sp"
+            android:textSize="20sp"
+            android:layout_marginTop="10dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             android:id="@+id/tunneltext"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintBottom_toBottomOf="@id/backbutton"
+            app:layout_constraintTop_toTopOf="@id/backbutton"
+
+            />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="0dp"
@@ -61,7 +65,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             android:layout_marginHorizontal="20dp"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="35dp"
             android:id="@+id/search"
             app:layout_constraintTop_toBottomOf="@id/tunneltext">
 

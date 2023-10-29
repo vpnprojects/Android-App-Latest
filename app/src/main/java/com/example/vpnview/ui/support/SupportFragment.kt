@@ -46,7 +46,8 @@ class SupportFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         initClick()
 
-    }/*  private fun initClick() {
+    }
+    /*  private fun initClick() {
           binding.serverinfo.setOnClickListener {
               // Get the content for the email body
               val content = initData()

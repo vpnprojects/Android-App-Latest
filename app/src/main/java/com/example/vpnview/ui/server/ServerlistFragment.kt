@@ -1,5 +1,6 @@
 package com.example.vpnview.ui.server
 
+import android.app.AlertDialog
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -12,6 +13,7 @@ import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.vpnview.R
 import com.example.vpnview.ViewVpnApplication
@@ -130,7 +132,20 @@ class ServerlistFragment : Fragment() {
 
         countrydadapter = CountryParentAdapter(emptyList(), requireContext())
         binding.countryRecycler.layoutManager = LinearLayoutManager(context)
+        binding.countryRecycler.addItemDecoration(
+            DividerItemDecoration(
+                binding.countryRecycler.getContext(),
+                DividerItemDecoration.VERTICAL
+            )
+        )
+        binding.cityAndFavRecycler.addItemDecoration(
+            DividerItemDecoration(
+                binding.countryRecycler.getContext(),
+                DividerItemDecoration.VERTICAL
+            )
+        )
         binding.countryRecycler.adapter = countrydadapter
+
 
     }
 
@@ -192,18 +207,22 @@ class ServerlistFragment : Fragment() {
                 )
             )
             binding.favtext.setTextColor(ContextCompat.getColor(requireContext(), R.color.menuicon))
-            binding.cityview.setBackgroundColor(
-                ContextCompat.getColor(
-                    requireContext(),
-                    R.color.bwgrey
-                )
-            )
-            binding.countryview.setBackgroundColor(
-                ContextCompat.getColor(
-                    requireContext(),
-                    R.color.white
-                )
-            )
+            binding.citycons.setBackgroundResource(R.drawable.selectedbutton)
+            binding.countrycons.setBackgroundResource(R.drawable.button)
+            binding.favcons.setBackgroundResource(R.drawable.button)
+
+            /* binding.cityview.setBackgroundColor(
+                 ContextCompat.getColor(
+                     requireContext(),
+                     R.color.bwgrey
+                 )
+             )
+             binding.countryview.setBackgroundColor(
+                 ContextCompat.getColor(
+                     requireContext(),
+                     R.color.white
+                 )
+             )*/
             binding.favview.setBackgroundColor(
                 ContextCompat.getColor(
                     requireContext(),
@@ -232,24 +251,28 @@ class ServerlistFragment : Fragment() {
                 )
             )
             binding.favtext.setTextColor(ContextCompat.getColor(requireContext(), R.color.bwgrey))
-            binding.favview.setBackgroundColor(
-                ContextCompat.getColor(
-                    requireContext(),
-                    R.color.bwgrey
+            binding.favcons.setBackgroundResource(R.drawable.selectedbutton)
+            binding.countrycons.setBackgroundResource(R.drawable.button)
+            binding.citycons.setBackgroundResource(R.drawable.button)
+
+            /*    binding.favview.setBackgroundColor(
+                    ContextCompat.getColor(
+                        requireContext(),
+                        R.color.bwgrey
+                    )
                 )
-            )
-            binding.countryview.setBackgroundColor(
-                ContextCompat.getColor(
-                    requireContext(),
-                    R.color.white
+                binding.countryview.setBackgroundColor(
+                    ContextCompat.getColor(
+                        requireContext(),
+                        R.color.white
+                    )
                 )
-            )
-            binding.cityview.setBackgroundColor(
-                ContextCompat.getColor(
-                    requireContext(),
-                    R.color.white
-                )
-            )
+                binding.cityview.setBackgroundColor(
+                    ContextCompat.getColor(
+                        requireContext(),
+                        R.color.white
+                    )
+                )*/
 
             viewModel.getfavPops()
         }
@@ -269,24 +292,28 @@ class ServerlistFragment : Fragment() {
                 )
             )
             binding.favtext.setTextColor(ContextCompat.getColor(requireContext(), R.color.menuicon))
-            binding.countryview.setBackgroundColor(
-                ContextCompat.getColor(
-                    requireContext(),
-                    R.color.bwgrey
-                )
-            )
-            binding.favview.setBackgroundColor(
-                ContextCompat.getColor(
-                    requireContext(),
-                    R.color.white
-                )
-            )
-            binding.cityview.setBackgroundColor(
-                ContextCompat.getColor(
-                    requireContext(),
-                    R.color.white
-                )
-            )
+            binding.countrycons.setBackgroundResource(R.drawable.selectedbutton)
+            binding.favcons.setBackgroundResource(R.drawable.button)
+            binding.citycons.setBackgroundResource(R.drawable.button)
+
+            /*  binding.countryview.setBackgroundColor(
+                  ContextCompat.getColor(
+                      requireContext(),
+                      R.color.bwgrey
+                  )
+              )
+              binding.favview.setBackgroundColor(
+                  ContextCompat.getColor(
+                      requireContext(),
+                      R.color.white
+                  )
+              )
+              binding.cityview.setBackgroundColor(
+                  ContextCompat.getColor(
+                      requireContext(),
+                      R.color.white
+                  )
+              )*/
             countrydadapter.notifyDataSetChanged()
         }
         binding.fastestconstraint.setOnClickListener {
@@ -298,8 +325,7 @@ class ServerlistFragment : Fragment() {
                     )
             )
         }
-        countrydadapter.onClickParentfav={
-                pop ->
+        countrydadapter.onClickParentfav = { pop ->
 
             val popentity = VpnPopCustom(
                 name = pop.name,
@@ -315,68 +341,12 @@ class ServerlistFragment : Fragment() {
             viewModel.updatepop(popentity)
             viewModel.getfavPops()
         }
-        countrydadapter.onClickParent={pop->
-            viewModel.updateallpoptofalse()
-            val popentity = VpnPopCustom(
-                name = pop.name,
-                city = pop.city,
-                country = pop.country,
-                countryCode = pop.countryCode,
-                latitude = pop.latitude,
-                longitude = pop.longitude,
-                serverCount = pop.serverCount,
-                isFav = pop.isFav,
-                isserverconnected = pop.isserverconnected
-            )
-            Log.e("pop false", "${pop}")
-            viewModel.updatepop(popentity)
-            Log.e("pop true", "${pop}")
-
-            if (pop.isserverconnected) {
-                findNavController().popBackStack()
-                findNavController().navigate(
-                    R.id.homeFragment, bundleOf(
-                        "connect" to true,
-
-                        )
-                )
-            } else {
-
-            }
+        countrydadapter.onClickParent = { pop ->
+            showPopupDialog(pop)
         }
         cityAndFavAdapter.onCLickChild = { pop ->
-            viewModel.updateallpoptofalse()
-            val popentity = VpnPopCustom(
-                name = pop.name,
-                city = pop.city,
-                country = pop.country,
-                countryCode = pop.countryCode,
-                latitude = pop.latitude,
-                longitude = pop.longitude,
-                serverCount = pop.serverCount,
-                isFav = pop.isFav,
-                isserverconnected = pop.isserverconnected
-            )
-            Log.e("pop false", "${pop}")
-            viewModel.updatepop(popentity)
-            Log.e("pop true", "${pop}")
-
-            if (pop.isserverconnected) {
-                findNavController().popBackStack()
-                findNavController().navigate(
-                    R.id.homeFragment, bundleOf(
-                        "connect" to true,
-
-                        )
-                )
-            } else {
-
-            }
-
+            showPopupDialog(pop)
         }
-
-
-
         cityAndFavAdapter.onFavclick = { pop ->
 
             val popentity = VpnPopCustom(
@@ -440,23 +410,23 @@ class ServerlistFragment : Fragment() {
 
     private fun filter(text: String) {
         val filteredlist = mutableListOf<VpnPopCustom>()
-        var filteredlist2= mutableListOf<Pair<String, List<com.example.vpnview.roomdatabase.VpnPopCustom>>>()
-        val group=dataList!!.groupBy { it.country }
+        var filteredlist2 =
+            mutableListOf<Pair<String, List<com.example.vpnview.roomdatabase.VpnPopCustom>>>()
+        val group = dataList!!.groupBy { it.country }
         for (item in group.toList()) {
             if (item.first.toLowerCase().contains(text.toLowerCase())) {
 
                 filteredlist2.add(item)
             }
         }
-        if (isFavSelected){
+        if (isFavSelected) {
             for (item in favdatalist ?: listOf()) {
                 if (item.name!!.toLowerCase().contains(text.toLowerCase())) {
 
                     filteredlist.add(item)
                 }
             }
-        }
-      else{
+        } else {
             for (item in dataList ?: listOf()) {
                 if (item.name!!.toLowerCase().contains(text.toLowerCase())) {
 
@@ -476,6 +446,66 @@ class ServerlistFragment : Fragment() {
 
             countrydadapter.filterList(filteredlist2)
         }
+    }
+
+    private fun showPopupDialog(pop: VpnPopCustom) {
+        val alertDialogBuilder = AlertDialog.Builder(context)
+        alertDialogBuilder.setTitle("Do you want to  connect to " + pop.city)
+
+        alertDialogBuilder.setPositiveButton("Yes") { _, _ ->
+            viewModel.updateallpoptofalse()
+            val popentity = VpnPopCustom(
+                name = pop.name,
+                city = pop.city,
+                country = pop.country,
+                countryCode = pop.countryCode,
+                latitude = pop.latitude,
+                longitude = pop.longitude,
+                serverCount = pop.serverCount,
+                isFav = pop.isFav,
+                isserverconnected = true
+            )
+            Log.e("pop false", "${pop}")
+            viewModel.updatepop(popentity)
+            Log.e("pop true", "${pop}")
+
+            if (pop.isserverconnected) {
+                findNavController().popBackStack()
+                findNavController().navigate(
+                    R.id.homeFragment, bundleOf(
+                        "connect" to true,
+
+                        )
+                )
+            } else {
+
+            }
+
+        }
+
+        alertDialogBuilder.setNegativeButton("No") { _, _ ->
+
+
+        }
+
+
+
+        alertDialogBuilder.setOnCancelListener {
+
+        }
+
+        val alertDialog = alertDialogBuilder.create()
+
+        // Set canceledOnTouchOutside to false
+        alertDialog.setCanceledOnTouchOutside(false)
+
+        // Set an OnShowListener to ensure the canceledOnTouchOutside behavior
+        alertDialog.setOnShowListener {
+            alertDialog.setCanceledOnTouchOutside(false)
+        }
+
+        alertDialog.show()
+
     }
 
 

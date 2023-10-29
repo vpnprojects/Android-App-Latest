@@ -54,7 +54,6 @@ class CityandFavAdapter(var itemlist: List<VpnPopCustom>, context: Context) :
         holder.city.text = itemview.city
         countrycode = itemview.countryCode
         var favselected: Boolean = itemview.isFav
-        var isserverconnected: Boolean = itemview.isserverconnected
         if (favselected == false) {
 
             holder.fav.setImageResource(R.drawable.star1)
@@ -67,8 +66,7 @@ class CityandFavAdapter(var itemlist: List<VpnPopCustom>, context: Context) :
         val coubtrycodetonumeric = CountryCodeUtility.getnumericocde(itemview.countryCode)
         holder.image.setImageDrawable(
             ContextCompat.getDrawable(
-                context,
-                CountryImageUtility.getImage(coubtrycodetonumeric)
+                context, CountryImageUtility.getImage(coubtrycodetonumeric)
             )
         )
         holder.fav.setOnClickListener {
@@ -89,17 +87,7 @@ class CityandFavAdapter(var itemlist: List<VpnPopCustom>, context: Context) :
             onFavclick?.invoke(itemview)
 
         }
-        if (isserverconnected) {
-
-            holder.cityradio.isChecked = true
-
-
-        } else {
-
-            holder.cityradio.isChecked = false
-
-
-        }
+        holder.cityradio.isChecked = itemview.isserverconnected
         holder.cityradio.setOnClickListener {
             currentCheckedPosition = if (position == currentCheckedPosition) {
                 RecyclerView.NO_POSITION // Uncheck the RadioButton if it's already checked
@@ -109,7 +97,7 @@ class CityandFavAdapter(var itemlist: List<VpnPopCustom>, context: Context) :
             notifyDataSetChanged()
         }
         holder.citycontrycons.setOnClickListener {
-            editor.putString("name", itemview.name)
+            /*editor.putString("name", itemview.name)
             editor.putString("city", itemview.city)
 
             editor.putString("country", itemview.country)
@@ -120,21 +108,14 @@ class CityandFavAdapter(var itemlist: List<VpnPopCustom>, context: Context) :
             editor.putInt("serverCount", itemview.serverCount)
             editor.putBoolean("connectvpn", true)
 
-            editor.apply()
-            if (isserverconnected == false) {
-                isserverconnected = true
+            editor.apply()*/
+            if (itemview.isserverconnected == false) {
                 itemview.isserverconnected = true
-                holder.cityradio.isChecked = true
-
-
+                onCLickChild?.invoke(itemview)
             } else {
-                isserverconnected = false
                 itemview.isserverconnected = false
-                holder.cityradio.isChecked = false
-
-
             }
-            onCLickChild?.invoke(itemview)
+
 
         }
 
@@ -142,8 +123,7 @@ class CityandFavAdapter(var itemlist: List<VpnPopCustom>, context: Context) :
         if (itemview.isFav) {
             holder.fav.setImageDrawable(
                 ContextCompat.getDrawable(
-                    holder.fav.context,
-                    R.drawable.star2
+                    holder.fav.context, R.drawable.star2
                 )
             )
         }

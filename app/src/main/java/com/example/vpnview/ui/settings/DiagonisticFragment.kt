@@ -140,7 +140,6 @@ class DiagonisticFragment : Fragment() {
                 fileUri
             )
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            putExtra(Intent.EXTRA_EMAIL, arrayOf("support@vpnview.com"))
             putExtra(Intent.EXTRA_SUBJECT, "Support ViewVpn")
             putExtra(Intent.EXTRA_STREAM, fileUri)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)

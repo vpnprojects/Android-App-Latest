@@ -1,7 +1,6 @@
 package com.example.vpnview.ui.settings
 
-import android.content.Context
-import android.content.SharedPreferences
+import android.app.AlertDialog
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -26,6 +25,7 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class ProtocolsFragment : Fragment() {
     private lateinit var binding: FragmentProtocolsBinding
+
     @Inject
     lateinit var sessionManager: SessionManager
 
@@ -45,15 +45,42 @@ class ProtocolsFragment : Fragment() {
         }
         binding.radiogroup.setOnCheckedChangeListener { radioGroup, i ->
             val radioButton = view.findViewById<RadioButton>(i)
+            radioButton.setOnClickListener {
+                showPopupDialog(radioButton.text.toString())
+            }
 
-            sessionManager.setCurrentlySelectedProtocol(radioButton.text.toString())
         }
-        val vpnText = sessionManager.getCurrentlySelectedProtocol()
+        binding.openvpnback.setOnClickListener {
+            if (binding.tcpupdprotocolconstraint.visibility == View.VISIBLE) {
+                binding.tcpupdprotocolconstraint.visibility = View.GONE
+            } else {
+                binding.tcpupdprotocolconstraint.visibility = View.VISIBLE
+            }
+        }
+        binding.tcpudpradiogroup.setOnCheckedChangeListener { radioGroup, i ->
+            val radioButton = view.findViewById<RadioButton>(i)
+            radioButton.setOnClickListener {
+                Log.e("tcp ot udp", "${radioButton.text.toString()}")
+                showPopupDialogfortcpudp(radioButton.text.toString())
+            }
+        }
 
+        tcpupdcheckfunction()
+        vpnprotocolfunction()
+
+//        getVpnPopCallback()
+    }
+
+    private fun vpnprotocolfunction() {
+        val vpnText = sessionManager.getCurrentlySelectedProtocol()
+        Log.e("selectedprotocol", "${vpnText}")
         if (vpnText == "OpenVPN") {
+
             binding.openradio.isChecked = true
+
         } else if (vpnText == "Wireguard") {
             binding.wireradio.isChecked = true
+
         } else if (vpnText == "IKEv2") {
             binding.ikradio.isChecked = true
         } else if (vpnText == "IPSec") {
@@ -62,12 +89,137 @@ class ProtocolsFragment : Fragment() {
             binding.ikradio.isChecked = false
             binding.ipradio.isChecked = false
             binding.openradio.isChecked = true
+
             binding.wireradio.isChecked = false
 
 
         }
+    }
 
-//        getVpnPopCallback()
+    private fun tcpupdcheckfunction() {
+        val tcpudpvpnText = sessionManager.getCurrentlySelectedtcpudpProtocol()
+        if (tcpudpvpnText == "UDP") {
+            binding.udpradio.isChecked = true
+
+        } else if (tcpudpvpnText == "TCP") {
+
+            binding.tcpradio.isChecked = true
+        } else {
+            binding.udpradio.isChecked = true
+            binding.tcpradio.isChecked = false
+
+        }
+    }
+
+    private fun showPopupDialogfortcpudp(text: String) {
+        val alertDialogBuilder = AlertDialog.Builder(context)
+        alertDialogBuilder.setTitle("Do you want to change to " + text + " Protocol")
+
+        alertDialogBuilder.setPositiveButton("Yes") { _, _ ->
+            sessionManager.setCurrentlySelectedtcpudpProtocol(text)
+            val tcpudpvpnText = sessionManager.getCurrentlySelectedtcpudpProtocol()
+            if (tcpudpvpnText == "UDP") {
+
+            } else if (tcpudpvpnText == "TCP") {
+
+
+            }
+            ViewVpnApplication.vpnSdk?.disconnect()?.subscribe({
+
+            }) {
+
+            }
+
+
+        }
+
+        alertDialogBuilder.setNegativeButton("No") { _, _ ->
+            val vpnText = sessionManager.getCurrentlySelectedProtocol()
+            if (vpnText == "UDP") {
+
+                binding.udpradio.isChecked = true
+            } else if (vpnText == "TCP") {
+                binding.tcpradio.isChecked = true
+
+
+            } else {
+                binding.udpradio.isChecked = true
+                binding.tcpradio.isChecked = false
+
+
+            }
+
+
+        }
+
+        alertDialogBuilder.setOnCancelListener {}
+
+        val alertDialog = alertDialogBuilder.create()
+
+        // Set canceledOnTouchOutside to false
+        alertDialog.setCanceledOnTouchOutside(false)
+
+        // Set an OnShowListener to ensure the canceledOnTouchOutside behavior
+        alertDialog.setOnShowListener {
+            alertDialog.setCanceledOnTouchOutside(false)
+        }
+
+        alertDialog.show()
+    }
+
+    private fun showPopupDialog(text: String) {
+        val alertDialogBuilder = AlertDialog.Builder(context)
+        alertDialogBuilder.setTitle("Do you want to change to " + text + " Protocol")
+
+        alertDialogBuilder.setPositiveButton("Yes") { _, _ ->
+            sessionManager.setCurrentlySelectedProtocol(text)
+            val vpnText = sessionManager.getCurrentlySelectedProtocol()
+            if (vpnText == "OpenVPN") {
+
+            } else if (vpnText == "Wireguard") {
+
+
+            }
+
+            ViewVpnApplication.vpnSdk?.disconnect()?.subscribe({
+
+            }) {
+
+            }
+        }
+
+        alertDialogBuilder.setNegativeButton("No") { _, _ ->
+            val vpnText = sessionManager.getCurrentlySelectedProtocol()
+            if (vpnText == "OpenVPN") {
+
+                binding.openradio.isChecked = true
+            } else if (vpnText == "Wireguard") {
+                binding.wireradio.isChecked = true
+
+
+            } else {
+                binding.openradio.isChecked = true
+                binding.wireradio.isChecked = false
+
+
+            }
+
+
+        }
+
+        alertDialogBuilder.setOnCancelListener {}
+
+        val alertDialog = alertDialogBuilder.create()
+
+        // Set canceledOnTouchOutside to false
+        alertDialog.setCanceledOnTouchOutside(false)
+
+        // Set an OnShowListener to ensure the canceledOnTouchOutside behavior
+        alertDialog.setOnShowListener {
+            alertDialog.setCanceledOnTouchOutside(false)
+        }
+
+        alertDialog.show()
     }
 
     fun getVpnPopCallback(): ICallback<List<VpnPop>>? {

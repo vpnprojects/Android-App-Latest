@@ -32,7 +32,6 @@ class CountryChildAdapter : RecyclerView.Adapter<CountryChildAdapter.ViewHolder>
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val dataItem = dataList[position]
         holder.city.text = dataItem.city
-        var isserverconnected: Boolean = dataItem.isserverconnected
         var favselected: Boolean = dataItem.isFav
         Log.e("fav selected", "${favselected}")
         if (favselected == false) {
@@ -70,32 +69,19 @@ class CountryChildAdapter : RecyclerView.Adapter<CountryChildAdapter.ViewHolder>
             onFavclick?.invoke(dataItem)
 
         }
-        if (isserverconnected) {
+        holder.cityradio.isChecked = dataItem.isserverconnected
 
-            holder.cityradio.isChecked = true
-
-
-        } else {
-
-            holder.cityradio.isChecked = false
-
-
-        }
         holder.countryconstraint.setOnClickListener {
-            if (isserverconnected == false) {
-                isserverconnected = true
+            if (dataItem.isserverconnected == false) {
                 dataItem.isserverconnected = true
-                holder.cityradio.isChecked = true
+                oncityCLickChild?.invoke(dataItem)
 
 
             } else {
-                isserverconnected = false
                 dataItem.isserverconnected = false
-                holder.cityradio.isChecked = false
 
 
             }
-            oncityCLickChild?.invoke(dataItem)
 
         }
 

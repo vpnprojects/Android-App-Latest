@@ -135,7 +135,7 @@ class CountryImageUtility {
                 "524" -> R.drawable.flag_nepal
                 "528" -> R.drawable.flag_netherlands
                 "540" -> R.drawable.flag_new_caledonia
-                "554" -> R.drawable.flag_new_zealand
+                "554" -> R.drawable.new_zealand
                 "558" -> R.drawable.flag_nicaragua
                 "562" -> R.drawable.flag_niger
                 "566" -> R.drawable.flag_nigeria

@@ -26,4 +26,11 @@ class SessionManager @Inject constructor(private val preferences: SharedPreferen
     fun setCurrentlySelectedProtocol(value: String) {
         preferences.edit().putString("currentlySelectedProtocol", value).apply()
     }
+
+    fun getCurrentlySelectedtcpudpProtocol() =
+        preferences.getString("currentlySelectedtcpudpProtocol", "")
+
+    fun setCurrentlySelectedtcpudpProtocol(value: String) {
+        preferences.edit().putString("currentlySelectedtcpudpProtocol", value).apply()
+    }
 }

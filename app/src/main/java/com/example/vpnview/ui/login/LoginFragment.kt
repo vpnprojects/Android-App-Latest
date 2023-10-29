@@ -39,8 +39,9 @@ class LoginFragment : Fragment() {
     private var isPasswordVisible = false
     val appnamelist = mutableListOf<AppInfo>()
     val appiconlist = mutableListOf<Drawable>()
-    val viewModel: PopViewModal by activityViewModels()
     val appViewModal: AppViewModal by activityViewModels()
+
+    val viewModel: PopViewModal by activityViewModels()
     var isprogressbarvisible = false
 
     @Inject

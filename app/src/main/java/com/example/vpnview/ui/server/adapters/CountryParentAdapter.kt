@@ -72,7 +72,7 @@ class CountryParentAdapter(
             )
         )
 
-        holder.binding.button.setOnClickListener {
+        binding.button.setOnClickListener {
             if (isVisible) {
                 binding.parentRecycler.visibility = View.GONE
                 isVisible = false
