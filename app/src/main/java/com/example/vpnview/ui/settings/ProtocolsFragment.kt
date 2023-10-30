@@ -53,8 +53,11 @@ class ProtocolsFragment : Fragment() {
         binding.openvpnback.setOnClickListener {
             if (binding.tcpupdprotocolconstraint.visibility == View.VISIBLE) {
                 binding.tcpupdprotocolconstraint.visibility = View.GONE
+                binding.openvpnback.setImageResource(R.drawable.arrow)
+
             } else {
                 binding.tcpupdprotocolconstraint.visibility = View.VISIBLE
+                binding.openvpnback.setImageResource(R.drawable.arroddown)
             }
         }
         binding.tcpudpradiogroup.setOnCheckedChangeListener { radioGroup, i ->
