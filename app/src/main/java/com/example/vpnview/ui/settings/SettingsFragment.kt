@@ -77,6 +77,13 @@ class SettingsFragment : Fragment() {
                             binding.progress.visibility = View.GONE
                             isprogressbarvisible = false
                         }
+                        ViewVpnApplication.vpnSdk?.disconnect()?.subscribe({
+
+
+                        }) { throwable ->
+                            Log.e("connect problem", "not disconnected, ${throwable.message}")
+                        }
+
                         // Handle any action after a successful log out
                         findNavController().popBackStack()
                         findNavController().navigate(R.id.loginFragment)

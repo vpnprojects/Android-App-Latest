@@ -87,114 +87,28 @@
 
                 />
 
-            <RadioGroup
+
+            <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/radiogroup"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="32dp"
                 android:padding="10dp"
                 app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.2"
                 app:layout_constraintStart_toStartOf="@id/planchoosetext"
                 app:layout_constraintTop_toBottomOf="@id/view">
-<LinearLayout
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:orientation="horizontal">
-
-    <RadioButton
-        android:id="@+id/wireradio"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:fontFamily="@font/inter_bold"
-        android:minWidth="0dp"
-        android:minHeight="0dp"
-        android:text="Wireguard"
-        android:textColor="@color/distextcolor"
-        android:textSize="17sp"
-        android:theme="@style/radioButton"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="(Recommended)"
-        android:fontFamily="@font/inter_regular"
-        android:layout_marginLeft="10dp"
-        android:textColor="@color/distextcolor" />
-</LinearLayout>
-
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="30dp"
-                    android:layout_marginTop="10dp"
-                    android:fontFamily="@font/inter_semibold"
-
-                    android:textFontWeight="500"
-                    android:textColor="@color/distextcolor"
-                    android:text="@string/wireguard"
-                    app:layout_constraintEnd_toEndOf="parent" />
-
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-
-                    <RadioButton
-                        android:id="@+id/openradio"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="15dp"
-                        android:fontFamily="@font/inter_bold"
-                        android:minWidth="0dp"
-                        android:minHeight="0dp"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        android:text="OpenVPN"
-                        android:textColor="@color/distextcolor"
-                        android:textSize="17sp"
-                        android:theme="@style/radioButton"
-
-                        />
-
-                    <ImageView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:src="@drawable/arrow"
-                        android:layout_marginTop="15dp"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        android:id="@+id/openvpnback" />
-                </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="30dp"
-                    android:layout_marginTop="10dp"
-                    android:fontFamily="@font/inter_semibold"
-
-                    android:textFontWeight="500"
-                    android:text="@string/openvpntext"
-                    android:textColor="@color/distextcolor"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="@id/openradio"
-                    app:layout_constraintTop_toBottomOf="@id/openradio" />
 
                 <RadioButton
-                    android:id="@+id/ikradio"
-                    android:visibility="gone"
+                    android:id="@+id/wireradio"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="15dp"
                     android:fontFamily="@font/inter_bold"
                     android:minWidth="0dp"
                     android:minHeight="0dp"
-
-                    android:text="IKEv2"
+                    android:onClick="onRadioButtonClicked"
+                    android:text="Wireguard"
                     android:textColor="@color/distextcolor"
                     android:textSize="17sp"
                     android:theme="@style/radioButton"
@@ -205,12 +119,99 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginTop="8dp"
+                    android:fontFamily="@font/inter_regular"
+                    android:text="(Recommended)"
+                    android:textColor="@color/distextcolor"
+                    app:layout_constraintStart_toEndOf="@id/wireradio"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/wiretext"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:layout_marginLeft="30dp"
                     android:layout_marginTop="10dp"
+                    android:fontFamily="@font/inter_semibold"
+                    android:text="@string/wireguard"
+                    android:textColor="@color/distextcolor"
+                    android:textFontWeight="500"
+                    app:layout_constraintStart_toStartOf="@id/wireradio"
+                    app:layout_constraintTop_toBottomOf="@id/wireradio" />
+
+
+                <RadioButton
+                    android:id="@+id/openradio"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="15dp"
+                    android:fontFamily="@font/inter_bold"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+
+                    android:onClick="onRadioButtonClicked"
+                    android:text="OpenVPN"
+                    android:textColor="@color/distextcolor"
+                    android:textSize="17sp"
+                    android:theme="@style/radioButton"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/wiretext"
+
+                    />
+
+                <ImageView
+                    android:id="@+id/openvpnback"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="15dp"
+                    android:src="@drawable/arrow"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/wiretext"
+
+                    />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="30dp"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/inter_semibold"
+
+                    android:text="@string/openvpntext"
+                    android:textColor="@color/distextcolor"
+                    android:textFontWeight="500"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="@id/openradio"
+                    app:layout_constraintTop_toBottomOf="@id/openradio" />
+
+                <RadioButton
+                    android:id="@+id/ikradio"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="15dp"
+                    android:fontFamily="@font/inter_bold"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:text="IKEv2"
+
+                    android:textColor="@color/distextcolor"
+                    android:textSize="17sp"
+                    android:theme="@style/radioButton"
                     android:visibility="gone"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="30dp"
+                    android:layout_marginTop="10dp"
                     android:fontFamily="@font/inter_semibold"
                     android:text="The IKEv2 protocol, or Internet Key Exchange version 2, is a widely used protocol for setting up secure communication channels in virtual private networks (VPNs)."
                     android:textColor="@color/distextcolor"
+                    android:visibility="gone"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="@id/ikradio"
                     app:layout_constraintTop_toBottomOf="@id/ikradio"
@@ -225,12 +226,12 @@
                     android:fontFamily="@font/inter_bold"
                     android:minWidth="0dp"
                     android:minHeight="0dp"
-                    android:visibility="gone"
-
                     android:text="IPSec"
+
                     android:textColor="@color/distextcolor"
                     android:textSize="17sp"
                     android:theme="@style/radioButton"
+                    android:visibility="gone"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
@@ -247,23 +248,22 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="@id/ipradio"
                     app:layout_constraintTop_toBottomOf="@id/ipradio" />
-            </RadioGroup>
-
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
             <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/tcpupdprotocolconstraint"
                 android:layout_width="match_parent"
                 android:layout_height="60dp"
-                android:layout_marginHorizontal="40dp"
 
-                android:id="@+id/tcpupdprotocolconstraint"
-                android:visibility="gone"
-                android:orientation="horizontal"
+                android:layout_marginHorizontal="40dp"
+                android:layout_marginVertical="30dp"
                 android:background="@drawable/serverprotocol"
-                app:layout_constraintTop_toBottomOf="@id/radiogroup"
-                app:layout_constraintStart_toStartOf="@id/radiogroup"
+                android:orientation="horizontal"
+                android:visibility="gone"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="@id/radiogroup"
-                android:layout_marginVertical="30dp">
+                app:layout_constraintStart_toStartOf="@id/radiogroup"
+                app:layout_constraintTop_toBottomOf="@id/radiogroup">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@id/protocoltext"
@@ -271,6 +271,7 @@
                     android:layout_height="match_parent"
                     android:background="@drawable/servertext"
                     android:padding="10dp"
+
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
@@ -278,14 +279,15 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="10dp"
                         android:fontFamily="@font/inter_semibold"
                         android:text="Protocol"
                         android:textColor="@color/distextcolor"
 
                         android:textSize="18sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintBottom_toBottomOf="parent" />
+                        app:layout_constraintTop_toTopOf="parent" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -293,25 +295,25 @@
                     android:id="@+id/tcpudpradiogroup"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    app:layout_constraintTop_toTopOf="@id/protocoltext"
-                    app:layout_constraintEnd_toEndOf="parent"
                     android:layout_marginHorizontal="50dp"
+                    android:orientation="horizontal"
                     app:layout_constraintBottom_toBottomOf="@id/protocoltext"
-                    android:orientation="horizontal">
-
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/protocoltext"
+                    app:layout_constraintTop_toTopOf="@id/protocoltext">
 
 
                     <RadioButton
                         android:id="@+id/tcpradio"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="20dp"
                         android:fontFamily="@font/inter_bold"
                         android:minWidth="0dp"
                         android:minHeight="0dp"
                         android:text="TCP"
                         android:textColor="@color/distextcolor"
                         android:textSize="17sp"
-                        android:layout_marginHorizontal="40dp"
                         android:theme="@style/radioButton"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />

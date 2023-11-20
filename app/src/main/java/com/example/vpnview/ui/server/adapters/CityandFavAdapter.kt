@@ -1,5 +1,6 @@
 package com.example.vpnview.ui.server.adapters
 
+import android.app.AlertDialog
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
@@ -7,6 +8,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.RadioButton
 import android.widget.TextView
+import android.widget.Toast
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
@@ -16,15 +18,20 @@ import com.example.vpnview.R
 import com.example.vpnview.roomdatabase.VpnPopCustom
 import com.example.vpnview.ui.server.forcountryflags.CountryCodeUtility
 import com.example.vpnview.ui.server.forcountryflags.CountryImageUtility
+import com.example.vpnview.utils.SessionManager
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 class CityandFavAdapter(var itemlist: List<VpnPopCustom>, context: Context) :
     RecyclerView.Adapter<CityandFavAdapter.ViewHolder>() {
     var countrycode: String? = null
-    lateinit var context: Context
+
+
     var dataList = mutableListOf<com.example.vpnview.roomdatabase.VpnPopCustom>()
     var onCLickChild: ((pos: com.example.vpnview.roomdatabase.VpnPopCustom) -> Unit)? = null
     var onFavclick: ((pop: com.example.vpnview.roomdatabase.VpnPopCustom) -> Unit)? = null
     private var currentCheckedPosition = RecyclerView.NO_POSITION
+    lateinit var context: Context
 
     init {
         this.context = context
@@ -89,32 +96,14 @@ class CityandFavAdapter(var itemlist: List<VpnPopCustom>, context: Context) :
         }
         holder.cityradio.isChecked = itemview.isserverconnected
         holder.cityradio.setOnClickListener {
-            currentCheckedPosition = if (position == currentCheckedPosition) {
-                RecyclerView.NO_POSITION // Uncheck the RadioButton if it's already checked
-            } else {
-                position // Check the RadioButton
-            }
-            notifyDataSetChanged()
+
+            showConfirmationDialog(itemview, holder)
+
+
         }
         holder.citycontrycons.setOnClickListener {
-            /*editor.putString("name", itemview.name)
-            editor.putString("city", itemview.city)
 
-            editor.putString("country", itemview.country)
-            editor.putString("countryCode", itemview.countryCode)
-            editor.putFloat("latitude", itemview.latitude.toFloat())
-
-            editor.putFloat("longitude", itemview.longitude.toFloat())
-            editor.putInt("serverCount", itemview.serverCount)
-            editor.putBoolean("connectvpn", true)
-
-            editor.apply()*/
-            if (itemview.isserverconnected == false) {
-                itemview.isserverconnected = true
-                onCLickChild?.invoke(itemview)
-            } else {
-                itemview.isserverconnected = false
-            }
+            showConfirmationDialog(itemview, holder)
 
 
         }
@@ -163,4 +152,44 @@ class CityandFavAdapter(var itemlist: List<VpnPopCustom>, context: Context) :
     override fun getItemViewType(position: Int): Int {
         return position
     }
+
+    private fun showConfirmationDialog(item: VpnPopCustom, holer: ViewHolder) {
+        val alertDialogBuilder = AlertDialog.Builder(context)
+        alertDialogBuilder.setTitle("Do you want to connect to ${item.city}?")
+
+        alertDialogBuilder.setPositiveButton("Yes") { _, _ ->
+            // Handle "Yes" button click
+            item.isserverconnected = true
+
+            holer.cityradio.isChecked = true
+            onCLickChild?.invoke(item)
+            notifyDataSetChanged()
+        }
+
+        alertDialogBuilder.setNegativeButton("No") { _, _ ->
+            // Handle "No" button click'
+            item.isserverconnected = false
+            holer.cityradio.isChecked = false
+
+            notifyDataSetChanged() // You may need to update this based on your specific logic
+        }
+
+        alertDialogBuilder.setOnCancelListener {
+            // Handle dialog cancellation
+            notifyDataSetChanged() // You may need to update this based on your specific logic
+        }
+
+        val alertDialog = alertDialogBuilder.create()
+
+        // Set canceledOnTouchOutside to false
+        alertDialog.setCanceledOnTouchOutside(false)
+
+        // Set an OnShowListener to ensure the canceledOnTouchOutside behavior
+        alertDialog.setOnShowListener {
+            alertDialog.setCanceledOnTouchOutside(false)
+        }
+
+        alertDialog.show()
+    }
+
 }

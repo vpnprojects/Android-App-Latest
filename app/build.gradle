@@ -10,10 +10,17 @@ plugins {
 android {
     namespace = "com.example.vpnview"
     compileSdk = 33
-
+    signingConfigs {
+        release {
+            storeFile file('C:\\Users\\Lenovo\\StudioProjects\\VpnView\\key\\view.jks')
+            storePassword '34567890'
+            keyAlias 'view'
+            keyPassword '34567890'
+        }
+    }
     defaultConfig {
         applicationId = "com.example.vpnview"
-        minSdk = 24
+        minSdk = 23
         targetSdk = 33
         versionCode = 1
         versionName = "1.0"
@@ -32,7 +39,7 @@ android {
         buildConfigField 'String', 'SERVER_LIST_API', '"servers"'
         buildConfigField 'String', 'IP_GEO', '"https://ipgeo.wlvpn.com/v2?apikey=2be8ad421fbf11e4925c87fe8e914288"'
         buildConfigField 'String', 'SDK_LOG_TAG', '"VPN_SDK"'
-        buildConfigField 'String', 'WIREGUARD_ENDPOINT', '"https://api.wlvpn.com/"'
+        buildConfigField 'String', 'WIREGUARD_ENDPOINT', '"wg_endpoint"'
         buildConfigField 'String', 'CREATE_ACCOUNT_ENDPOINT', '"create_account_endpoint"'
         // Store Values
 
@@ -51,7 +58,7 @@ android {
         release {
             debuggable = false
             zipAlignEnabled = true
-            signingConfig = null
+            signingConfig = signingConfigs.release
             minifyEnabled = false
             proguardFiles(
                     getDefaultProguardFile("proguard-android.txt"),
@@ -59,6 +66,7 @@ android {
             )
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

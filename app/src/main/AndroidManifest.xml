@@ -33,7 +33,7 @@
         android:label="@string/app_name"
         android:requestLegacyExternalStorage="true"
         android:roundIcon="@mipmap/ic_launcher_round"
-        android:supportsRtl="true"
+        android:supportsRtl="false"
         android:theme="@style/Theme.VpnView"
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:extractNativeLibs"
@@ -41,6 +41,8 @@
 
         <activity
             android:name=".ui.MainActivity"
+            android:screenOrientation="portrait"
+
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

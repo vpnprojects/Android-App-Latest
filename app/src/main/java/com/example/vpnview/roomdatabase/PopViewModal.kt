@@ -1,14 +1,18 @@
 package com.example.vpnview.roomdatabase
 
 import android.util.Log
+import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.vpnview.ConnectionState
 import com.example.vpnview.ViewVpnApplication
 import com.gentlebreeze.vpn.sdk.model.VpnGeoData
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 @HiltViewModel
@@ -16,11 +20,14 @@ import javax.inject.Inject
 class PopViewModal @Inject constructor(
     private val mainRepository: MainRepository
 ) : ViewModel() {
+    val vpnconnectionstate: MutableLiveData<ConnectionState> =
+        MutableLiveData(ConnectionState.Disconnected)
     val serverList = MutableLiveData<List<VpnPopCustom>>()
     val favserverlist = MutableLiveData<List<VpnPopCustom>>()
-    val vpnGeoData=MutableLiveData<VpnGeoData>()
+    val vpnGeoData = MutableLiveData<VpnGeoData>()
     val selectedpop = MutableLiveData<VpnPopCustom>()
     val isInsertCompleted = MutableLiveData(false)
+
     fun insert(pops: List<VpnPopCustom>) {
         CoroutineScope(Dispatchers.Main).launch {
             CoroutineScope(Dispatchers.IO).launch {
@@ -47,21 +54,21 @@ class PopViewModal @Inject constructor(
         }
 
     }
-    fun getgeodata(){
-        CoroutineScope(Dispatchers.Main).launch {
-            var geodata:VpnGeoData?=null
-            CoroutineScope(Dispatchers.IO).launch {
-                ViewVpnApplication.vpnSdk?.fetchGeoInfo()?.subscribe({vpnGeoData ->
-                    geodata=vpnGeoData
 
-                })
-                {
+    fun getgeodata() {
+        CoroutineScope(Dispatchers.Main).launch {
+            var geodata: VpnGeoData? = null
+            CoroutineScope(Dispatchers.IO).launch {
+                ViewVpnApplication.vpnSdk?.fetchGeoInfo()?.subscribe({ vpnGeoData ->
+                    geodata = vpnGeoData
+
+                }) {
 
                 }
             }.invokeOnCompletion {
 
-                if (it==null&& geodata!=null){
-                  vpnGeoData.postValue(geodata!!)
+                if (it == null && geodata != null) {
+                    vpnGeoData.postValue(geodata!!)
 
                 }
                 Log.e("ipgeo", "${geodata}")
@@ -89,24 +96,29 @@ class PopViewModal @Inject constructor(
 
     }
 
-    fun updatepop(pop: VpnPopCustom) {
-        CoroutineScope(Dispatchers.Main).launch {
+    fun updatepop(pop: VpnPopCustom): LiveData<Boolean> {
+        val tempIsComplete = MutableLiveData(false)
+        viewModelScope.launch {
             CoroutineScope(Dispatchers.IO).launch {
                 mainRepository.updatepop(pop)
-            }.invokeOnCompletion { throwable ->
-
+            }.invokeOnCompletion {
+                tempIsComplete.postValue(true)
             }
         }
+        return tempIsComplete
     }
 
-    fun updateallpoptofalse() {
-        CoroutineScope(Dispatchers.Main).launch {
+    fun updateallpoptofalse(): LiveData<Boolean> {
+        val tempIsComplete = MutableLiveData(false)
+        viewModelScope.launch {
             CoroutineScope(Dispatchers.IO).launch {
                 mainRepository.updateallpoptofalse()
-            }.invokeOnCompletion { throwable ->
-
+            }.invokeOnCompletion {
+                tempIsComplete.postValue(true)
             }
         }
+        return tempIsComplete
+
     }
 
 

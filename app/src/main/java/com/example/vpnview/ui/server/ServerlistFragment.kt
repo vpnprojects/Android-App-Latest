@@ -2,12 +2,15 @@ package com.example.vpnview.ui.server
 
 import android.app.AlertDialog
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
@@ -22,6 +25,7 @@ import com.example.vpnview.roomdatabase.PopViewModal
 import com.example.vpnview.roomdatabase.VpnPopCustom
 import com.example.vpnview.ui.server.adapters.CityandFavAdapter
 import com.example.vpnview.ui.server.adapters.CountryParentAdapter
+import com.example.vpnview.utils.SessionManager
 import com.gentlebreeze.vpn.sdk.callback.ICallback
 import com.gentlebreeze.vpn.sdk.model.VpnConnectionProtocolOptions
 import com.gentlebreeze.vpn.sdk.model.VpnPop
@@ -29,6 +33,7 @@ import com.gentlebreeze.vpn.sdk.sort.SortOrder
 import com.gentlebreeze.vpn.sdk.sort.SortPop
 import com.gentlebreeze.vpn.sdk.sort.SortPopOption
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 @AndroidEntryPoint
 
@@ -39,6 +44,9 @@ class ServerlistFragment : Fragment() {
     private var favdatalist: List<VpnPopCustom>? = null
     private lateinit var countrydadapter: CountryParentAdapter
     private val vpnPopCallback: ICallback<List<VpnPop>>? = null
+
+    @Inject
+    lateinit var sessionManager: SessionManager
 
     val viewModel: PopViewModal by activityViewModels()
     var isFavSelected = false
@@ -52,39 +60,42 @@ class ServerlistFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        /*
+                ViewVpnApplication.vpnSdk?.fetchAllServers()?.subscribe({
+                    Log.e("fetchallservers","${it}")
+                    Log.e("fetchallserversize","${it.size}")
+                    var k= ArrayList<VpnPop>()
+
+                    for(i in it){
+                        ViewVpnApplication.vpnSdk?.fetchAllPops()?.subscribe({
+
+                            for(j in it){
+                                if (i.popName==j.name){
+                                    k.add(j)
+
+                                }
+                            }
+
+                        }
+
+                        )
+                    }
+                    Log.e("fetchalllpops","${k}")
+
+
+
+                })
+        */
+
         initView()
         initdata()
         initViewClick()
         initObserver()
+
+
     }
 
-    private fun initdata2() {
-        ViewVpnApplication.vpnSdk?.fetchPopsByCountryQueryAndVpnProtocol(
-            "", VpnConnectionProtocolOptions.OPENVPN.toString()
-        )?.onNext { vpnPopList ->
-            val popentity = vpnPopList.map { pop ->
-                com.example.vpnview.roomdatabase.VpnPopCustom(
-                    name = pop.name,
-                    city = pop.city,
-                    country = pop.country,
-                    countryCode = pop.countryCode,
-                    latitude = pop.latitude,
-                    longitude = pop.longitude,
-                    serverCount = pop.serverCount,
-                    isFav = false,
-                    isserverconnected = false
-
-                )
-
-            }
-            viewModel.insert(popentity)
-
-
-        }?.onError {
-
-        }?.subscribe()
-
-    }
 
     private fun initdata() {
         ViewVpnApplication.vpnSdk?.fetchAllPops(
@@ -165,14 +176,13 @@ class ServerlistFragment : Fragment() {
                 val countrygroup = dataList!!.groupBy { it.country }
                 countrydadapter.itemlist = countrygroup.toList()
                 countrydadapter.notifyDataSetChanged()
-                Log.e("countrylist", "${countrygroup}")
                 /*binding.countryRecycler.post {
                     binding.countryRecycler.smoothScrollToPosition(countrydadapter.itemCount)
                 }
 */
                 cityAndFavAdapter.itemlist = dataList!!
                 cityAndFavAdapter.initList(dataList!!)
-                Log.e("list", "${poplist}")
+//                Log.e("list", "${poplist}")
             }
         }
     }
@@ -317,6 +327,12 @@ class ServerlistFragment : Fragment() {
             countrydadapter.notifyDataSetChanged()
         }
         binding.fastestconstraint.setOnClickListener {
+            ViewVpnApplication.vpnSdk?.disconnect()?.subscribe({
+
+
+            }) { throwable ->
+                Log.e("connect problem", "not disconnected, ${throwable.message}")
+            }
             findNavController().popBackStack()
             findNavController().navigate(
                 R.id.homeFragment, bundleOf(
@@ -342,10 +358,128 @@ class ServerlistFragment : Fragment() {
             viewModel.getfavPops()
         }
         countrydadapter.onClickParent = { pop ->
-            showPopupDialog(pop)
+
+/*
+            else {
+                showPopupDialog(pop)
+
+            }
+*/
+
+//                showPopupDialog(pop)
+
+            viewModel.updateallpoptofalse().observe(viewLifecycleOwner) {
+                if (it == true) {
+                    val popentity = VpnPopCustom(
+                        name = pop.name,
+                        city = pop.city,
+                        country = pop.country,
+                        countryCode = pop.countryCode,
+                        latitude = pop.latitude,
+                        longitude = pop.longitude,
+                        serverCount = pop.serverCount,
+                        isFav = pop.isFav,
+                        isserverconnected = true
+                    )
+                    viewModel.updatepop(popentity).observe(viewLifecycleOwner) {
+                        if (it == true) {
+                            if (pop.isserverconnected) {
+                                ViewVpnApplication.vpnSdk?.disconnect()?.subscribe({
+
+
+                                }) { throwable ->
+                                    Log.e(
+                                        "connect problem",
+                                        "not disconnected, ${throwable.message}"
+                                    )
+                                }
+                                Handler(Looper.getMainLooper()).postDelayed({
+                                    findNavController().popBackStack()
+                                    findNavController().navigate(
+                                        R.id.homeFragment, bundleOf(
+                                            "connect" to true,
+
+                                            )
+                                    )
+                                }, 500)
+
+                            } else {
+
+                            }
+
+                        }
+                    }
+                }
+            }
+
+
+            Log.e("pop true", "${pop}")
+
+
         }
         cityAndFavAdapter.onCLickChild = { pop ->
-            showPopupDialog(pop)
+            /*  if (sessionManager.getconnecting()) {
+                  Toast.makeText(
+                      requireContext(),
+                      "A Connection is already in progress,Please wait",
+                      Toast.LENGTH_SHORT
+                  ).show()
+
+              }*/
+//            else {
+//                showPopupDialog(pop)
+
+            viewModel.updateallpoptofalse().observe(viewLifecycleOwner) {
+                if (it == true) {
+                    val popentity = VpnPopCustom(
+                        name = pop.name,
+                        city = pop.city,
+                        country = pop.country,
+                        countryCode = pop.countryCode,
+                        latitude = pop.latitude,
+                        longitude = pop.longitude,
+                        serverCount = pop.serverCount,
+                        isFav = pop.isFav,
+                        isserverconnected = true
+                    )
+                    viewModel.updatepop(popentity).observe(viewLifecycleOwner) {
+                        if (it == true) {
+                            if (pop.isserverconnected) {
+                                ViewVpnApplication.vpnSdk?.disconnect()?.subscribe({
+
+
+                                }) { throwable ->
+                                    Log.e(
+                                        "connect problem",
+                                        "not disconnected, ${throwable.message}"
+                                    )
+                                }
+                                Handler(Looper.getMainLooper()).postDelayed({
+                                    findNavController().popBackStack()
+                                    findNavController().navigate(
+                                        R.id.homeFragment, bundleOf(
+                                            "connect" to true,
+
+                                            )
+                                    )
+                                }, 500)
+
+                            } else {
+
+                            }
+
+                        }
+                    }
+                }
+            }
+
+
+            Log.e("pop true", "${pop}")
+
+
+//            }
+
+
         }
         cityAndFavAdapter.onFavclick = { pop ->
 
@@ -470,13 +604,22 @@ class ServerlistFragment : Fragment() {
             Log.e("pop true", "${pop}")
 
             if (pop.isserverconnected) {
-                findNavController().popBackStack()
-                findNavController().navigate(
-                    R.id.homeFragment, bundleOf(
-                        "connect" to true,
+                ViewVpnApplication.vpnSdk?.disconnect()?.subscribe({
 
-                        )
-                )
+
+                }) { throwable ->
+                    Log.e("connect problem", "not disconnected, ${throwable.message}")
+                }
+                Handler(Looper.getMainLooper()).postDelayed({
+                    findNavController().popBackStack()
+                    findNavController().navigate(
+                        R.id.homeFragment, bundleOf(
+                            "connect" to true,
+
+                            )
+                    )
+                }, 500)
+
             } else {
 
             }

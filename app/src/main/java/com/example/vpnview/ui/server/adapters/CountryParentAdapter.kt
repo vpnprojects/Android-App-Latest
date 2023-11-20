@@ -50,7 +50,7 @@ class CountryParentAdapter(
         val dataItem = itemlist[position]
         var coubtrycodetonumeric: String? = null
         holder.binding.countryname.text = dataItem.first
-        val itemAdapter = CountryChildAdapter()
+        val itemAdapter = CountryChildAdapter(context)
 
         with(binding.parentRecycler) {
             layoutManager = LinearLayoutManager(binding.root.context, RecyclerView.VERTICAL, false)

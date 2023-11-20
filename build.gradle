@@ -30,7 +30,7 @@ allprojects {
         jcenter()
 //        ei  line ta add kora lagbe for gentlebreeze
         maven {
-            url "https://packagecloud.io/priv/${packagecloud_vpn_token}/cloak/android-vpn-sdk/maven2"
+            url "https://packagecloud.io/priv/c898fbcbf8ee10471d097b493bdf1da65afb45bd6c2f27a7/cloak/android-vpn-sdk/maven2"
         }
         maven { url "https://jitpack.io" }
 

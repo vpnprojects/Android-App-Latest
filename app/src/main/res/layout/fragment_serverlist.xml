@@ -101,9 +101,9 @@
             />
 
         <TextView
+            android:id="@+id/fast"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-
             android:layout_marginLeft="10dp"
             android:fontFamily="@font/inter_semibold"
             android:text="Fastest         --         Quick Connect"
@@ -120,6 +120,8 @@
             android:src="@drawable/arrowthin"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
+
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 
@@ -140,6 +142,7 @@
             android:layout_marginHorizontal="10dp"
             android:background="@drawable/selectedbutton"
             app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/citycons"
             app:layout_constraintTop_toTopOf="parent">
 
 
@@ -176,6 +179,7 @@
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="10dp"
             android:background="@drawable/button"
+
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/favcons"
             app:layout_constraintStart_toEndOf="@id/countrycons"
@@ -214,6 +218,7 @@
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="10dp"
             android:background="@drawable/button"
+            app:layout_constraintStart_toEndOf="@id/citycons"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 

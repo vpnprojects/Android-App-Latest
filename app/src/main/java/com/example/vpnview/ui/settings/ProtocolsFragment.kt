@@ -43,12 +43,23 @@ class ProtocolsFragment : Fragment() {
             findNavController().navigate(R.id.settingsFragment)
 
         }
-        binding.radiogroup.setOnCheckedChangeListener { radioGroup, i ->
+        /*binding.radiogroup.setOnCheckedChangeListener { radioGroup, i ->
             val radioButton = view.findViewById<RadioButton>(i)
+            Log.e("radioButton","${i}")
+
             radioButton.setOnClickListener {
+                Log.e("protocolradip","")
                 showPopupDialog(radioButton.text.toString())
             }
 
+        }*/
+        binding.wireradio.setOnClickListener {
+            Log.e("protocolradip", "")
+            showPopupDialog(binding.wireradio.text.toString())
+        }
+        binding.openradio.setOnClickListener {
+            Log.e("protocolradip", "")
+            showPopupDialog(binding.openradio.text.toString())
         }
         binding.openvpnback.setOnClickListener {
             if (binding.tcpupdprotocolconstraint.visibility == View.VISIBLE) {
@@ -178,8 +189,9 @@ class ProtocolsFragment : Fragment() {
             sessionManager.setCurrentlySelectedProtocol(text)
             val vpnText = sessionManager.getCurrentlySelectedProtocol()
             if (vpnText == "OpenVPN") {
-
+                binding.wireradio.isChecked = false
             } else if (vpnText == "Wireguard") {
+                binding.openradio.isChecked = false
 
 
             }
@@ -196,8 +208,10 @@ class ProtocolsFragment : Fragment() {
             if (vpnText == "OpenVPN") {
 
                 binding.openradio.isChecked = true
+                binding.wireradio.isChecked = false
             } else if (vpnText == "Wireguard") {
                 binding.wireradio.isChecked = true
+                binding.openradio.isChecked = false
 
 
             } else {
@@ -223,6 +237,23 @@ class ProtocolsFragment : Fragment() {
         }
 
         alertDialog.show()
+    }
+
+    fun onRadioButtonClicked(view: View) {
+        if (view is RadioButton) {
+            // Check the clicked RadioButton
+            view.isChecked = true
+
+            // Uncheck the other RadioButton
+            val openradio = binding.openradio
+            val wireradio = binding.wireradio
+
+            if (view.id == openradio.id) {
+                openradio.isChecked = false
+            } else if (view.id == wireradio.id) {
+                wireradio.isChecked = false
+            }
+        }
     }
 
     fun getVpnPopCallback(): ICallback<List<VpnPop>>? {

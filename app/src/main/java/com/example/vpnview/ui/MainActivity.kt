@@ -10,7 +10,9 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.findNavController
 import com.example.vpnview.R
+import com.example.vpnview.ViewVpnApplication
 import com.example.vpnview.databinding.ActivityMainBinding
+import com.gentlebreeze.vpn.sdk.model.VpnState
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
@@ -133,6 +135,7 @@ class MainActivity : AppCompatActivity() {
             }
 
             R.id.location -> {
+
 
                 findNavController(R.id.fragmentContainerView).navigate(R.id.serverlistFragment)
             }
