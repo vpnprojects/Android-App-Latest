@@ -190,7 +190,7 @@ class LoginFragment : Fragment() {
     private fun fetchallpops() {
         ViewVpnApplication.vpnSdk?.fetchAllPops(
             SortPop(
-                SortPopOption.COUNTRY, SortOrder.DESC
+                SortPopOption.COUNTRY, SortOrder.ASC
             )
         )?.onNext { vpnPopList ->
             val popentity = vpnPopList.map { pop ->
@@ -203,6 +203,8 @@ class LoginFragment : Fragment() {
                     longitude = pop.longitude,
                     serverCount = pop.serverCount,
                     isFav = false,
+                    iscountryFav = false,
+
                     isserverconnected = false
                 )
             }
@@ -233,6 +235,8 @@ class LoginFragment : Fragment() {
                     longitude = pop.longitude,
                     serverCount = pop.serverCount,
                     isFav = false,
+                    iscountryFav = false,
+
                     isserverconnected = false
 
                 )

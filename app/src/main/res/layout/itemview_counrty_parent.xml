@@ -2,68 +2,126 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/countryselectedid"
     android:layout_width="match_parent"
-    android:layout_marginHorizontal="20dp"
-    android:layout_marginVertical="20sp"
-    android:layout_height="wrap_content"
 
-    >
+    android:layout_height="wrap_content">
 
     <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/newc"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:id="@+id/button"
-        android:layout_marginVertical="10dp"
-        app:layout_constraintTop_toTopOf="parent"
+
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/selecfav"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="8dp"
+            app:layout_constraintBottom_toBottomOf="@id/button"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/button"
+
+            >
+
+            <ImageView
+                android:id="@+id/favbutton"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginLeft="15dp"
+                android:src="@drawable/star1"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+
+                />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
         <ImageView
+            android:id="@+id/flagitemcountry"
             android:layout_width="30dp"
             android:layout_height="30dp"
-            android:id="@+id/flagitemcountry"
-            app:layout_constraintStart_toStartOf="parent"
             android:src="@drawable/flags"
-            app:layout_constraintTop_toTopOf="@id/countryname"
-            app:layout_constraintBottom_toBottomOf="@id/countryname"
-            android:layout_marginHorizontal="10dp"
+            app:layout_constraintBottom_toBottomOf="@id/button"
+            app:layout_constraintStart_toEndOf="@id/selecfav"
+            app:layout_constraintTop_toTopOf="@id/button"
 
             />
 
-        <TextView
-            android:layout_width="wrap_content"
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/button"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:layout_constraintStart_toEndOf="@id/flagitemcountry"
-            android:id="@+id/countryname"
-            android:text="country"
-            android:textSize="20sp"
-            android:layout_marginHorizontal="20dp"
+            android:paddingVertical="8dp"
+            android:layout_marginLeft="100dp"
+            android:layout_marginRight="50dp"
 
-            android:textColor="@color/distextcolor"
-            android:fontFamily="@font/inter_semibold"
-
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <ImageView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/countryname"
-            app:layout_constraintBottom_toBottomOf="@id/countryname"
-            android:src="@drawable/arrowcountrydown"
-            android:layout_marginHorizontal="20dp"
-            android:id="@+id/arrowdown"
+            app:layout_constraintStart_toEndOf="@id/flagitemcountry"
+            app:layout_constraintTop_toTopOf="parent">
 
-            />
+
+            <TextView
+                android:id="@+id/countryname"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:fontFamily="@font/inter_semibold"
+                android:text="country"
+                android:textColor="@color/distextcolor"
+
+                android:textSize="15sp"
+                app:layout_constraintStart_toStartOf="parent"
+
+                app:layout_constraintTop_toTopOf="parent" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="25dp"
+            android:id="@+id/showrecyler"
+            app:layout_constraintBottom_toBottomOf="@id/button"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/button">
+
+            <ImageView
+                android:id="@+id/arrowdown"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:src="@drawable/arrow"
+                android:visibility="visible"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+
+                />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
     </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <View
+        android:id="@+id/viewinparentecyler"
+        android:layout_width="wrap_content"
+        android:layout_height="1dp"
+        android:background="#CEE4EB"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/newc" />
+
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/parentRecycler"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:visibility="gone"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/button"
-        tools:listitem="@layout/itemview_country_item" />
+        app:layout_constraintTop_toBottomOf="@id/viewinparentecyler"
+        tools:listitem="@layout/itemview_country_child" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

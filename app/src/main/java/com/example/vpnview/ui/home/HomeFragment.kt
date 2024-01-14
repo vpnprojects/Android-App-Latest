@@ -290,6 +290,8 @@ class HomeFragment : Fragment() {
                     longitude = copiedObj.longitude,
                     serverCount = copiedObj.serverCount,
                     isFav = false,
+                    iscountryFav = false,
+
                     isserverconnected = true
 
                 )

@@ -14,6 +14,9 @@ interface PopDao {
     @Query("SELECT * FROM POP WHERE isFav=1")
     fun getFavserver(): List<VpnPopCustom>
 
+    @Query("SELECT * FROM POP WHERE iscountryFav=1")
+    fun getcountryFavserver(): List<VpnPopCustom>
+
     @Query("UPDATE POP SET serverconnected = 0")
     suspend fun updateAllToFalse()
 

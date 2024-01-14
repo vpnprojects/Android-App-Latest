@@ -8,10 +8,15 @@
     <color name="logintext">#37464B</color>
     <color name="login"></color>
     <color name="itembg">#F2F2F2</color>
+    <color name="button">#CEE4EB</color>
+    <color name="unselectedbutton">#E2EFF3</color>
+
     <color name="menuicon">#647980</color>
     <color name="red">#AE2929</color>
     <color name="distextcolor">#202526</color>
     <color name="grey">#647980</color>
+    <color name="selectedcolor">#B8B8B8</color>
+
     <color name="bwgrey">#37464B</color>
     <color name="warngreen">#6ECD23</color>
     <color name="secondaryred">#FFE6C1

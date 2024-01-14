@@ -24,6 +24,8 @@ class PopViewModal @Inject constructor(
         MutableLiveData(ConnectionState.Disconnected)
     val serverList = MutableLiveData<List<VpnPopCustom>>()
     val favserverlist = MutableLiveData<List<VpnPopCustom>>()
+    val favservercountrylist = MutableLiveData<List<VpnPopCustom>>()
+
     val vpnGeoData = MutableLiveData<VpnGeoData>()
     val selectedpop = MutableLiveData<VpnPopCustom>()
     val isInsertCompleted = MutableLiveData(false)
@@ -90,6 +92,21 @@ class PopViewModal @Inject constructor(
             }.invokeOnCompletion {
                 if (it == null && favpoplist != null) {
                     favserverlist.postValue(favpoplist!!)
+                }
+            }
+        }
+
+    }
+
+    fun getfavcountryPops() {
+
+        CoroutineScope(Dispatchers.Main).launch {
+            var favpoplist: List<VpnPopCustom>? = null
+            CoroutineScope(Dispatchers.IO).launch {
+                favpoplist = mainRepository.getcountryFavserver()
+            }.invokeOnCompletion {
+                if (it == null && favpoplist != null) {
+                    favservercountrylist.postValue(favpoplist!!)
                 }
             }
         }

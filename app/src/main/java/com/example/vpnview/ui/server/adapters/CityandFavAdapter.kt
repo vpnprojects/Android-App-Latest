@@ -5,6 +5,7 @@ import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.ImageView
 import android.widget.RadioButton
 import android.widget.TextView
@@ -19,6 +20,7 @@ import com.example.vpnview.roomdatabase.VpnPopCustom
 import com.example.vpnview.ui.server.forcountryflags.CountryCodeUtility
 import com.example.vpnview.ui.server.forcountryflags.CountryImageUtility
 import com.example.vpnview.utils.SessionManager
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -61,6 +63,20 @@ class CityandFavAdapter(var itemlist: List<VpnPopCustom>, context: Context) :
         holder.city.text = itemview.city
         countrycode = itemview.countryCode
         var favselected: Boolean = itemview.isFav
+        var isconnected = itemview.isserverconnected
+        if (isconnected) {
+            holder.citycontrycons.setBackgroundColor(
+                ContextCompat.getColor(
+                    holder.citycontrycons.context, R.color.itembg
+                )
+            )
+        } else {
+            holder.citycontrycons.setBackgroundColor(
+                ContextCompat.getColor(
+                    holder.citycontrycons.context, R.color.white
+                )
+            )
+        }
         if (favselected == false) {
 
             holder.fav.setImageResource(R.drawable.star1)
@@ -76,7 +92,7 @@ class CityandFavAdapter(var itemlist: List<VpnPopCustom>, context: Context) :
                 context, CountryImageUtility.getImage(coubtrycodetonumeric)
             )
         )
-        holder.fav.setOnClickListener {
+        holder.favselectedbutton.setOnClickListener {
             if (favselected == false) {
                 favselected = true
                 itemview.isFav = true
@@ -94,6 +110,8 @@ class CityandFavAdapter(var itemlist: List<VpnPopCustom>, context: Context) :
             onFavclick?.invoke(itemview)
 
         }
+
+
         holder.cityradio.isChecked = itemview.isserverconnected
         holder.cityradio.setOnClickListener {
 
@@ -101,8 +119,12 @@ class CityandFavAdapter(var itemlist: List<VpnPopCustom>, context: Context) :
 
 
         }
-        holder.citycontrycons.setOnClickListener {
-
+        holder.connectbutton.setOnClickListener {
+            holder.citycontrycons.setBackgroundColor(
+                ContextCompat.getColor(
+                    holder.citycontrycons.context, R.color.unselectedbutton
+                )
+            )
             showConfirmationDialog(itemview, holder)
 
 
@@ -123,7 +145,12 @@ class CityandFavAdapter(var itemlist: List<VpnPopCustom>, context: Context) :
         val city: TextView = itemView.findViewById(R.id.citynamelist)
         val image: ImageView = itemView.findViewById(R.id.flagitem)
         val fav: ImageView = itemView.findViewById(R.id.favbutton)
+        val favselectedbutton: ConstraintLayout = itemView.findViewById(R.id.favselectedbutton)
         val citycontrycons: ConstraintLayout = itemView.findViewById(R.id.root)
+
+        //
+        val connectbutton: ConstraintLayout = itemView.findViewById(R.id.cityconstraint)
+
         val cityradio: RadioButton = itemView.findViewById(R.id.citylistradio)
     }
 
@@ -153,41 +180,105 @@ class CityandFavAdapter(var itemlist: List<VpnPopCustom>, context: Context) :
         return position
     }
 
-    private fun showConfirmationDialog(item: VpnPopCustom, holer: ViewHolder) {
-        val alertDialogBuilder = AlertDialog.Builder(context)
-        alertDialogBuilder.setTitle("Do you want to connect to ${item.city}?")
+    /*
+        private fun showConfirmationDialog(item: VpnPopCustom, holer: ViewHolder) {
+            val alertDialogBuilder = AlertDialog.Builder(context)
+            alertDialogBuilder.setTitle("Connect to ${item.city}?")
 
-        alertDialogBuilder.setPositiveButton("Yes") { _, _ ->
-            // Handle "Yes" button click
+            alertDialogBuilder.setPositiveButton("Connect") { _, _ ->
+                // Handle "Yes" button click
+                item.isserverconnected = true
+
+                holer.cityradio.isChecked = true
+                onCLickChild?.invoke(item)
+                notifyDataSetChanged()
+            }
+
+            alertDialogBuilder.setNegativeButton("Cancel") { _, _ ->
+                // Handle "No" button click'
+                item.isserverconnected = false
+                holer.cityradio.isChecked = false
+
+                notifyDataSetChanged() // You may need to update this based on your specific logic
+            }
+
+            alertDialogBuilder.setOnCancelListener {
+                // Handle dialog cancellation
+                notifyDataSetChanged() // You may need to update this based on your specific logic
+            }
+
+            val alertDialog = alertDialogBuilder.create()
+
+            // Set canceledOnTouchOutside to false
+            alertDialog.setCanceledOnTouchOutside(false)
+
+            // Set an OnShowListener to ensure the canceledOnTouchOutside behavior
+            alertDialog.setOnShowListener {
+                alertDialog.setCanceledOnTouchOutside(false)
+            }
+
+            alertDialog.show()
+        }
+    */
+    private fun showConfirmationDialog(item: VpnPopCustom, holder: ViewHolder) {
+        val builder = MaterialAlertDialogBuilder(context, R.style.MaterialAlertDialog_rounded)
+        val inflater = LayoutInflater.from(context)
+        val customTitleView = inflater.inflate(R.layout.custom_title_layout, null)
+
+        // Set custom title properties if needed
+        val customTitleTextView = customTitleView.findViewById<TextView>(R.id.customTitleTextView)
+        customTitleTextView.text = "Connect to ${item.city}"
+
+        // Set the custom title
+        builder.setCustomTitle(customTitleView)
+
+        // Inflate the custom layout for buttons
+        val customView = inflater.inflate(R.layout.custom_dialouge_button, null)
+
+        val positiveButton = customView.findViewById<Button>(R.id.customPositiveButton)
+        val negativeButton = customView.findViewById<Button>(R.id.customNegativeButton)
+
+        // Set button text or any other customization as needed
+        positiveButton.text = "Connect"
+        negativeButton.text = "Cancel"
+
+        // Set background color for positive button
+        positiveButton.setBackgroundColor(ContextCompat.getColor(context, R.color.warngreen))
+
+        // Set background color for negative button
+        negativeButton.setBackgroundColor(ContextCompat.getColor(context, R.color.button))
+
+//        builder.setTitle("Connect to ${item.city}?")
+        builder.setView(customView)
+
+        val alertDialog = builder.create()
+        negativeButton.setOnClickListener {
+            // Handle "Cancel" button click
+//        item.isserverconnected = false
+            holder.citycontrycons.setBackgroundColor(
+                ContextCompat.getColor(
+                    holder.citycontrycons.context, R.color.white
+                )
+            )
+            holder.cityradio.isChecked = false
+            notifyDataSetChanged()
+            alertDialog.dismiss()
+        }
+
+        positiveButton.setOnClickListener {
+            // Handle "Connect" button click
             item.isserverconnected = true
-
-            holer.cityradio.isChecked = true
+            holder.cityradio.isChecked = true
+            holder.citycontrycons.setBackgroundColor(
+                ContextCompat.getColor(
+                    holder.citycontrycons.context, R.color.itembg
+                )
+            )
             onCLickChild?.invoke(item)
             notifyDataSetChanged()
+            alertDialog.dismiss()
         }
 
-        alertDialogBuilder.setNegativeButton("No") { _, _ ->
-            // Handle "No" button click'
-            item.isserverconnected = false
-            holer.cityradio.isChecked = false
-
-            notifyDataSetChanged() // You may need to update this based on your specific logic
-        }
-
-        alertDialogBuilder.setOnCancelListener {
-            // Handle dialog cancellation
-            notifyDataSetChanged() // You may need to update this based on your specific logic
-        }
-
-        val alertDialog = alertDialogBuilder.create()
-
-        // Set canceledOnTouchOutside to false
-        alertDialog.setCanceledOnTouchOutside(false)
-
-        // Set an OnShowListener to ensure the canceledOnTouchOutside behavior
-        alertDialog.setOnShowListener {
-            alertDialog.setCanceledOnTouchOutside(false)
-        }
 
         alertDialog.show()
     }

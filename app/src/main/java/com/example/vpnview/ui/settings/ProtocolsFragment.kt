@@ -18,6 +18,7 @@ import com.gentlebreeze.vpn.sdk.model.VpnPop
 import com.gentlebreeze.vpn.sdk.sort.SortOrder
 import com.gentlebreeze.vpn.sdk.sort.SortPop
 import com.gentlebreeze.vpn.sdk.sort.SortPopOption
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -126,7 +127,9 @@ class ProtocolsFragment : Fragment() {
     }
 
     private fun showPopupDialogfortcpudp(text: String) {
-        val alertDialogBuilder = AlertDialog.Builder(context)
+        val alertDialogBuilder =
+            MaterialAlertDialogBuilder(requireContext(), R.style.MaterialAlertDialog_rounded)
+
         alertDialogBuilder.setTitle("Do you want to change to " + text + " Protocol")
 
         alertDialogBuilder.setPositiveButton("Yes") { _, _ ->
@@ -182,7 +185,8 @@ class ProtocolsFragment : Fragment() {
     }
 
     private fun showPopupDialog(text: String) {
-        val alertDialogBuilder = AlertDialog.Builder(context)
+        val alertDialogBuilder =
+            MaterialAlertDialogBuilder(requireContext(), R.style.MaterialAlertDialog_rounded)
         alertDialogBuilder.setTitle("Do you want to change to " + text + " Protocol")
 
         alertDialogBuilder.setPositiveButton("Yes") { _, _ ->
