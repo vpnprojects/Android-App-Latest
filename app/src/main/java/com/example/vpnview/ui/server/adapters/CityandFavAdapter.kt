@@ -264,7 +264,7 @@ class CityandFavAdapter(var itemlist: List<VpnPopCustom>, context: Context) :
             notifyDataSetChanged()
             alertDialog.dismiss()
         }
-
+        alertDialog.setCanceledOnTouchOutside(false)
         positiveButton.setOnClickListener {
             // Handle "Connect" button click
             item.isserverconnected = true

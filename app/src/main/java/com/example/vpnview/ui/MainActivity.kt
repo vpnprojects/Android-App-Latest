@@ -82,7 +82,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onBackPressed() {
-
+Log.e("onbackpressed", "")
         val navigation =
             findNavController(R.id.fragmentContainerView).currentBackStackEntry?.destination?.id/*if (getSupportFragmentManager().getBackStackEntryCount() > 1){
             getSupportFragmentManager().popBackStack();

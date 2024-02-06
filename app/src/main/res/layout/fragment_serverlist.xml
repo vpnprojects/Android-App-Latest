@@ -37,6 +37,7 @@
 
             />
 
+
         <TextView
             android:id="@+id/searchserver"
             android:layout_width="wrap_content"
