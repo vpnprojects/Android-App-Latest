@@ -184,6 +184,7 @@ class CountryParentAdapter(
 
         itemAdapter.oncityCLickChild = {
             Log.e("child", "child clicked")
+
             onClickParent?.invoke(it)
 
         }

@@ -81,8 +81,19 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun bottomUIController(boolean: Boolean) {
+        if (boolean) {
+            binding.bottomNavigationView.visibility = View.VISIBLE
+
+        } else {
+            binding.bottomNavigationView.visibility = View.GONE
+
+        }
+
+    }
+
     override fun onBackPressed() {
-Log.e("onbackpressed", "")
+        Log.e("onbackpressed", "")
         val navigation =
             findNavController(R.id.fragmentContainerView).currentBackStackEntry?.destination?.id/*if (getSupportFragmentManager().getBackStackEntryCount() > 1){
             getSupportFragmentManager().popBackStack();
@@ -109,16 +120,6 @@ Log.e("onbackpressed", "")
 
     }
 
-    private fun bottomUIController(boolean: Boolean) {
-        if (boolean) {
-            binding.bottomNavigationView.visibility = View.VISIBLE
-
-        } else {
-            binding.bottomNavigationView.visibility = View.GONE
-
-        }
-
-    }
 
 
     private val navListener = BottomNavigationView.OnNavigationItemSelectedListener { item ->
