@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">VpnView</string>
+    <string name="app_name">VPNView</string>
     <string name="wireguard_bearer_auth_api" translatable="false">v3/wireguard</string>
     <string name="wireguard_credentials_auth_api" translatable="false">/generate</string>
     <string name="wireguard_endpoint_main_api">https://api.wlvpn.com/</string>

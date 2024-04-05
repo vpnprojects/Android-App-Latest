@@ -76,7 +76,7 @@
 -dontnote kotlin.**
 
 # Consumer Models for Gson
--keepclassmembers enum com.example.vpnview.domain.model.** { *; }
+-keepclassmembers enum com.viewand.vpnview.domain.model.** { *; }
 
 # Add project specific ProGuard rules here.
 # By default, the flags in this file are appended to flags specified

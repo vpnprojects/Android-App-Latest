@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/settingsfrag"
@@ -7,392 +7,426 @@
     android:layout_height="match_parent"
     tools:context=".ui.settings.SettingsFragment">
 
-
-    <TextView
-        android:id="@+id/menutext"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:fontFamily="@font/inter_bold"
-        android:text="Settings"
-        android:textColor="@color/distextcolor"
-        android:textSize="18sp"
-
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/premiumconstraint"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="20dp"
-        android:layout_marginTop="30dp"
-        android:background="@drawable/roundededittext2"
-        android:paddingVertical="25dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/menutext">
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
 
 
-        <ImageView
-            android:id="@+id/profileicon"
-            android:layout_width="40dp"
+        <TextView
+            android:id="@+id/menutext"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="10dp"
-            android:src="@drawable/profile"
+            android:layout_marginTop="20dp"
+            android:fontFamily="@font/inter_bold"
+            android:text="Settings"
+            android:textColor="@color/distextcolor"
+            android:textSize="18sp"
+
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@id/emailidsettings" />
-
-        <TextView
-            android:id="@+id/emailidsettings"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="10dp"
-            android:fontFamily="@font/inter_semibold"
-            android:text="dem*****@email.com0"
-            android:textColor="@color/bwgrey"
-            android:textSize="15sp"
-            app:layout_constraintStart_toEndOf="@+id/profileicon"
-            app:layout_constraintTop_toTopOf="parent"
-
-
-            />
-
-        <TextView
-
-            android:id="@+id/premiumtext"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="10dp"
-            android:layout_marginTop="5dp"
-            android:fontFamily="@font/inter_semibold"
-            android:text="Account Status: Premium"
-            android:textColor="@color/menuicon"
-            android:textSize="15sp"
-
-            app:layout_constraintStart_toEndOf="@id/profileicon"
-            app:layout_constraintTop_toBottomOf="@id/emailidsettings" />
+            app:layout_constraintTop_toTopOf="parent" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/changeplanbutton"
-            android:layout_width="wrap_content"
+            android:id="@+id/premiumconstraint"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:background="@drawable/black_rounder"
-            app:layout_constraintStart_toEndOf="@id/profileicon"
-            app:layout_constraintStart_toStartOf="@id/premiumtext"
-            app:layout_constraintTop_toBottomOf="@id/premiumtext">
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="30dp"
+            android:background="@drawable/roundededittext2"
+            android:paddingVertical="25dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/menutext">
+
+
+            <ImageView
+                android:id="@+id/profileicon"
+                android:layout_width="40dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="10dp"
+                android:src="@drawable/profile"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/emailidsettings" />
 
             <TextView
+                android:id="@+id/emailidsettings"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/inter_bold"
-                android:paddingHorizontal="20dp"
-                android:paddingVertical="8dp"
-                android:text="Change Plan"
-                android:textColor="#202526"
-
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.0"
-                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginLeft="10dp"
+                android:fontFamily="@font/inter_semibold"
+                android:text="dem*****@email.com0"
+                android:textColor="@color/bwgrey"
+                android:textSize="15sp"
+                app:layout_constraintStart_toEndOf="@+id/profileicon"
                 app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintVertical_bias="0.0" />
+
+
+                />
+
+            <TextView
+
+                android:id="@+id/premiumtext"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="10dp"
+                android:layout_marginTop="5dp"
+                android:fontFamily="@font/inter_semibold"
+                android:text="Account Status: Premium"
+                android:textColor="@color/menuicon"
+                android:textSize="15sp"
+
+                app:layout_constraintStart_toEndOf="@id/profileicon"
+                app:layout_constraintTop_toBottomOf="@id/emailidsettings" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/changeplanbutton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/black_rounder"
+                app:layout_constraintStart_toEndOf="@id/profileicon"
+                app:layout_constraintStart_toStartOf="@id/premiumtext"
+                app:layout_constraintTop_toBottomOf="@id/premiumtext">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/inter_bold"
+                    android:paddingHorizontal="20dp"
+                    android:paddingVertical="8dp"
+                    android:text="Change Plan"
+                    android:textColor="#202526"
+
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.0" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/subscriptionconstraint"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="20dp"
-        android:layout_marginTop="3dp"
-        android:background="@drawable/roundededittext2"
-        android:paddingVertical="25dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/premiumconstraint">
-
-        <TextView
-            android:id="@+id/subscriptiontext"
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/subscriptionconstraint"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="15dp"
-            android:layout_marginEnd="10dp"
-            android:fontFamily="@font/inter_semibold"
-            android:text="12 Months Subscription"
-            android:textColor="@color/logintext"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <TextView
-            android:id="@+id/expirationtext"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-
-            android:fontFamily="@font/inter_semibold"
-            android:text="Next payment due: 12 May 2024"
-            android:textColor="@color/menuicon"
-            android:textSize="12sp"
-            app:layout_constraintStart_toStartOf="@+id/subscriptiontext"
-            app:layout_constraintTop_toBottomOf="@id/subscriptiontext"
-
-            />
-
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/killswitchconstraint"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="30dp"
-        android:layout_marginTop="20dp"
-        android:paddingVertical="15dp"
-        app:layout_constraintStart_toStartOf="@id/subscriptionconstraint"
-        app:layout_constraintTop_toBottomOf="@id/subscriptionconstraint">
-
-        <ImageView
-            android:id="@+id/killimage"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:src="@drawable/key"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />`
-
-        <TextView
-            android:id="@+id/killswithctext"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="15dp"
-            android:fontFamily="@font/inter_semibold"
-            android:text="Kill Switch"
-            android:textColor="@color/logintext"
-            android:textSize="17sp"
-            app:layout_constraintStart_toEndOf="@id/killimage"
-
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <ImageView
-            android:id="@+id/killswitcharrowdown"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:src="@drawable/arrowthin"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="3dp"
+            android:background="@drawable/roundededittext2"
+            android:paddingVertical="25dp"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-
-        <!--
-                <androidx.appcompat.widget.SwitchCompat
-                    android:id="@+id/swOnOffacb"
-                    android:layout_width="60dp"
-                    android:layout_height="20dp"
-                    android:thumb="@drawable/custom_thumb"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:showText="false"
-                    app:track="@drawable/custom_track"
-
-
-                    />-->
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/protocolconstraint"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-
-        android:layout_marginHorizontal="30dp"
-        android:paddingVertical="15dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/killswitchconstraint">
-
-        <ImageView
-            android:id="@+id/protocolimage"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:src="@drawable/shieldsecurity"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/premiumconstraint">
 
-            />
+            <TextView
+                android:id="@+id/subscriptiontext"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="15dp"
+                android:layout_marginEnd="10dp"
+                android:fontFamily="@font/inter_semibold"
+                android:text="12 Months Subscription"
+                android:textColor="@color/logintext"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
-        <TextView
+            <TextView
+                android:id="@+id/expirationtext"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
 
-            android:id="@+id/protocoltext"
-            android:layout_width="130dp"
+                android:fontFamily="@font/inter_semibold"
+                android:text="Next payment due: 12 May 2024"
+                android:textColor="@color/menuicon"
+                android:textSize="11sp"
+                app:layout_constraintStart_toStartOf="@+id/subscriptiontext"
+                app:layout_constraintTop_toBottomOf="@id/subscriptiontext"
+
+                />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/killswitchconstraint"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="15dp"
-            android:fontFamily="@font/inter_semibold"
-            android:text="Protocols"
-            android:textColor="@color/logintext"
-            android:textSize="17sp"
-            app:layout_constraintStart_toEndOf="@id/protocolimage"
+            android:layout_marginHorizontal="30dp"
+            android:layout_marginTop="20dp"
+            android:paddingVertical="15dp"
+            app:layout_constraintStart_toStartOf="@id/subscriptionconstraint"
+            app:layout_constraintTop_toBottomOf="@id/subscriptionconstraint">
 
-            app:layout_constraintTop_toTopOf="parent" />
+            <ImageView
+                android:id="@+id/killimage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/key"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />`
+
+            <TextView
+                android:id="@+id/killswithctext"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="15dp"
+                android:fontFamily="@font/inter_semibold"
+                android:text="Kill Switch"
+                android:textColor="@color/logintext"
+                android:textSize="17sp"
+                app:layout_constraintStart_toEndOf="@id/killimage"
+
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/killswithctext2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="15dp"
+                android:fontFamily="@font/inter_medium"
+                android:text="Use Android settings to disconnect your device from the internet when the VPN is disconnected."
+                android:textColor="@color/logintext"
+                android:textSize="11sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/killimage"
+                app:layout_constraintTop_toBottomOf="@id/killswithctext" />
+
+            <ImageView
+                android:id="@+id/killswitcharrowdown"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/arrowthin"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
 
 
-        <ImageView
-            android:id="@+id/splitarrowdown"
+            <!--
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/swOnOffacb"
+                        android:layout_width="60dp"
+                        android:layout_height="20dp"
+                        android:thumb="@drawable/custom_thumb"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:showText="false"
+                        app:track="@drawable/custom_track"
+
+
+                        />-->
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/protocolconstraint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+
+            android:layout_marginHorizontal="30dp"
+            android:paddingVertical="15dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/killswitchconstraint">
+
+            <ImageView
+                android:id="@+id/protocolimage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/shieldsecurity"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+
+                />
+
+            <TextView
+
+                android:id="@+id/protocoltext"
+                android:layout_width="130dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="15dp"
+                android:fontFamily="@font/inter_semibold"
+                android:text="Protocols"
+                android:textColor="@color/logintext"
+                android:textSize="17sp"
+                app:layout_constraintStart_toEndOf="@id/protocolimage"
+
+                app:layout_constraintTop_toTopOf="parent" />
+
+
+            <ImageView
+                android:id="@+id/splitarrowdown"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/arrowthin"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/splittunelconstraint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+
+            android:layout_marginHorizontal="30dp"
+            android:paddingVertical="15dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/protocolconstraint">
+
+            <ImageView
+                android:id="@+id/splittunelimage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/splittunnel"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+
+                />
+
+            <TextView
+
+                android:id="@+id/splittuneltext"
+                android:layout_width="130dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="15dp"
+                android:fontFamily="@font/inter_semibold"
+                android:text="Split Tunnel"
+                android:textColor="@color/logintext"
+                android:textSize="17sp"
+                app:layout_constraintStart_toEndOf="@id/splittunelimage"
+
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/splittuneltext2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="15dp"
+                android:fontFamily="@font/inter_medium"
+                android:text="Choose apps to bypass the VPN connection"
+                android:textColor="@color/logintext"
+                android:textSize="11sp"
+                app:layout_constraintStart_toEndOf="@id/splittunelimage"
+
+                app:layout_constraintTop_toBottomOf="@id/splittuneltext" />
+
+
+            <ImageView
+                android:id="@+id/splittunelarrowdown"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/arrowthin"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/diagonisticconstraint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="30dp"
+            android:paddingVertical="15dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/splittunelconstraint">
+
+            <ImageView
+                android:id="@+id/diaginisticimage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/note"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/diagonistictext"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="15dp"
+                android:fontFamily="@font/inter_semibold"
+                android:text="Diagnostic logs"
+                android:textColor="@color/logintext"
+                android:textSize="17sp"
+                app:layout_constraintStart_toEndOf="@id/diaginisticimage"
+
+                app:layout_constraintTop_toTopOf="parent" />
+
+
+            <ImageView
+                android:id="@+id/protocolarrowup"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/arrowthin"
+                app:layout_constraintEnd_toEndOf="parent"
+
+                app:layout_constraintTop_toTopOf="parent"
+
+                />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/logoutconstraint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="30dp"
+            android:layout_marginBottom="30dp"
+            android:paddingVertical="15dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/diagonisticconstraint">
+
+            <ImageView
+                android:id="@+id/logoutimage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/logout"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/logouttext"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="15dp"
+                android:fontFamily="@font/inter_semibold"
+                android:text="Log out"
+                android:textColor="@color/logintext"
+                android:textSize="17sp"
+                app:layout_constraintStart_toEndOf="@id/logoutimage"
+
+                app:layout_constraintTop_toTopOf="parent"
+
+                />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <ProgressBar
+            android:id="@+id/progress"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:src="@drawable/arrowthin"
+            android:layout_marginBottom="40dp"
+            android:indeterminate="true"
+            android:indeterminateTint="@color/blue"
+            android:indeterminateTintMode="src_atop"
+            android:progressBackgroundTint="@color/blue"
+            android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/splittunelconstraint"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-
-        android:layout_marginHorizontal="30dp"
-        android:paddingVertical="15dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/protocolconstraint">
-
-        <ImageView
-            android:id="@+id/splittunelimage"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:src="@drawable/splittunnel"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/logoutconstraint"
 
             />
-
-        <TextView
-
-            android:id="@+id/splittuneltext"
-            android:layout_width="130dp"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="15dp"
-            android:fontFamily="@font/inter_semibold"
-            android:text="Split Tunnel"
-            android:textColor="@color/logintext"
-            android:textSize="17sp"
-            app:layout_constraintStart_toEndOf="@id/splittunelimage"
-
-            app:layout_constraintTop_toTopOf="parent" />
-
-
-        <ImageView
-            android:id="@+id/splittunelarrowdown"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:src="@drawable/arrowthin"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/diagonisticconstraint"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="30dp"
-        android:paddingVertical="15dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/splittunelconstraint">
-
-        <ImageView
-            android:id="@+id/diaginisticimage"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:src="@drawable/note"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <TextView
-            android:id="@+id/diagonistictext"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="15dp"
-            android:fontFamily="@font/inter_semibold"
-            android:text="Diagnostic logs"
-            android:textColor="@color/logintext"
-            android:textSize="17sp"
-            app:layout_constraintStart_toEndOf="@id/diaginisticimage"
-
-            app:layout_constraintTop_toTopOf="parent" />
-
-
-        <ImageView
-            android:id="@+id/protocolarrowup"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:src="@drawable/arrowthin"
-            app:layout_constraintEnd_toEndOf="parent"
-
-            app:layout_constraintTop_toTopOf="parent"
-
-            />
-
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/logoutconstraint"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="30dp"
-        android:paddingVertical="15dp"
-        app:layout_constraintStart_toStartOf="parent"
-        android:layout_marginBottom="30dp"
-        app:layout_constraintTop_toBottomOf="@id/diagonisticconstraint">
-
-        <ImageView
-            android:id="@+id/logoutimage"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:src="@drawable/logout"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <TextView
-            android:id="@+id/logouttext"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="15dp"
-            android:fontFamily="@font/inter_semibold"
-            android:text="Log out"
-            android:textColor="@color/logintext"
-            android:textSize="17sp"
-            app:layout_constraintStart_toEndOf="@id/logoutimage"
-
-            app:layout_constraintTop_toTopOf="parent"
-
-            />
-
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <ProgressBar
-        android:id="@+id/progress"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="40dp"
-        android:indeterminate="true"
-        android:visibility="gone"
-        android:indeterminateTint="@color/blue"
-        android:indeterminateTintMode="src_atop"
-        android:progressBackgroundTint="@color/blue"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/logoutconstraint" />
-
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

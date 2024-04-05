@@ -254,7 +254,7 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/tcpupdprotocolconstraint"
                 android:layout_width="match_parent"
-                android:layout_height="60dp"
+                android:layout_height="70dp"
 
                 android:layout_marginHorizontal="40dp"
                 android:layout_marginVertical="30dp"
@@ -271,35 +271,47 @@
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:background="@drawable/servertext"
-                    android:padding="10dp"
+                    android:paddingVertical="10dp"
 
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
 
                     <TextView
+                        android:id="@+id/protext"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="10dp"
+                        android:layout_marginHorizontal="20dp"
                         android:fontFamily="@font/inter_semibold"
                         android:text="Protocol"
                         android:textColor="@color/distextcolor"
-
-                        android:textSize="18sp"
-                        app:layout_constraintBottom_toBottomOf="parent"
+                        android:textSize="17sp"
+                        android:layout_marginTop="5dp"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="20dp"
+                        android:fontFamily="@font/inter_medium"
+                        android:text="OpenVPN Options"
+                        android:paddingRight="3dp"
+                        android:textColor="@color/distextcolor"
+                        android:id="@+id/optiontext"
+                        android:textSize="10sp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/protext" />
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <RadioGroup
                     android:id="@+id/tcpudpradiogroup"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="50dp"
                     android:orientation="horizontal"
+                    android:layout_marginLeft="10dp"
                     app:layout_constraintBottom_toBottomOf="@id/protocoltext"
-                    app:layout_constraintEnd_toEndOf="parent"
+
                     app:layout_constraintStart_toEndOf="@id/protocoltext"
                     app:layout_constraintTop_toTopOf="@id/protocoltext">
 
@@ -308,13 +320,13 @@
                         android:id="@+id/tcpradio"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="20dp"
+                        android:layout_marginRight="10dp"
                         android:fontFamily="@font/inter_bold"
                         android:minWidth="0dp"
                         android:minHeight="0dp"
                         android:text="TCP"
                         android:textColor="@color/distextcolor"
-                        android:textSize="17sp"
+                        android:textSize="16sp"
                         android:theme="@style/radioButton"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
@@ -328,12 +340,28 @@
                         android:minHeight="0dp"
                         android:text="UDP"
                         android:textColor="@color/distextcolor"
-                        android:textSize="17sp"
+                        android:textSize="16sp"
                         android:theme="@style/radioButton"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
                 </RadioGroup>
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/inter_medium"
+                    android:text="(Recommended)"
+
+                    android:layout_marginLeft="3dp"
+                    android:layout_marginRight="3dp"
+                    android:textSize="10sp"
+                    android:textColor="@color/distextcolor"
+                    android:textFontWeight="500"
+                    app:layout_constraintStart_toEndOf="@id/tcpudpradiogroup"
+                    app:layout_constraintBottom_toBottomOf="@id/tcpudpradiogroup"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/tcpudpradiogroup" />
 
 
             </androidx.constraintlayout.widget.ConstraintLayout>

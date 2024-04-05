@@ -3,5 +3,7 @@
     <style name="Base.Theme.VpnView" parent="Theme.MaterialComponents.Light.NoActionBar">
         <!-- Customize your dark theme here. -->
         <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+        <item name="colorPrimaryDark">@color/blue</item>
+
     </style>
 </resources>

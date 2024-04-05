@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <configuration debug='true'>
 
-    <property name="LOG_DIR" value="/data/data/com.example.vpnview/files/log" />
+    <property name="LOG_DIR" value="/data/data/com.viewand.vpnview/files/log" />
 
     <appender name="file" class="ch.qos.logback.core.rolling.RollingFileAppender">
 
