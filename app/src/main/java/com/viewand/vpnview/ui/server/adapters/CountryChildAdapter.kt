@@ -68,10 +68,10 @@ class CountryChildAdapter(context: Context) :
         Log.e("fav selected", "${favselected}")
         if (favselected == false) {
 
-            holder.fav.setImageResource(R.drawable.star1)
+            holder.selectfav.setImageResource(R.drawable.star1)
 
         } else {
-            holder.fav.setImageResource(R.drawable.star2)
+            holder.selectfav.setImageResource(R.drawable.star2)
 
 
         }
@@ -87,11 +87,11 @@ class CountryChildAdapter(context: Context) :
             if (favselected == false) {
                 favselected = true
                 dataItem.isFav = true
-                holder.fav.setImageResource(R.drawable.star2)
+                holder.selectfav.setImageResource(R.drawable.star2)
 
             } else {
                 favselected = false
-                holder.fav.setImageResource(R.drawable.star1)
+                holder.selectfav.setImageResource(R.drawable.star1)
                 dataItem.isFav = false
 
 
@@ -142,8 +142,7 @@ class CountryChildAdapter(context: Context) :
         val countryconstraint: ConstraintLayout = ItemView.findViewById(R.id.root)
         val clickbutton: ConstraintLayout = ItemView.findViewById(R.id.countryconstraint)
 
-        val fav: ImageView = itemView.findViewById(R.id.favbuttonchild)
-        val selectfav: ConstraintLayout = ItemView.findViewById(R.id.selectfav)
+        val selectfav: ImageView = ItemView.findViewById(R.id.selectfav)
         val view: View = itemView.findViewById(R.id.viewinchildrecyler)
 
 //            ItemView.root.setOnClickListener {

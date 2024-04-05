@@ -15,36 +15,48 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+
+        <ImageView
             android:id="@+id/selectfav"
-
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginLeft="50dp"
+            android:src="@drawable/star1"
+            android:paddingVertical="10dp"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@id/countryconstraint"
+            app:layout_constraintTop_toTopOf="parent"
 
-            >
+            />
+        <!--
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/selectfav"
 
-            <ImageView
-                android:id="@+id/favbuttonchild"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_marginLeft="70dp"
-                android:src="@drawable/star1"
 
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
 
-                />
+                    >
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
+                    <ImageView
+                        android:id="@+id/favbuttonchild"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginLeft="70dp"
+                        android:src="@drawable/star1"
+
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+
+                        />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+        -->
 
         <ImageView
             android:id="@+id/flagitem"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:padding="1dp"
-            android:layout_marginLeft="10dp"
 
             android:src="@drawable/citylocation"
             app:layout_constraintBottom_toBottomOf="@id/selectfav"
@@ -56,13 +68,14 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/countryconstraint"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_marginRight="60dp"
-            android:layout_marginHorizontal="20dp"
+            android:layout_marginLeft="20dp"
 
             android:paddingBottom="10dp"
             app:layout_constraintStart_toEndOf="@id/flagitem"
-            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintTop_toTopOf="@id/selectfav"
+            app:layout_constraintBottom_toBottomOf="@id/selectfav"
             app:layout_constraintEnd_toEndOf="parent"
 
             >
@@ -71,13 +84,17 @@
             <TextView
                 android:id="@+id/citynamelist"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:fontFamily="@font/inter_semibold"
+                android:gravity="center"
+                android:layout_marginTop="5dp"
                 android:text="Sydney -1"
                 android:textColor="@color/distextcolor"
                 android:textSize="14sp"
-                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
+
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
 
                 />
 
