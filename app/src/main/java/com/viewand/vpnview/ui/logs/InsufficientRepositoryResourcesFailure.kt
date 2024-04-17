@@ -1,4 +1,4 @@
-package com.viewand.vpnview.ui.logs
+package com.view.VPNView.ui.logs
 
 import com.gentlebreeze.vpn.sdk.features.create.data.failure.DataFailure
 

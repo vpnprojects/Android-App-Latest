@@ -1,10 +1,10 @@
-package com.viewand.vpnview.ui.logs
+package com.view.VPNView.ui.logs
 
-import com.viewand.vpnview.ui.logs.dataclasses.Credentials
-import com.viewand.vpnview.ui.logs.dataclasses.SystemInformation
-import com.viewand.vpnview.ui.logs.interfaces.CredentialsRepository
-import com.viewand.vpnview.ui.logs.interfaces.LogsGateway
-import com.viewand.vpnview.ui.logs.interfaces.GeneralConnectionSettingsRepository
+import com.view.VPNView.ui.logs.dataclasses.Credentials
+import com.view.VPNView.ui.logs.dataclasses.SystemInformation
+import com.view.VPNView.ui.logs.interfaces.CredentialsRepository
+import com.view.VPNView.ui.logs.interfaces.LogsGateway
+import com.view.VPNView.ui.logs.interfaces.GeneralConnectionSettingsRepository
 import io.reactivex.Single
 import io.reactivex.functions.Function3
 import java.util.*

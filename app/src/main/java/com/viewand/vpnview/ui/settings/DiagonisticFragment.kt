@@ -1,4 +1,4 @@
-package com.viewand.vpnview.ui.settings
+package com.view.VPNView.ui.settings
 
 import android.Manifest
 import android.app.NotificationChannel
@@ -22,14 +22,14 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.FileProvider
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
-import com.viewand.vpnview.BuildConfig
-import com.viewand.vpnview.R
-import com.viewand.vpnview.databinding.FragmentDiagonisticBinding
-import com.viewand.vpnview.ui.logs.EncryptedSharedPrefsCredentialsRepository
-import com.viewand.vpnview.ui.logs.LogCallBack
-import com.viewand.vpnview.ui.logs.LogbackLogsGateway
-import com.viewand.vpnview.ui.logs.SharedPrefGeneralConnectionSettingsRepository
-import com.viewand.vpnview.ui.logs.dataclasses.SystemInformation
+import com.view.VPNView.BuildConfig
+import com.view.VPNView.R
+import com.view.VPNView.databinding.FragmentDiagonisticBinding
+import com.view.VPNView.ui.logs.EncryptedSharedPrefsCredentialsRepository
+import com.view.VPNView.ui.logs.LogCallBack
+import com.view.VPNView.ui.logs.LogbackLogsGateway
+import com.view.VPNView.ui.logs.SharedPrefGeneralConnectionSettingsRepository
+import com.view.VPNView.ui.logs.dataclasses.SystemInformation
 import com.google.gson.Gson
 import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
 import com.tom_roush.pdfbox.pdmodel.PDDocument
@@ -129,7 +129,7 @@ class DiagonisticFragment : Fragment() {
 
     private fun sendMail(destinationFile: File) {
         val fileUri = FileProvider.getUriForFile(
-            requireActivity().application, "com.viewand.vpnview.fileprovider", destinationFile
+            requireActivity().application, "com.view.VPNView.fileprovider", destinationFile
         )
 
         Intent(Intent.ACTION_SENDTO).apply {
@@ -172,7 +172,7 @@ class DiagonisticFragment : Fragment() {
             notificationManager.createNotificationChannel(notificationChannel)
         }
         val fileUri = FileProvider.getUriForFile(
-            requireContext()!!, "com.viewand.vpnview.fileprovider", downloadedFile
+            requireContext()!!, "com.view.VPNView.fileprovider", downloadedFile
         )
         notificationIntent.setDataAndType(fileUri, "text/plain")
         notificationIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
@@ -223,7 +223,7 @@ class DiagonisticFragment : Fragment() {
 
     private fun initData() {
         val systemInfo = SystemInformation(
-            appVersionName = com.viewand.vpnview.BuildConfig.VERSION_NAME,
+            appVersionName = com.view.VPNView.BuildConfig.VERSION_NAME,
             model = Build.MODEL,
             manufacturer = Build.MANUFACTURER,
             osVersion = Build.VERSION.RELEASE,

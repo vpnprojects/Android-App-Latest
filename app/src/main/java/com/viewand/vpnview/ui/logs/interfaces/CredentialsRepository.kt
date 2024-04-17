@@ -1,6 +1,6 @@
-package com.viewand.vpnview.ui.logs.interfaces
+package com.view.VPNView.ui.logs.interfaces
 
-import com.viewand.vpnview.ui.logs.dataclasses.Credentials
+import com.view.VPNView.ui.logs.dataclasses.Credentials
 import io.reactivex.Completable
 import io.reactivex.Maybe
 import io.reactivex.Single

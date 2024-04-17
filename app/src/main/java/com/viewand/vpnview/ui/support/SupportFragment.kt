@@ -1,4 +1,4 @@
-package com.viewand.vpnview.ui.support
+package com.view.VPNView.ui.support
 
 import android.content.ClipData
 import android.content.Intent
@@ -11,9 +11,9 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.FileProvider
 import androidx.fragment.app.Fragment
-import com.viewand.vpnview.databinding.FragmentSupportBinding
-import com.viewand.vpnview.ui.logs.LogbackLogsGateway
-import com.viewand.vpnview.utils.SessionManager
+import com.view.VPNView.databinding.FragmentSupportBinding
+import com.view.VPNView.ui.logs.LogbackLogsGateway
+import com.view.VPNView.utils.SessionManager
 import com.tom_roush.pdfbox.pdmodel.PDDocument
 import com.tom_roush.pdfbox.pdmodel.PDPage
 import com.tom_roush.pdfbox.pdmodel.PDPageContentStream
@@ -64,7 +64,7 @@ class SupportFragment : Fragment() {
                   emailIntent.putExtra(Intent.EXTRA_TEXT, content)
 
                   // Specify the URI of the downloaded file as the email attachment
-                  val fileUri = FileProvider.getUriForFile(requireContext(), "com.viewand.vpnview.fileprovider", destinationFile)
+                  val fileUri = FileProvider.getUriForFile(requireContext(), "com.view.VPNView.fileprovider", destinationFile)
                   emailIntent.putExtra(Intent.EXTRA_STREAM, fileUri)
   Log.e("fileuri","${fileUri}")
                   emailIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)

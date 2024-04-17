@@ -1,14 +1,14 @@
-package com.viewand.vpnview.ui.logs
+package com.view.VPNView.ui.logs
 
 import android.app.Application
-import com.viewand.vpnview.R
-import com.viewand.vpnview.ui.logs.dataclasses.SystemInformation
-import com.viewand.vpnview.ui.logs.interfaces.CredentialsRepository
-import com.viewand.vpnview.ui.logs.interfaces.GeneralConnectionSettingsRepository
-import com.viewand.vpnview.ui.logs.interfaces.GetApplicationLogsContract
-import com.viewand.vpnview.ui.logs.interfaces.LogsGateway
-import com.viewand.vpnview.ui.logs.interfaces.SendCommentsContract
-import com.viewand.vpnview.ui.support.SchedulerProvider
+import com.view.VPNView.R
+import com.view.VPNView.ui.logs.dataclasses.SystemInformation
+import com.view.VPNView.ui.logs.interfaces.CredentialsRepository
+import com.view.VPNView.ui.logs.interfaces.GeneralConnectionSettingsRepository
+import com.view.VPNView.ui.logs.interfaces.GetApplicationLogsContract
+import com.view.VPNView.ui.logs.interfaces.LogsGateway
+import com.view.VPNView.ui.logs.interfaces.SendCommentsContract
+import com.view.VPNView.ui.support.SchedulerProvider
 import io.reactivex.Single
 
 class GetApplicationLogsInteractor(

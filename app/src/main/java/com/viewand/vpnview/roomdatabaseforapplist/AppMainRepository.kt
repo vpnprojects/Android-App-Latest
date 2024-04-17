@@ -1,4 +1,4 @@
-package com.viewand.vpnview.roomdatabaseforapplist
+package com.view.VPNView.roomdatabaseforapplist
 
 import javax.inject.Inject
 

@@ -8,18 +8,18 @@ plugins {
 }
 
 android {
-    namespace = "com.viewand.vpnview"
-    compileSdk = 33
+    namespace = "com.view.VPNView"
+    compileSdk = 34
     signingConfigs {
         release {
-            storeFile file('C:\\Users\\Lenovo\\StudioProjects\\VpnView\\key\\view.jks')
+            storeFile file('/Users/kolpolok/AndroidStudioProjects/copies/2/VpnView2/key/view.jks')
             storePassword '34567890'
             keyAlias 'view'
             keyPassword '34567890'
         }
     }
     defaultConfig {
-        applicationId = "com.viewand.vpnview"
+        applicationId = "com.view.VPNView"
         minSdk = 23
         targetSdk = 33
         versionCode = 2
@@ -88,6 +88,7 @@ android {
 }
 
 dependencies {
+    implementation 'com.github.akshaaatt:Google-IAP:1.6.0'
 
     implementation("com.google.android.material:material:1.3.0-alpha03")
 

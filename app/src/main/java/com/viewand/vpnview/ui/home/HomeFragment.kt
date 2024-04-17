@@ -1,4 +1,4 @@
-package com.viewand.vpnview.ui.home
+package com.view.VPNView.ui.home
 
 import android.animation.Animator
 import android.app.NotificationChannel
@@ -26,16 +26,16 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import com.airbnb.lottie.LottieDrawable
-import com.viewand.vpnview.R
-import com.viewand.vpnview.ViewVpnApplication
-import com.viewand.vpnview.data.VpnConnectionReceiver
-import com.viewand.vpnview.databinding.FragmentHomeBinding
-import com.viewand.vpnview.roomdatabase.PopViewModal
-import com.viewand.vpnview.roomdatabase.VpnPopCustom
-import com.viewand.vpnview.roomdatabaseforapplist.AppViewModal
-import com.viewand.vpnview.ui.server.forcountryflags.CountryCodeUtility
-import com.viewand.vpnview.ui.server.forcountryflags.CountryImageUtility
-import com.viewand.vpnview.utils.SessionManager
+import com.view.VPNView.R
+import com.view.VPNView.ViewVpnApplication
+import com.view.VPNView.data.VpnConnectionReceiver
+import com.view.VPNView.databinding.FragmentHomeBinding
+import com.view.VPNView.roomdatabase.PopViewModal
+import com.view.VPNView.roomdatabase.VpnPopCustom
+import com.view.VPNView.roomdatabaseforapplist.AppViewModal
+import com.view.VPNView.ui.server.forcountryflags.CountryCodeUtility
+import com.view.VPNView.ui.server.forcountryflags.CountryImageUtility
+import com.view.VPNView.utils.SessionManager
 import com.gentlebreeze.http.api.NetworkUnavailableException
 import com.gentlebreeze.vpn.core.configuration.ApiAuthMode
 import com.gentlebreeze.vpn.db.sqlite.BuildConfig

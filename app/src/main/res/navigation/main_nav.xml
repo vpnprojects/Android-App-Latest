@@ -7,13 +7,13 @@
 
     <fragment
         android:id="@+id/homeFragment"
-        android:name="com.viewand.vpnview.ui.home.HomeFragment"
+        android:name="com.view.VPNView.ui.home.HomeFragment"
         android:label="fragment_home"
         tools:layout="@layout/fragment_home" />
 
     <fragment
         android:id="@+id/splash"
-        android:name="com.viewand.vpnview.ui.splash.SplashFragment"
+        android:name="com.view.VPNView.ui.splash.SplashFragment"
         android:label="fragment_splash"
         tools:layout="@layout/fragment_splash">
 
@@ -30,22 +30,22 @@
     </fragment>
     <fragment
         android:id="@+id/notificationFragment"
-        android:name="com.viewand.vpnview.ui.home.NotificationFragment"
+        android:name="com.view.VPNView.ui.home.NotificationFragment"
         android:label="fragment_notification"
         tools:layout="@layout/fragment_notification" />
     <fragment
         android:id="@+id/diagonisticFragment"
-        android:name="com.viewand.vpnview.ui.settings.DiagonisticFragment"
+        android:name="com.view.VPNView.ui.settings.DiagonisticFragment"
         android:label="fragment_diagonistic"
         tools:layout="@layout/fragment_diagonistic" />
     <fragment
         android:id="@+id/supportFragment"
-        android:name="com.viewand.vpnview.ui.support.SupportFragment"
+        android:name="com.view.VPNView.ui.support.SupportFragment"
         android:label="fragment_support"
         tools:layout="@layout/fragment_support" />
     <fragment
         android:id="@+id/settingsFragment"
-        android:name="com.viewand.vpnview.ui.settings.SettingsFragment"
+        android:name="com.view.VPNView.ui.settings.SettingsFragment"
         android:label="fragment_settings"
         tools:layout="@layout/fragment_settings">
 
@@ -62,31 +62,31 @@
     </fragment>
     <fragment
         android:id="@+id/pricingFragment"
-        android:name="com.viewand.vpnview.ui.settings.PricingFragment"
+        android:name="com.view.VPNView.ui.settings.pricing.PricingFragment"
         android:label="fragment_pricing"
         tools:layout="@layout/fragment_pricing" />
     <fragment
         android:id="@+id/loginFragment"
-        android:name="com.viewand.vpnview.ui.login.LoginFragment"
+        android:name="com.view.VPNView.ui.login.LoginFragment"
         android:label="LoginFragment" />
     <fragment
         android:id="@+id/protocolsFragment"
-        android:name="com.viewand.vpnview.ui.settings.ProtocolsFragment"
+        android:name="com.view.VPNView.ui.settings.ProtocolsFragment"
         android:label="fragment_protocols"
         tools:layout="@layout/fragment_protocols" />
     <fragment
         android:id="@+id/serverlistFragment"
-        android:name="com.viewand.vpnview.ui.server.ServerlistFragment"
+        android:name="com.view.VPNView.ui.server.ServerlistFragment"
         android:label="fragment_serverlist"
         tools:layout="@layout/fragment_serverlist" />
     <fragment
         android:id="@+id/citelistitemFragment"
-        android:name="com.viewand.vpnview.ui.server.CitelistitemFragment"
+        android:name="com.view.VPNView.ui.server.CitelistitemFragment"
         android:label="fragment_citelistitem"
         tools:layout="@layout/fragment_citelistitem" />
     <fragment
         android:id="@+id/split_TunnelFragment"
-        android:name="com.viewand.vpnview.Split_TunnelFragment"
+        android:name="com.view.VPNView.Split_TunnelFragment"
         android:label="fragment_split__tunnel"
         tools:layout="@layout/fragment_split__tunnel" />
 

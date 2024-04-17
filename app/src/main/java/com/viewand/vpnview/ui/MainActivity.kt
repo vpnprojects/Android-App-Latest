@@ -1,4 +1,4 @@
-package com.viewand.vpnview.ui
+package com.view.VPNView.ui
 
 import android.content.pm.PackageManager
 import android.os.Bundle
@@ -9,9 +9,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.findNavController
-import com.viewand.vpnview.R
-import com.viewand.vpnview.ViewVpnApplication
-import com.viewand.vpnview.databinding.ActivityMainBinding
+import com.view.VPNView.R
+import com.view.VPNView.ViewVpnApplication
+import com.view.VPNView.databinding.ActivityMainBinding
 import com.gentlebreeze.vpn.sdk.model.VpnState
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import dagger.hilt.android.AndroidEntryPoint

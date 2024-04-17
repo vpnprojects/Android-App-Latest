@@ -1,4 +1,4 @@
-package com.viewand.vpnview.ui.logs.interfaces
+package com.view.VPNView.ui.logs.interfaces
 
 import com.gentlebreeze.vpn.sdk.tier.domain.failure.Failure
 import io.reactivex.Completable

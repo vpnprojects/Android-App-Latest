@@ -1,9 +1,9 @@
-package com.viewand.vpnview
+package com.view.VPNView
 
 import android.app.Application
 import android.app.NotificationManager
 import android.content.Context
-import com.viewand.vpnview.ui.logs.LogTree
+import com.view.VPNView.ui.logs.LogTree
 import com.gentlebreeze.http.api.MirrorsConfiguration
 import com.gentlebreeze.vpn.sdk.IVpnSdk
 import com.gentlebreeze.vpn.sdk.VpnSdk
@@ -46,18 +46,18 @@ class ViewVpnApplication : Application() {
 
     fun providesVPNSdk(): IVpnSdk {
         val vpnSdkConfig = SdkConfig.Builder(
-            com.viewand.vpnview.BuildConfig.ACCOUNT_NAME,
+            com.view.VPNView.BuildConfig.ACCOUNT_NAME,
 
-            com.viewand.vpnview.BuildConfig.API_KEY,
-            com.viewand.vpnview.BuildConfig.AUTH_SUFFIX
+            com.view.VPNView.BuildConfig.API_KEY,
+            com.view.VPNView.BuildConfig.AUTH_SUFFIX
         )
-            .client(com.viewand.vpnview.BuildConfig.CLIENT)
-            .apiHost(com.viewand.vpnview.BuildConfig.BASE_HOSTNAME)
-            .ipGeoUrl(com.viewand.vpnview.BuildConfig.IP_GEO)
-            .apiLoginEndpoint(com.viewand.vpnview.BuildConfig.LOGIN_API)
-            .apiTokenRefreshEndpoint(com.viewand.vpnview.BuildConfig.REFRESH_API)
-            .apiProtocolListEndpoint(com.viewand.vpnview.BuildConfig.PROTOCOL_LIST_API)
-            .apiServerListEndpoint(com.viewand.vpnview.BuildConfig.SERVER_LIST_API)
+            .client(com.view.VPNView.BuildConfig.CLIENT)
+            .apiHost(com.view.VPNView.BuildConfig.BASE_HOSTNAME)
+            .ipGeoUrl(com.view.VPNView.BuildConfig.IP_GEO)
+            .apiLoginEndpoint(com.view.VPNView.BuildConfig.LOGIN_API)
+            .apiTokenRefreshEndpoint(com.view.VPNView.BuildConfig.REFRESH_API)
+            .apiProtocolListEndpoint(com.view.VPNView.BuildConfig.PROTOCOL_LIST_API)
+            .apiServerListEndpoint(com.view.VPNView.BuildConfig.SERVER_LIST_API)
             .apiWireGuardConnectionEndpoint(
                 "https://api.wlvpn.com/"
             )

@@ -1,4 +1,4 @@
-package com.viewand.vpnview.ui.splash
+package com.view.VPNView.ui.splash
 
 import android.os.Bundle
 import android.os.Handler
@@ -7,10 +7,10 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
-import com.viewand.vpnview.R
-import com.viewand.vpnview.ViewVpnApplication
-import com.viewand.vpnview.databinding.FragmentSplashBinding
-import com.viewand.vpnview.utils.SessionManager
+import com.view.VPNView.R
+import com.view.VPNView.ViewVpnApplication
+import com.view.VPNView.databinding.FragmentSplashBinding
+import com.view.VPNView.utils.SessionManager
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 

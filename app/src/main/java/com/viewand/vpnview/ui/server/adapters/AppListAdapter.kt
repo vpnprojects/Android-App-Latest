@@ -1,4 +1,4 @@
-package com.viewand.vpnview.ui.server.adapters
+package com.view.VPNView.ui.server.adapters
 
 import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
@@ -6,9 +6,9 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.viewand.vpnview.R
-import com.viewand.vpnview.databinding.ItemviewSplitTunnelAllowedappsBinding
-import com.viewand.vpnview.roomdatabaseforapplist.AppCustom
+import com.view.VPNView.R
+import com.view.VPNView.databinding.ItemviewSplitTunnelAllowedappsBinding
+import com.view.VPNView.roomdatabaseforapplist.AppCustom
 
 class AppListAdapter(
     var applist: List<AppCustom>

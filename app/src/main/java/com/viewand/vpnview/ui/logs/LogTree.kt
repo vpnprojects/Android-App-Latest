@@ -1,4 +1,4 @@
-package com.viewand.vpnview.ui.logs
+package com.view.VPNView.ui.logs
 
 import android.util.Log
 import org.slf4j.Logger

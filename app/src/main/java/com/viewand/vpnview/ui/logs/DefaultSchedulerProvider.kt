@@ -1,6 +1,6 @@
-package com.viewand.vpnview.ui.logs
+package com.view.VPNView.ui.logs
 
-import com.viewand.vpnview.ui.support.SchedulerProvider
+import com.view.VPNView.ui.support.SchedulerProvider
 import io.reactivex.Scheduler
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers

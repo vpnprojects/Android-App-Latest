@@ -1,6 +1,6 @@
-package com.viewand.vpnview.ui.logs.interfaces
+package com.view.VPNView.ui.logs.interfaces
 
-import com.viewand.vpnview.ui.support.SchedulerProvider
+import com.view.VPNView.ui.support.SchedulerProvider
 import io.reactivex.*
 import io.reactivex.disposables.Disposable
 import io.reactivex.functions.BiFunction

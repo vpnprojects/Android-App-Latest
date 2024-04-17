@@ -1,4 +1,4 @@
-package com.viewand.vpnview.roomdatabase
+package com.view.VPNView.roomdatabase
 
 import androidx.room.Database
 import androidx.room.RoomDatabase

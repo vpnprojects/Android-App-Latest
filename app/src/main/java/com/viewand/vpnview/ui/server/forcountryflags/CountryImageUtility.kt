@@ -1,6 +1,6 @@
-package com.viewand.vpnview.ui.server.forcountryflags
+package com.view.VPNView.ui.server.forcountryflags
 
-import com.viewand.vpnview.R
+import com.view.VPNView.R
 
 class CountryImageUtility {
     companion object {

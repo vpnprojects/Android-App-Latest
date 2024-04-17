@@ -1,4 +1,4 @@
-package com.viewand.vpnview.ui.server.adapters
+package com.view.VPNView.ui.server.adapters
 
 import android.app.AlertDialog
 import android.content.Context
@@ -13,16 +13,16 @@ import android.widget.TextView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
-import com.viewand.vpnview.R
-import com.viewand.vpnview.roomdatabase.VpnPopCustom
+import com.view.VPNView.R
+import com.view.VPNView.roomdatabase.VpnPopCustom
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class CountryChildAdapter(context: Context) :
     RecyclerView.Adapter<CountryChildAdapter.ViewHolder>() {
 
     var dataList = mutableListOf<VpnPopCustom>()
-    var oncityCLickChild: ((pos: com.viewand.vpnview.roomdatabase.VpnPopCustom) -> Unit)? = null
-    var onFavclick: ((pop: com.viewand.vpnview.roomdatabase.VpnPopCustom) -> Unit)? = null
+    var oncityCLickChild: ((pos: com.view.VPNView.roomdatabase.VpnPopCustom) -> Unit)? = null
+    var onFavclick: ((pop: com.view.VPNView.roomdatabase.VpnPopCustom) -> Unit)? = null
     private var currentCheckedPosition = RecyclerView.NO_POSITION
     lateinit var context: Context
 

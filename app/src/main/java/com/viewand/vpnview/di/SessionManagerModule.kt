@@ -1,8 +1,8 @@
-package com.viewand.vpnview.di
+package com.view.VPNView.di
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.viewand.vpnview.utils.SessionManager
+import com.view.VPNView.utils.SessionManager
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

@@ -1,8 +1,8 @@
-package com.viewand.vpnview.ui.logs
+package com.view.VPNView.ui.logs
 
-import com.viewand.vpnview.ui.logs.dataclasses.Server
-import com.viewand.vpnview.ui.logs.dataclasses.ServerLocation
-import com.viewand.vpnview.ui.logs.dataclasses.VpnProtocol
+import com.view.VPNView.ui.logs.dataclasses.Server
+import com.view.VPNView.ui.logs.dataclasses.ServerLocation
+import com.view.VPNView.ui.logs.dataclasses.VpnProtocol
 import com.gentlebreeze.vpn.module.openvpn.api.configuration.Protocol
 
 

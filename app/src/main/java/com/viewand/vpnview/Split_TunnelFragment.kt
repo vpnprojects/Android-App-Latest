@@ -1,4 +1,4 @@
-package com.viewand.vpnview
+package com.view.VPNView
 
 import android.os.Bundle
 import android.text.Editable
@@ -10,11 +10,11 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.viewand.vpnview.databinding.FragmentSplitTunnelBinding
-import com.viewand.vpnview.roomdatabaseforapplist.AppCustom
-import com.viewand.vpnview.roomdatabaseforapplist.AppViewModal
-import com.viewand.vpnview.ui.server.adapters.AppListAdapter
-import com.viewand.vpnview.utils.SessionManager
+import com.view.VPNView.databinding.FragmentSplitTunnelBinding
+import com.view.VPNView.roomdatabaseforapplist.AppCustom
+import com.view.VPNView.roomdatabaseforapplist.AppViewModal
+import com.view.VPNView.ui.server.adapters.AppListAdapter
+import com.view.VPNView.utils.SessionManager
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 

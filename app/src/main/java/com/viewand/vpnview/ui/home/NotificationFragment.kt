@@ -1,4 +1,4 @@
-package com.viewand.vpnview.ui.home
+package com.view.VPNView.ui.home
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -7,8 +7,8 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
-import com.viewand.vpnview.R
-import com.viewand.vpnview.databinding.FragmentNotificationBinding
+import com.view.VPNView.R
+import com.view.VPNView.databinding.FragmentNotificationBinding
 
 class NotificationFragment : Fragment() {
     private lateinit var binding: FragmentNotificationBinding

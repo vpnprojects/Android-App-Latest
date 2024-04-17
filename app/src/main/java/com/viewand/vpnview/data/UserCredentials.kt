@@ -1,4 +1,4 @@
-package com.viewand.vpnview.data
+package com.view.VPNView.data
 
 class UserCredentials {
 

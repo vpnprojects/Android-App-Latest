@@ -1,4 +1,4 @@
-package com.viewand.vpnview.ui.logs.dataclasses
+package com.view.VPNView.ui.logs.dataclasses
 
 private const val OPENVPN_VPN_PROTOCOL_NAME = "OPENVPN"
 private const val IKEV2_VPN_PROTOCOL_NAME = "IKEV2"

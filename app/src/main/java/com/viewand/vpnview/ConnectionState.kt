@@ -1,4 +1,4 @@
-package com.viewand.vpnview
+package com.view.VPNView
 
 enum class ConnectionState {
     Disconnected,

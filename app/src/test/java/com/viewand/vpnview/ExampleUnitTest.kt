@@ -1,4 +1,4 @@
-package com.viewand.vpnview
+package com.view.VPNView
 
 import org.junit.Assert.assertEquals
 import org.junit.Test

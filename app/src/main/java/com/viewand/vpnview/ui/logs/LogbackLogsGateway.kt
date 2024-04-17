@@ -1,7 +1,7 @@
-package com.viewand.vpnview.ui.logs
+package com.view.VPNView.ui.logs
 
 import android.util.Log
-import com.viewand.vpnview.ui.logs.interfaces.LogsGateway
+import com.view.VPNView.ui.logs.interfaces.LogsGateway
 import com.tom_roush.pdfbox.pdmodel.PDDocument
 import com.tom_roush.pdfbox.pdmodel.PDPage
 import com.tom_roush.pdfbox.pdmodel.PDPageContentStream

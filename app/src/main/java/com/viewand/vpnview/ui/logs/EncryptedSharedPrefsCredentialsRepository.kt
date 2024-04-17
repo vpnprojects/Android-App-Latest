@@ -1,10 +1,10 @@
-package com.viewand.vpnview.ui.logs
+package com.view.VPNView.ui.logs
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.viewand.vpnview.ui.logs.dataclasses.Credentials
-import com.viewand.vpnview.ui.logs.interfaces.BaseSharedPreferencesRepository
-import com.viewand.vpnview.ui.logs.interfaces.CredentialsRepository
+import com.view.VPNView.ui.logs.dataclasses.Credentials
+import com.view.VPNView.ui.logs.interfaces.BaseSharedPreferencesRepository
+import com.view.VPNView.ui.logs.interfaces.CredentialsRepository
 import com.google.gson.Gson
 import com.netprotect.nativencrkeyption.Encrypter
 import io.reactivex.Completable

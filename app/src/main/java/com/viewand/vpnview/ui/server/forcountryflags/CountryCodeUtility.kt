@@ -1,4 +1,4 @@
-package com.viewand.vpnview.ui.server.forcountryflags
+package com.view.VPNView.ui.server.forcountryflags
 
 class CountryCodeUtility {
     companion object {

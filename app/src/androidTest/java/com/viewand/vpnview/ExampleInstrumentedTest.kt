@@ -1,4 +1,4 @@
-package com.viewand.vpnview
+package com.view.VPNView
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -17,6 +17,6 @@ class ExampleInstrumentedTest {
     fun useAppContext() {
         // Context of the app under test.
         val appContext = InstrumentationRegistry.getInstrumentation().targetContext
-        assertEquals("com.viewand.vpnview", appContext.packageName)
+        assertEquals("com.view.VPNView", appContext.packageName)
     }
 }

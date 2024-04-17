@@ -1,4 +1,4 @@
-package com.viewand.vpnview.utils
+package com.view.VPNView.utils
 
 import android.content.SharedPreferences
 import javax.inject.Inject

@@ -15,4 +15,3 @@ pluginManagement {
 
 rootProject.name = "VpnView"
 include(":app")
- 

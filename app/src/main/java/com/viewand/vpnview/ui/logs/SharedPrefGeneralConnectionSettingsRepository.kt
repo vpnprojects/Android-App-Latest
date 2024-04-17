@@ -1,8 +1,8 @@
-package com.viewand.vpnview.ui.logs
+package com.view.VPNView.ui.logs
 
 import android.content.SharedPreferences
-import com.viewand.vpnview.ui.logs.interfaces.BaseSharedPreferencesRepository
-import com.viewand.vpnview.ui.logs.interfaces.GeneralConnectionSettingsRepository
+import com.view.VPNView.ui.logs.interfaces.BaseSharedPreferencesRepository
+import com.view.VPNView.ui.logs.interfaces.GeneralConnectionSettingsRepository
 import com.google.gson.Gson
 import io.reactivex.Completable
 import io.reactivex.Maybe

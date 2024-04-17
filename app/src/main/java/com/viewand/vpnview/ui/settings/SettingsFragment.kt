@@ -1,4 +1,4 @@
-package com.viewand.vpnview.ui.settings
+package com.view.VPNView.ui.settings
 
 import android.content.Intent
 import android.os.Bundle
@@ -11,10 +11,10 @@ import androidx.core.app.ActivityCompat.finishAffinity
 import androidx.core.os.postDelayed
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
-import com.viewand.vpnview.R
-import com.viewand.vpnview.ViewVpnApplication
-import com.viewand.vpnview.databinding.FragmentSettingsBinding
-import com.viewand.vpnview.utils.SessionManager
+import com.view.VPNView.R
+import com.view.VPNView.ViewVpnApplication
+import com.view.VPNView.databinding.FragmentSettingsBinding
+import com.view.VPNView.utils.SessionManager
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

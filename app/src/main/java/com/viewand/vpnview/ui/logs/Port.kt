@@ -1,3 +1,3 @@
-package com.viewand.vpnview.ui.logs
+package com.view.VPNView.ui.logs
 
 data class Port(val portNumber: Int = 443)

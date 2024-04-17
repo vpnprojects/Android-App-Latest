@@ -1,4 +1,4 @@
-package com.viewand.vpnview.ui.logs.dataclasses
+package com.view.VPNView.ui.logs.dataclasses
 
 /**
  * Simple value class that holds username and password.

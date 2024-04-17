@@ -1,12 +1,12 @@
-package com.viewand.vpnview.roomdatabase
+package com.view.VPNView.roomdatabase
 
 import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.viewand.vpnview.ConnectionState
-import com.viewand.vpnview.ViewVpnApplication
+import com.view.VPNView.ConnectionState
+import com.view.VPNView.ViewVpnApplication
 import com.gentlebreeze.vpn.sdk.model.VpnGeoData
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
@@ -20,8 +20,8 @@ import javax.inject.Inject
 class PopViewModal @Inject constructor(
     private val mainRepository: MainRepository
 ) : ViewModel() {
-    val vpnconnectionstate: MutableLiveData<com.viewand.vpnview.ConnectionState> =
-        MutableLiveData(com.viewand.vpnview.ConnectionState.Disconnected)
+    val vpnconnectionstate: MutableLiveData<com.view.VPNView.ConnectionState> =
+        MutableLiveData(com.view.VPNView.ConnectionState.Disconnected)
     val serverList = MutableLiveData<List<VpnPopCustom>>()
     val favserverlist = MutableLiveData<List<VpnPopCustom>>()
     val favservercountrylist = MutableLiveData<List<VpnPopCustom>>()

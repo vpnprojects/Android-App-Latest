@@ -1,4 +1,4 @@
-package com.viewand.vpnview.ui.logs.dataclasses
+package com.view.VPNView.ui.logs.dataclasses
 
 data class SystemInformation(
     var appVersionName: String = "",

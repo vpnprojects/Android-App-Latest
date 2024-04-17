@@ -1,4 +1,4 @@
-package com.viewand.vpnview.ui.support
+package com.view.VPNView.ui.support
 
 import io.reactivex.Scheduler
 import io.reactivex.Single

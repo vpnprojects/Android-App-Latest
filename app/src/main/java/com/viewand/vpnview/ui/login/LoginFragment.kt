@@ -1,10 +1,9 @@
-package com.viewand.vpnview.ui.login
+package com.view.VPNView.ui.login
 
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
-import android.content.res.ColorStateList
 import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.os.Bundle
@@ -17,18 +16,18 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
-import com.viewand.vpnview.R
-import com.viewand.vpnview.ViewVpnApplication
-import com.viewand.vpnview.databinding.FragmentLoginBinding
-import com.viewand.vpnview.roomdatabase.PopViewModal
-import com.viewand.vpnview.roomdatabaseforapplist.AppCustom
-import com.viewand.vpnview.roomdatabaseforapplist.AppInfo
-import com.viewand.vpnview.roomdatabaseforapplist.AppViewModal
-import com.viewand.vpnview.utils.SessionManager
 import com.gentlebreeze.vpn.sdk.model.VpnConnectionProtocolOptions
 import com.gentlebreeze.vpn.sdk.sort.SortOrder
 import com.gentlebreeze.vpn.sdk.sort.SortPop
 import com.gentlebreeze.vpn.sdk.sort.SortPopOption
+import com.view.VPNView.R
+import com.view.VPNView.ViewVpnApplication
+import com.view.VPNView.databinding.FragmentLoginBinding
+import com.view.VPNView.roomdatabase.PopViewModal
+import com.view.VPNView.roomdatabaseforapplist.AppCustom
+import com.view.VPNView.roomdatabaseforapplist.AppInfo
+import com.view.VPNView.roomdatabaseforapplist.AppViewModal
+import com.view.VPNView.utils.SessionManager
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -72,7 +71,10 @@ class LoginFragment : Fragment() {
 
         }
         binding.privacypolicy.setOnClickListener {
-            gotowebsite()
+            gotoPrivacyPolicywebsite()
+        }
+        binding.termsAndConditionsText.setOnClickListener {
+            gotoTermsAndConditionwebsite()
         }
         binding.loginbutton.setOnClickListener {
             if (binding.emailET.text.isEmpty() || binding.passwordedit.text.isEmpty()) {
@@ -121,6 +123,17 @@ class LoginFragment : Fragment() {
 
     private fun gotowebsite() {
         val websiteUrl = "https://www.wlvpn.com/" // Replace with the URL you want to open
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(websiteUrl))
+        startActivity(intent)
+    }
+    private fun gotoPrivacyPolicywebsite() {
+        val websiteUrl = "https://www.vpnview.com/privacy-policy"
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(websiteUrl))
+        startActivity(intent)
+    }
+
+    private fun gotoTermsAndConditionwebsite() {
+        val websiteUrl = "https://www.vpnview.com/terms-and-conditions"
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(websiteUrl))
         startActivity(intent)
     }
@@ -194,7 +207,7 @@ class LoginFragment : Fragment() {
             )
         )?.onNext { vpnPopList ->
             val popentity = vpnPopList.map { pop ->
-                com.viewand.vpnview.roomdatabase.VpnPopCustom(
+                com.view.VPNView.roomdatabase.VpnPopCustom(
                     name = pop.name,
                     city = pop.city,
                     country = pop.country,
@@ -226,7 +239,7 @@ class LoginFragment : Fragment() {
             "", VpnConnectionProtocolOptions.OPENVPN.toString()
         )?.onNext { vpnPopList ->
             val popentity = vpnPopList.map { pop ->
-                com.viewand.vpnview.roomdatabase.VpnPopCustom(
+                com.view.VPNView.roomdatabase.VpnPopCustom(
                     name = pop.name,
                     city = pop.city,
                     country = pop.country,

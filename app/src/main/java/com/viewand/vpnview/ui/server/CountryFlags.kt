@@ -1,6 +1,6 @@
-package com.viewand.vpnview.ui.server
+package com.view.VPNView.ui.server
 
-import com.viewand.vpnview.R
+import com.view.VPNView.R
 
 class CountryFlags {
     fun getImage(countrycode: String?): Int {

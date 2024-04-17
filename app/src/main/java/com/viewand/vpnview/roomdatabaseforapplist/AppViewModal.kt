@@ -1,9 +1,9 @@
-package com.viewand.vpnview.roomdatabaseforapplist
+package com.view.VPNView.roomdatabaseforapplist
 
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.viewand.vpnview.ViewVpnApplication
+import com.view.VPNView.ViewVpnApplication
 import com.gentlebreeze.vpn.sdk.model.VpnGeoData
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope

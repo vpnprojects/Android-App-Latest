@@ -244,11 +244,41 @@
         android:id="@+id/privacypolicy"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="15dp"
+        android:layout_marginBottom="5dp"
         android:fontFamily="@font/inter_semibold"
-        android:text="Privacy Policy &amp; Terms of Service"
+        android:paddingVertical="10dp"
+        android:textColor="@color/blue"
+        android:paddingStart="10dp"
+        android:text="Privacy Policy"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/andSignTv"
+        app:layout_constraintHorizontal_chainStyle="packed"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/andSignTv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="5dp"
+        android:fontFamily="@font/inter_semibold"
+        android:paddingVertical="10dp"
+        android:text=" &amp; "
+        android:textColor="@color/blue"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/termsAndConditionsText"
+        app:layout_constraintStart_toEndOf="@+id/privacypolicy" />
+
+    <TextView
+        android:id="@+id/termsAndConditionsText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="5dp"
+        android:fontFamily="@font/inter_semibold"
+        android:paddingVertical="10dp"
+        android:paddingEnd="10dp"
+        android:text="Terms of Service"
         android:textColor="@color/blue"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toEndOf="@+id/andSignTv" />
 </androidx.constraintlayout.widget.ConstraintLayout>

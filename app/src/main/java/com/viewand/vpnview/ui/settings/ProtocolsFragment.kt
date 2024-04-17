@@ -1,4 +1,4 @@
-package com.viewand.vpnview.ui.settings
+package com.view.VPNView.ui.settings
 
 import android.app.AlertDialog
 import android.os.Bundle
@@ -9,10 +9,10 @@ import android.view.ViewGroup
 import android.widget.RadioButton
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
-import com.viewand.vpnview.R
-import com.viewand.vpnview.ViewVpnApplication
-import com.viewand.vpnview.databinding.FragmentProtocolsBinding
-import com.viewand.vpnview.utils.SessionManager
+import com.view.VPNView.R
+import com.view.VPNView.ViewVpnApplication
+import com.view.VPNView.databinding.FragmentProtocolsBinding
+import com.view.VPNView.utils.SessionManager
 import com.gentlebreeze.vpn.sdk.callback.ICallback
 import com.gentlebreeze.vpn.sdk.model.VpnPop
 import com.gentlebreeze.vpn.sdk.sort.SortOrder

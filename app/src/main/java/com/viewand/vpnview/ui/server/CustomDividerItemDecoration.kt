@@ -1,4 +1,4 @@
-package com.viewand.vpnview.ui.server
+package com.view.VPNView.ui.server
 
 import android.content.Context
 import android.graphics.Rect

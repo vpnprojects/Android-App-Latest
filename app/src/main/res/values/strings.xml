@@ -38,4 +38,5 @@
     </string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="licenseKey">MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAgORJl9rlstq8NLUIEJ1LmbDsVfUXb42I2V7aUaLfY5TMy6hczvPq7LY83TdsN4nfVCtu4YlBUyp0PYGRICvzTSKp/PzT5TI+h5XjtQwmDUMO8FMZ2JIIuJGHjebVQ55SC6LZ3bOeIQw8Mu+xEUMbqBt46UeTjcVL0BpWoumkRwFtxj3kLSl4v+MyoVuVFZwQsjm/YEkJw92XdOd6zCHQQAdfs7rS3WL7tj7doG2/MPH/9UPjRuqY5omh/0vwAh9LS5OQI6C0W9nLw2sawjyLtLVK7r3sRkmVaolCMzybDZ0ZHwFiMKnmzo4lyQrJgvGis0Ly4OD7hnVkElSi1wm3GwIDAQAB</string>
 </resources>

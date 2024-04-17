@@ -1,4 +1,4 @@
-package com.viewand.vpnview.roomdatabase
+package com.view.VPNView.roomdatabase
 
 import javax.inject.Inject
 
@@ -11,7 +11,7 @@ class MainRepository @Inject constructor(
     fun getcountryFavserver(): List<VpnPopCustom> = database.PopDao().getcountryFavserver()
 
     fun getselectedpop() = database.PopDao().getselectedserver()
-    suspend fun insertAll(pops: List<com.viewand.vpnview.roomdatabase.VpnPopCustom>) =
+    suspend fun insertAll(pops: List<com.view.VPNView.roomdatabase.VpnPopCustom>) =
         database.PopDao().insertAll(pops)
 
     suspend fun updatepop(pop: VpnPopCustom) = database.PopDao().update(pop)

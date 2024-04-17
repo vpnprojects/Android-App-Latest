@@ -1,4 +1,4 @@
-package com.viewand.vpnview.ui.server.adapters
+package com.view.VPNView.ui.server.adapters
 
 import android.content.Context
 import android.util.Log
@@ -10,22 +10,22 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.viewand.vpnview.R
-import com.viewand.vpnview.databinding.ItemviewCounrtyParentBinding
-import com.viewand.vpnview.roomdatabase.VpnPopCustom
-import com.viewand.vpnview.ui.server.forcountryflags.CountryCodeUtility
-import com.viewand.vpnview.ui.server.forcountryflags.CountryImageUtility
+import com.view.VPNView.R
+import com.view.VPNView.databinding.ItemviewCounrtyParentBinding
+import com.view.VPNView.roomdatabase.VpnPopCustom
+import com.view.VPNView.ui.server.forcountryflags.CountryCodeUtility
+import com.view.VPNView.ui.server.forcountryflags.CountryImageUtility
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class CountryParentAdapter(
-    var itemlist: List<Pair<String, List<com.viewand.vpnview.roomdatabase.VpnPopCustom>>>,
+    var itemlist: List<Pair<String, List<com.view.VPNView.roomdatabase.VpnPopCustom>>>,
     context: Context
 ) : RecyclerView.Adapter<CountryParentAdapter.ViewHolder>() {
     var isVisible: Boolean = false
-    var dataList = mutableListOf<List<com.viewand.vpnview.roomdatabase.VpnPopCustom>>()
+    var dataList = mutableListOf<List<com.view.VPNView.roomdatabase.VpnPopCustom>>()
     var onClickParent: ((pos: VpnPopCustom) -> Unit)? = null
     var onClickParentfav: ((pos: VpnPopCustom) -> Unit)? = null
-    var onFavclick: ((pop: com.viewand.vpnview.roomdatabase.VpnPopCustom) -> Unit)? = null
+    var onFavclick: ((pop: com.view.VPNView.roomdatabase.VpnPopCustom) -> Unit)? = null
 
     var context: Context
 
@@ -39,7 +39,7 @@ class CountryParentAdapter(
         )
     }
 
-    fun filterList(filterlist: List<Pair<String, List<com.viewand.vpnview.roomdatabase.VpnPopCustom>>>) {
+    fun filterList(filterlist: List<Pair<String, List<com.view.VPNView.roomdatabase.VpnPopCustom>>>) {
 
         itemlist = filterlist
 
@@ -203,7 +203,7 @@ class CountryParentAdapter(
         }
     }
 
-    fun initList(passedDataList: List<List<com.viewand.vpnview.roomdatabase.VpnPopCustom>>) {
+    fun initList(passedDataList: List<List<com.view.VPNView.roomdatabase.VpnPopCustom>>) {
         dataList.clear()
         dataList.addAll(passedDataList)
         notifyDataSetChanged()

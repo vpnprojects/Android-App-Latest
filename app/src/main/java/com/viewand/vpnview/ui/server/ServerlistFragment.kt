@@ -1,4 +1,4 @@
-package com.viewand.vpnview.ui.server
+package com.view.VPNView.ui.server
 
 import android.app.AlertDialog
 import android.os.Bundle
@@ -13,26 +13,24 @@ import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.ViewModel
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.viewand.vpnview.R
-import com.viewand.vpnview.ViewVpnApplication
-import com.viewand.vpnview.databinding.FragmentServerlistBinding
-import com.viewand.vpnview.roomdatabase.PopViewModal
-import com.viewand.vpnview.roomdatabase.VpnPopCustom
-import com.viewand.vpnview.ui.server.adapters.CityandFavAdapter
-import com.viewand.vpnview.ui.server.adapters.CountryParentAdapter
-import com.viewand.vpnview.ui.server.adapters.Favadapter
-import com.viewand.vpnview.utils.SessionManager
 import com.gentlebreeze.vpn.sdk.callback.ICallback
 import com.gentlebreeze.vpn.sdk.model.VpnPop
 import com.gentlebreeze.vpn.sdk.sort.SortOrder
 import com.gentlebreeze.vpn.sdk.sort.SortPop
 import com.gentlebreeze.vpn.sdk.sort.SortPopOption
+import com.view.VPNView.R
+import com.view.VPNView.ViewVpnApplication
+import com.view.VPNView.databinding.FragmentServerlistBinding
+import com.view.VPNView.roomdatabase.PopViewModal
+import com.view.VPNView.roomdatabase.VpnPopCustom
+import com.view.VPNView.ui.server.adapters.CityandFavAdapter
+import com.view.VPNView.ui.server.adapters.CountryParentAdapter
+import com.view.VPNView.ui.server.adapters.Favadapter
+import com.view.VPNView.utils.SessionManager
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -635,9 +633,9 @@ class ServerlistFragment : Fragment() {
                     )
                 )?.onNext { vpnPopsList ->
 
-                    val toRecyclerList = mutableListOf<com.viewand.vpnview.roomdatabase.VpnPopCustom>()
+                    val toRecyclerList = mutableListOf<com.view.VPNView.roomdatabase.VpnPopCustom>()
                     vpnPopsList.forEach { item ->
-                        val tempItem = com.viewand.vpnview.roomdatabase.VpnPopCustom(
+                        val tempItem = com.view.VPNView.roomdatabase.VpnPopCustom(
                             name = item.name,
                             city = item.city,
                             country = item.country,
@@ -671,7 +669,7 @@ class ServerlistFragment : Fragment() {
     private fun filter(text: String) {
         val filteredlist = mutableListOf<VpnPopCustom>()
         var filteredlist2 =
-            mutableListOf<Pair<String, List<com.viewand.vpnview.roomdatabase.VpnPopCustom>>>()
+            mutableListOf<Pair<String, List<com.view.VPNView.roomdatabase.VpnPopCustom>>>()
         val group = dataList!!.groupBy { it.country }
         for (item in group.toList()) {
             if (item.first.toLowerCase().contains(text.toLowerCase())) {

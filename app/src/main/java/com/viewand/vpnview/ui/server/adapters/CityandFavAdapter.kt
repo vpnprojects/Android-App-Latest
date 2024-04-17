@@ -1,4 +1,4 @@
-package com.viewand.vpnview.ui.server.adapters
+package com.view.VPNView.ui.server.adapters
 
 import android.app.AlertDialog
 import android.content.Context
@@ -15,11 +15,11 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.engine.DiskCacheStrategy
-import com.viewand.vpnview.R
-import com.viewand.vpnview.roomdatabase.VpnPopCustom
-import com.viewand.vpnview.ui.server.forcountryflags.CountryCodeUtility
-import com.viewand.vpnview.ui.server.forcountryflags.CountryImageUtility
-import com.viewand.vpnview.utils.SessionManager
+import com.view.VPNView.R
+import com.view.VPNView.roomdatabase.VpnPopCustom
+import com.view.VPNView.ui.server.forcountryflags.CountryCodeUtility
+import com.view.VPNView.ui.server.forcountryflags.CountryImageUtility
+import com.view.VPNView.utils.SessionManager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -29,9 +29,9 @@ class CityandFavAdapter(var itemlist: List<VpnPopCustom>, context: Context) :
     var countrycode: String? = null
 
 
-    var dataList = mutableListOf<com.viewand.vpnview.roomdatabase.VpnPopCustom>()
-    var onCLickChild: ((pos: com.viewand.vpnview.roomdatabase.VpnPopCustom) -> Unit)? = null
-    var onFavclick: ((pop: com.viewand.vpnview.roomdatabase.VpnPopCustom) -> Unit)? = null
+    var dataList = mutableListOf<com.view.VPNView.roomdatabase.VpnPopCustom>()
+    var onCLickChild: ((pos: com.view.VPNView.roomdatabase.VpnPopCustom) -> Unit)? = null
+    var onFavclick: ((pop: com.view.VPNView.roomdatabase.VpnPopCustom) -> Unit)? = null
     private var currentCheckedPosition = RecyclerView.NO_POSITION
     lateinit var context: Context
 
@@ -39,7 +39,7 @@ class CityandFavAdapter(var itemlist: List<VpnPopCustom>, context: Context) :
         this.context = context
     }
 
-    fun filterList(filterlist: List<com.viewand.vpnview.roomdatabase.VpnPopCustom>) {
+    fun filterList(filterlist: List<com.view.VPNView.roomdatabase.VpnPopCustom>) {
 
         itemlist = filterlist
 
@@ -165,7 +165,7 @@ class CityandFavAdapter(var itemlist: List<VpnPopCustom>, context: Context) :
         Glide.with(view).load(imageUrl).diskCacheStrategy(DiskCacheStrategy.ALL).into(view)
     }
 
-    fun initList(passedDataList: List<com.viewand.vpnview.roomdatabase.VpnPopCustom>) {
+    fun initList(passedDataList: List<com.view.VPNView.roomdatabase.VpnPopCustom>) {
         dataList.clear()
         dataList.addAll(passedDataList)
         notifyDataSetChanged()

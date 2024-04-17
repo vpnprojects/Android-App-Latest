@@ -1,10 +1,10 @@
-package com.viewand.vpnview.data
+package com.view.VPNView.data
 
 import android.app.NotificationManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import com.viewand.vpnview.ViewVpnApplication
+import com.view.VPNView.ViewVpnApplication
 
 class VpnConnectionReceiver : BroadcastReceiver() {
 
