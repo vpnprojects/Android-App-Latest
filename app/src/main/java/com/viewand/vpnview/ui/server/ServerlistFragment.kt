@@ -7,6 +7,7 @@ import android.os.Looper
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
+import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -33,6 +34,7 @@ import com.view.VPNView.ui.server.adapters.Favadapter
 import com.view.VPNView.utils.SessionManager
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
+
 
 @AndroidEntryPoint
 
@@ -129,6 +131,15 @@ class ServerlistFragment : Fragment() {
                  DividerItemDecoration.VERTICAL
              )
          )*/
+        countrydadapter.onLastItemExpandClicked = {
+            val scrollAmountInDp = 100
+            val scrollAmountInPixels = TypedValue.applyDimension(
+                TypedValue.COMPLEX_UNIT_DIP, scrollAmountInDp.toFloat(), resources.displayMetrics
+            ).toInt()
+            binding.countryRecycler.smoothScrollBy(0, 800)
+
+        }
+        binding.countryRecycler.isNestedScrollingEnabled = false
         binding.cityAndFavRecycler.addItemDecoration(
             DividerItemDecoration(
                 binding.countryRecycler.getContext(), DividerItemDecoration.VERTICAL

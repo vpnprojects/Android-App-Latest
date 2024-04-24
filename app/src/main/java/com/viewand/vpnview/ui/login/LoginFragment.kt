@@ -102,7 +102,7 @@ class LoginFragment : Fragment() {
             )
                 ?.subscribe({ (accessToken, refreshToken, accountType, accountStatus, accessExpireEpoch, subEndEpoch, email) ->
                     Log.e("login subsribe", "enter button")
-
+                    sessionManager.setExpireEpoch(subEndEpoch.toString())
                     sessionManager.setUserName(binding.emailET.text.toString())
                     sessionManager.setUserPass(binding.passwordedit.text.toString())
                     fetchallpops()

@@ -8,6 +8,7 @@ import com.view.VPNView.databinding.ItemViewPurchaseItemBinding
 class PricingAdapter : RecyclerView.Adapter<PricingAdapter.ViewHolder>() {
     val paymentDataList = mutableListOf<PlanData>()
     var onItemClick: ((PlanData, Int) -> Unit)? = null
+    var selectedItemPos = -1
     var onRadioButtonClicked: ((position: Int) -> Unit)? = null
 
     inner class ViewHolder(var binding: ItemViewPurchaseItemBinding) :
@@ -17,8 +18,11 @@ class PricingAdapter : RecyclerView.Adapter<PricingAdapter.ViewHolder>() {
                 onItemClick?.invoke(
                     paymentDataList[absoluteAdapterPosition], absoluteAdapterPosition
                 )
+                selectedItemPos = absoluteAdapterPosition
             }
+
             binding.monthlyradio.setOnClickListener {
+                selectedItemPos = absoluteAdapterPosition
                 onRadioButtonClicked?.invoke(absoluteAdapterPosition)
             }
         }
@@ -37,6 +41,8 @@ class PricingAdapter : RecyclerView.Adapter<PricingAdapter.ViewHolder>() {
         binding.months.text = dataItem.title
         binding.monthsText.text = dataItem.month
         binding.priceTv.text = dataItem.price
+        binding.monthlyradio.isChecked = selectedItemPos == position
+
     }
 
     fun initData(planList: List<PlanData>) {

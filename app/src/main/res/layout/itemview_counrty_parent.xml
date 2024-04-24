@@ -9,9 +9,10 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/newc"
+        app:layout_constraintVertical_chainStyle="packed"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-
+        app:layout_constraintBottom_toTopOf="@+id/viewinparentecyler"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
@@ -112,6 +113,7 @@
         android:layout_height="1dp"
         android:background="#CEE4EB"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/parentRecycler"
         app:layout_constraintTop_toBottomOf="@id/newc" />
 
 
@@ -119,7 +121,10 @@
         android:id="@+id/parentRecycler"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:fillViewport="true"
         android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/viewinparentecyler"
         tools:listitem="@layout/itemview_country_child" />

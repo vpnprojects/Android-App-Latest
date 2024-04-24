@@ -104,7 +104,7 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/fastestconstraint"
             android:layout_width="0dp"
-            android:layout_height="70dp"
+            android:layout_height="wrap_content"
             android:layout_marginVertical="20dp"
             android:layout_marginHorizontal="20dp"
             app:layout_constraintEnd_toEndOf="parent"
@@ -113,8 +113,8 @@
 
             <ImageView
                 android:id="@+id/world"
-                android:layout_width="80dp"
-                android:layout_height="80dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:src="@drawable/layer"
                 app:layout_constraintBottom_toBottomOf="@id/bl"
                 app:layout_constraintStart_toStartOf="parent"

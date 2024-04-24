@@ -1,6 +1,7 @@
 package com.view.VPNView.ui.settings.pricing
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -15,6 +16,7 @@ import com.limurse.iap.DataWrappers
 import com.limurse.iap.IapConnector
 import com.limurse.iap.SubscriptionServiceListener
 import com.view.VPNView.R
+import com.view.VPNView.ViewVpnApplication
 import com.view.VPNView.databinding.FragmentPricingBinding
 import com.view.VPNView.utils.SessionManager
 import dagger.hilt.android.AndroidEntryPoint
@@ -50,6 +52,9 @@ class PricingFragment : Fragment() {
         binding.backbuttonnpricing.setOnClickListener {
             findNavController().navigate(R.id.settingsFragment)
         }
+        pricingAdapter.onRadioButtonClicked = {
+            pricingAdapter.notifyDataSetChanged()
+        }
     }
 
     private fun initData() {
@@ -61,7 +66,7 @@ class PricingFragment : Fragment() {
             context = requireContext(),
             nonConsumableKeys = listOf(),
             consumableKeys = listOf(),
-            subscriptionKeys = listOf(),
+            subscriptionKeys = listOf("1month", "12month"),
             key = getString(R.string.licenseKey),
             enableLogging = true
         )
@@ -90,7 +95,9 @@ class PricingFragment : Fragment() {
 
         iapConnector.addSubscriptionListener(object : SubscriptionServiceListener {
 
-            override fun onSubscriptionRestored(purchaseInfo: DataWrappers.PurchaseInfo) {}
+            override fun onSubscriptionRestored(purchaseInfo: DataWrappers.PurchaseInfo) {
+                binding.progressBar.visibility = View.GONE
+            }
 
             override fun onSubscriptionPurchased(purchaseInfo: DataWrappers.PurchaseInfo) {/*
                 showProgress(true)
@@ -105,17 +112,27 @@ class PricingFragment : Fragment() {
                                 baseParam["signature"] = purchaseInfo.signature
                                 baseParam["sku"] = purchaseInfo.sku
                                 purchaseResponse(baseParam)*/
+                ViewVpnApplication.vpnSdk?.loginWithUsername(
+                    sessionManager.getUserName() ?: "", sessionManager.getUserPass() ?: ""
+                )
+                    ?.subscribe({ (accessToken, refreshToken, accountType, accountStatus, accessExpireEpoch, subEndEpoch, email) ->
+                        sessionManager.setExpireEpoch(subEndEpoch.toString())
+                        binding.progressBar.visibility = View.GONE
+                    }) { throwable ->
+                        Log.e("login throable", "enter button")
+                        binding.progressBar.visibility = View.GONE
+                    }
             }
 
             override fun onPricesUpdated(iapKeyPrices: Map<String, List<DataWrappers.ProductDetails>>) {
-
+                binding.progressBar.visibility = View.GONE
             }
 
             override fun onPurchaseFailed(
                 purchaseInfo: DataWrappers.PurchaseInfo?,
                 billingResponseCode: Int?
             ) {
-
+                binding.progressBar.visibility = View.GONE
             }
         })
         isBillingClientConnected.observe(viewLifecycleOwner) { connected ->
@@ -123,9 +140,9 @@ class PricingFragment : Fragment() {
                 true -> {
                     pricingAdapter.onItemClick = { item, position ->
                         sessionManager.getUserName()
-                        item.planCode
+                        binding.progressBar.visibility = View.VISIBLE
                         iapConnector.subscribe(
-                            requireActivity(), item.planCode, "accountId"
+                            requireActivity(), item.planCode, "${sessionManager.getUserName()}"
                         )
                     }
                 }

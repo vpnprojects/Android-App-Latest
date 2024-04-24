@@ -268,7 +268,7 @@ class HomeFragment : Fragment() {
     }
 
     private fun initView() {
-        binding.disconnectedStateLayout.versionname.text = "Version 1.1"
+        binding.disconnectedStateLayout.versionname.text = "Version 1.2"
         Log.e("subscriptionend", "${ViewVpnApplication.vpnSdk?.getAccountInfo()}")
         viewModel.getgeodata()
 //        startTimer()

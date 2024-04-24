@@ -1,6 +1,5 @@
 package com.view.VPNView.ui.server.adapters
 
-import android.app.AlertDialog
 import android.content.Context
 import android.util.Log
 import android.view.LayoutInflater
@@ -13,9 +12,9 @@ import android.widget.TextView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.view.VPNView.R
 import com.view.VPNView.roomdatabase.VpnPopCustom
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class CountryChildAdapter(context: Context) :
     RecyclerView.Adapter<CountryChildAdapter.ViewHolder>() {
@@ -26,6 +25,7 @@ class CountryChildAdapter(context: Context) :
     private var currentCheckedPosition = RecyclerView.NO_POSITION
     lateinit var context: Context
 
+    private lateinit var motherView: ViewHolder
     init {
         this.context = context
     }
@@ -35,7 +35,8 @@ class CountryChildAdapter(context: Context) :
     ): ViewHolder {
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.itemview_country_child, parent, false)
-        return ViewHolder(view)
+        motherView = ViewHolder(view)
+        return motherView
     }
 
     override fun getItemCount() = dataList.size
@@ -65,7 +66,6 @@ class CountryChildAdapter(context: Context) :
         }
 
 
-        Log.e("fav selected", "${favselected}")
         if (favselected == false) {
 
             holder.selectfav.setImageResource(R.drawable.star1)
@@ -144,7 +144,6 @@ class CountryChildAdapter(context: Context) :
 
         val selectfav: ImageView = ItemView.findViewById(R.id.selectfav)
         val view: View = itemView.findViewById(R.id.viewinchildrecyler)
-
 //            ItemView.root.setOnClickListener {
 //                onCLickChild?.invoke(adapterPosition)
 //            }

@@ -1,6 +1,7 @@
 package com.view.VPNView.ui.server.adapters
 
 import android.content.Context
+import android.os.Handler
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -10,12 +11,13 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.view.VPNView.R
 import com.view.VPNView.databinding.ItemviewCounrtyParentBinding
 import com.view.VPNView.roomdatabase.VpnPopCustom
 import com.view.VPNView.ui.server.forcountryflags.CountryCodeUtility
 import com.view.VPNView.ui.server.forcountryflags.CountryImageUtility
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+
 
 class CountryParentAdapter(
     var itemlist: List<Pair<String, List<com.view.VPNView.roomdatabase.VpnPopCustom>>>,
@@ -26,7 +28,7 @@ class CountryParentAdapter(
     var onClickParent: ((pos: VpnPopCustom) -> Unit)? = null
     var onClickParentfav: ((pos: VpnPopCustom) -> Unit)? = null
     var onFavclick: ((pop: com.view.VPNView.roomdatabase.VpnPopCustom) -> Unit)? = null
-
+    var onLastItemExpandClicked: (() -> Unit)? = null
     var context: Context
 
     init {
@@ -49,8 +51,6 @@ class CountryParentAdapter(
     override fun getItemCount() = itemlist.size
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        Log.e("onbind", "")
-
         val binding = holder.binding
         val dataItem = itemlist[position]
         var coubtrycodetonumeric: String? = null
@@ -68,7 +68,6 @@ class CountryParentAdapter(
         }
         itemAdapter.initList(dataItem.second)
         val randomModel = dataItem.second.get(0)
-        Log.e("randommodel", "${randomModel.iscountryFav}")
         var isfav = dataItem.second.any { it.iscountryFav }
         var isconnected = dataItem.second.any { it.isserverconnected }
         if (isconnected == false) {
@@ -87,7 +86,9 @@ class CountryParentAdapter(
             binding.viewinparentecyler.visibility = View.VISIBLE
         }
 
-
+        /*if (position == itemlist.size - 1) {
+            holder.binding.parentRecycler.visibility = View.VISIBLE
+        }*/
         holder.binding.selecfav.setOnClickListener {
             if (isfav == false) {
                 isfav = true
@@ -172,11 +173,14 @@ class CountryParentAdapter(
                         )
                     )
                 }
-                binding.parentRecycler.visibility = View.VISIBLE
                 binding.arrowdown.setImageResource(R.drawable.arroddown)
 
-                binding.parentRecycler.scrollToPosition(itemAdapter.itemCount - 1)
-
+                binding.parentRecycler.visibility = View.VISIBLE
+                if (position == itemlist.size - 1) {
+                    Handler().postDelayed({
+                        onLastItemExpandClicked?.invoke()
+                    }, 300L)
+                }
                 isVisible = true
             }
         }
@@ -193,13 +197,19 @@ class CountryParentAdapter(
         }
 
     }
-
-
     inner class ViewHolder(val binding: ItemviewCounrtyParentBinding) :
+
         RecyclerView.ViewHolder(binding.root) {
         init {
-
             val country: TextView = binding.countryname
+        }
+
+        fun scrollToLastInnerItem() {
+            val lastItemPosition: Int =
+                (binding.parentRecycler.getAdapter()?.getItemCount() ?: 0) - 1
+
+            // Scroll to the last item
+            binding.parentRecycler.scrollToPosition(lastItemPosition)
         }
     }
 

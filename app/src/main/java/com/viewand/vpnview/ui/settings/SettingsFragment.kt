@@ -7,8 +7,6 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.app.ActivityCompat.finishAffinity
-import androidx.core.os.postDelayed
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.view.VPNView.R
@@ -19,6 +17,8 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Date
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -62,6 +62,10 @@ class SettingsFragment : Fragment() {
         }
         binding.splittunelconstraint.setOnClickListener {
             findNavController().navigate(R.id.split_TunnelFragment)
+        }
+
+        binding.deleteConstraint.setOnClickListener {
+           // 7521d970c842c3efd60adbe83b62275d
         }
         binding.logoutconstraint.setOnClickListener {
             if (isprogressbarvisible == false) {
@@ -121,6 +125,10 @@ class SettingsFragment : Fragment() {
     }
 
     private fun initView() {
-binding.emailidsettings.text = sessionManager.getUserName()
+        binding.emailidsettings.text = sessionManager.getUserName()
+        val epoch: Long = sessionManager.getExpireEpoch().toLong()
+        val expiry = Date(epoch * 1000)
+        val dateFormated = "Expires on: " + SimpleDateFormat("dd MMM yy").format(expiry)
+        binding.expirationtext.text = dateFormated.toString()
     }
 }
