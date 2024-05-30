@@ -1,0 +1,8 @@
+package com.viewand.vpnview.model
+
+
+import com.google.gson.annotations.SerializedName
+
+data class Metadata(
+    @SerializedName("email_address") var emailAddress: String = ""
+)

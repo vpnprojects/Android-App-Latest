@@ -89,6 +89,11 @@
         android:name="com.view.VPNView.Split_TunnelFragment"
         android:label="fragment_split__tunnel"
         tools:layout="@layout/fragment_split__tunnel" />
+    <fragment
+        android:id="@+id/signUpFragment"
+        android:name="com.viewand.vpnview.ui.signup.SignUpFragment"
+        android:label="fragment_sign_up"
+        tools:layout="@layout/fragment_sign_up" />
 
 
 </navigation>

@@ -20,6 +20,7 @@ import com.gentlebreeze.vpn.sdk.model.VpnConnectionProtocolOptions
 import com.gentlebreeze.vpn.sdk.sort.SortOrder
 import com.gentlebreeze.vpn.sdk.sort.SortPop
 import com.gentlebreeze.vpn.sdk.sort.SortPopOption
+import com.google.android.material.snackbar.Snackbar
 import com.view.VPNView.R
 import com.view.VPNView.ViewVpnApplication
 import com.view.VPNView.databinding.FragmentLoginBinding
@@ -64,11 +65,11 @@ class LoginFragment : Fragment() {
             togglePasswordVisibility()
         }
         binding.accountdetails.setOnClickListener {
-            gotowebsite()
+            gotoForgotPassUrl()
         }
         binding.signup.setOnClickListener {
-            gotowebsite()
-
+            //gotowebsite()
+            findNavController().navigate(R.id.signUpFragment)
         }
         binding.privacypolicy.setOnClickListener {
             gotoPrivacyPolicywebsite()
@@ -116,6 +117,11 @@ class LoginFragment : Fragment() {
                     Log.e("login throable", "enter button")
 
                     throwable.printStackTrace()
+                    Snackbar.make(
+                        binding.root,
+                        "Some problem occurred with login",
+                        Snackbar.LENGTH_SHORT
+                    ).show()
                 }
         }
 
@@ -123,6 +129,11 @@ class LoginFragment : Fragment() {
 
     private fun gotowebsite() {
         val websiteUrl = "https://www.wlvpn.com/" // Replace with the URL you want to open
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(websiteUrl))
+        startActivity(intent)
+    }
+    private fun gotoForgotPassUrl() {
+        val websiteUrl = "https://www.vpnview.com/my-account/lost-password/" // Replace with the URL you want to open
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(websiteUrl))
         startActivity(intent)
     }

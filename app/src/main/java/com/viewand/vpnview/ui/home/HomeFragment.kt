@@ -26,16 +26,6 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import com.airbnb.lottie.LottieDrawable
-import com.view.VPNView.R
-import com.view.VPNView.ViewVpnApplication
-import com.view.VPNView.data.VpnConnectionReceiver
-import com.view.VPNView.databinding.FragmentHomeBinding
-import com.view.VPNView.roomdatabase.PopViewModal
-import com.view.VPNView.roomdatabase.VpnPopCustom
-import com.view.VPNView.roomdatabaseforapplist.AppViewModal
-import com.view.VPNView.ui.server.forcountryflags.CountryCodeUtility
-import com.view.VPNView.ui.server.forcountryflags.CountryImageUtility
-import com.view.VPNView.utils.SessionManager
 import com.gentlebreeze.http.api.NetworkUnavailableException
 import com.gentlebreeze.vpn.core.configuration.ApiAuthMode
 import com.gentlebreeze.vpn.db.sqlite.BuildConfig
@@ -48,6 +38,16 @@ import com.gentlebreeze.vpn.sdk.model.VpnPop
 import com.gentlebreeze.vpn.sdk.model.VpnPortOptions
 import com.gentlebreeze.vpn.sdk.model.VpnProtocolOptions
 import com.gentlebreeze.vpn.sdk.model.VpnState
+import com.view.VPNView.R
+import com.view.VPNView.ViewVpnApplication
+import com.view.VPNView.data.VpnConnectionReceiver
+import com.view.VPNView.databinding.FragmentHomeBinding
+import com.view.VPNView.roomdatabase.PopViewModal
+import com.view.VPNView.roomdatabase.VpnPopCustom
+import com.view.VPNView.roomdatabaseforapplist.AppViewModal
+import com.view.VPNView.ui.server.forcountryflags.CountryCodeUtility
+import com.view.VPNView.ui.server.forcountryflags.CountryImageUtility
+import com.view.VPNView.utils.SessionManager
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -291,7 +291,6 @@ class HomeFragment : Fragment() {
                     serverCount = copiedObj.serverCount,
                     isFav = false,
                     iscountryFav = false,
-
                     isserverconnected = true
 
                 )

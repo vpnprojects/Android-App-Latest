@@ -1,6 +1,7 @@
 package com.view.VPNView.ui.settings.pricing
 
 import android.os.Bundle
+import android.util.Base64
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -142,7 +143,9 @@ class PricingFragment : Fragment() {
                         sessionManager.getUserName()
                         binding.progressBar.visibility = View.VISIBLE
                         iapConnector.subscribe(
-                            requireActivity(), item.planCode, "${sessionManager.getUserName()}"
+                            requireActivity(),
+                            item.planCode,
+                            "${sessionManager.getUserName()}".encodeBase64()
                         )
                     }
                 }
@@ -152,4 +155,8 @@ class PricingFragment : Fragment() {
         }
     }
 
+}
+
+fun String.encodeBase64(): String {
+    return Base64.encodeToString(this.toByteArray(charset("UTF-8")), Base64.DEFAULT)
 }

@@ -128,7 +128,12 @@ class SettingsFragment : Fragment() {
         binding.emailidsettings.text = sessionManager.getUserName()
         val epoch: Long = sessionManager.getExpireEpoch().toLong()
         val expiry = Date(epoch * 1000)
-        val dateFormated = "Expires on: " + SimpleDateFormat("dd MMM yy").format(expiry)
-        binding.expirationtext.text = dateFormated.toString()
+        if (epoch == 0L) {
+            val dateFormated = "Expires on: 0000:00:00"
+            binding.expirationtext.text = dateFormated.toString()
+        } else {
+            val dateFormated = "Expires on: " + SimpleDateFormat("dd MMM yy").format(expiry)
+            binding.expirationtext.text = dateFormated.toString()
+        }
     }
 }
