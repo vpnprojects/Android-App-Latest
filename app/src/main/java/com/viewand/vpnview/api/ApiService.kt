@@ -2,11 +2,13 @@ package com.viewand.vpnview.api
 
 
 import com.viewand.vpnview.model.CusDbRes
+import com.viewand.vpnview.model.CustDetailsRes
 import com.viewand.vpnview.model.CustomerDbReqBody
 import com.viewand.vpnview.model.WLDbReqBody
 import com.viewand.vpnview.model.WLSbRes
 import retrofit2.Call
 import retrofit2.http.Body
+import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.POST
 import retrofit2.http.Url
@@ -20,6 +22,10 @@ interface ApiService {
         @Body loginRequestBody: WLDbReqBody,
         @Url url: String
     ): Call<WLSbRes>
+    @GET
+    fun getCustomerDetails(
+        @Header("Authorization") credentials: String, @Url url: String
+    ): Call<CustDetailsRes>
 
     @POST
     fun signUpSaveToCustomerDb(

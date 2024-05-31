@@ -2,8 +2,10 @@ package com.viewand.vpnview.ui.signup
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import com.view.VPNView.utils.SessionManager
 import com.viewand.vpnview.core.MainRepository
 import com.viewand.vpnview.model.CusDbRes
+import com.viewand.vpnview.model.CustDetailsRes
 import com.viewand.vpnview.model.CustomerDbReqBody
 import com.viewand.vpnview.model.Metadata
 import com.viewand.vpnview.model.WLDbReqBody
@@ -17,16 +19,23 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import javax.inject.Inject
 
 @HiltViewModel
-class SignupViewModel @Inject constructor(private val mainRepository: MainRepository) :
+class SignupViewModel @Inject constructor(
+    private val mainRepository: MainRepository, private val sessionManager: SessionManager
+) :
     ViewModel() {
 
     val signUpResponseWlDb = MutableLiveData(WLSbRes(apiStatus = -1))
-    val signUpResponseCusDb = MutableLiveData(CusDbRes())
+    val signUpResponseCusDb = MutableLiveData(CusDbRes(message = ""))
+    val customerExistence = MutableLiveData(WLSbRes(apiStatus = -1))
+    var tempUserName = ""
+    var tempPass = ""
 
-    fun callSignUpApiWLDb(wlDbReqBody: WLDbReqBody) {
+    var isFromSignUp = false
+    fun callBothSignUpApi(wlDbReqBody: WLDbReqBody, planCode: String) {
         val credentials = Credentials.basic("api-key", "7521d970c842c3efd60adbe83b62275d")
         CoroutineScope(Dispatchers.IO).launch {
             mainRepository.signUpSaveToWLDB(
@@ -37,17 +46,24 @@ class SignupViewModel @Inject constructor(private val mainRepository: MainReposi
                 override fun onResponse(call: Call<WLSbRes>, response: Response<WLSbRes>) {
                     val res = response.body()
                     if (res != null) {
+                        val cal = Calendar.getInstance().apply {
+                            add(Calendar.MONTH, 1)
+                        }
+                        val closeDa = SimpleDateFormat("yyyy-MM-dd").format(cal.time)
                         signUpResponseWlDb.postValue(res)
                         if (res.apiStatus == 1) {
                             callSignUpApiCustomerDb(
                                 CustomerDbReqBody(
                                     acctGroupId = wlDbReqBody.acctGroupId,
-                                    acctStatusId = 5,
-                                    closeDate = "0000-00-00",
+                                    acctStatusId = 1,
+                                    closeDate = closeDa,
                                     custId = res.custId,
                                     custPassword = wlDbReqBody.custPassword,
                                     custUserId = wlDbReqBody.custUserId,
-                                    metadata = Metadata(emailAddress = wlDbReqBody.custUserId),
+                                    metadata = Metadata(
+                                        emailAddress = wlDbReqBody.custUserId,
+                                        subscriptionPlanName = planCode
+                                    ),
                                     openDate = SimpleDateFormat("yyyy-MM-dd").format(System.currentTimeMillis()),
                                     plansInfo = ""
                                 )
@@ -83,6 +99,42 @@ class SignupViewModel @Inject constructor(private val mainRepository: MainReposi
 
                 override fun onFailure(call: Call<CusDbRes>, t: Throwable) {
                     signUpResponseCusDb.postValue(CusDbRes(message = "User creation failed"))
+                }
+            })
+        }
+    }
+
+
+    fun checkIfUserExists(userName: String) {
+        val credentials = Credentials.basic("api-key", "7521d970c842c3efd60adbe83b62275d")
+        CoroutineScope(Dispatchers.IO).launch {
+            mainRepository.getCustomerDetails(
+                url = "https://api.wlvpn.com/v2/customers/username/${userName}",
+                credentials = credentials
+            ).enqueue(object : Callback<CustDetailsRes> {
+                override fun onResponse(
+                    call: Call<CustDetailsRes>, response: Response<CustDetailsRes>
+                ) {
+                    val apiRes = response.body()
+                    if (apiRes != null) {
+                        if (isFromSignUp) {
+                            customerExistence.postValue(
+                                WLSbRes(
+                                    apiStatus = apiRes.apiStatus,
+                                    error = if (apiRes.apiStatus == 1) "User already exists with $userName" else "User does not exist"
+                                )
+                            )
+                        }
+                        if (apiRes.apiStatus == 1) {
+                            sessionManager.setSubsPlanName(apiRes.customer.metadata.subscriptionPlanName)
+                        }
+                    }
+                }
+
+                override fun onFailure(call: Call<CustDetailsRes>, t: Throwable) {
+                    customerExistence.postValue(
+                        WLSbRes(apiStatus = -1, error = "Failed to check user")
+                    )
                 }
             })
         }

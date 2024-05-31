@@ -6,12 +6,15 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.MutableLiveData
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.snackbar.Snackbar
 import com.limurse.iap.BillingClientConnectionListener
 import com.limurse.iap.DataWrappers
 import com.limurse.iap.IapConnector
@@ -20,7 +23,14 @@ import com.view.VPNView.R
 import com.view.VPNView.ViewVpnApplication
 import com.view.VPNView.databinding.FragmentPricingBinding
 import com.view.VPNView.utils.SessionManager
+import com.viewand.vpnview.model.CusDbRes
+import com.viewand.vpnview.model.Metadata
+import com.viewand.vpnview.model.WLDbReqBody
+import com.viewand.vpnview.model.WLSbRes
+import com.viewand.vpnview.ui.signup.SignupViewModel
 import dagger.hilt.android.AndroidEntryPoint
+import java.text.SimpleDateFormat
+import java.util.Calendar
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -30,9 +40,11 @@ class PricingFragment : Fragment() {
     val isBillingClientConnected: MutableLiveData<Boolean> = MutableLiveData()
     private val pricingAdapter = PricingAdapter()
     private lateinit var iapConnector: IapConnector
+    private var lastSelectedPlanCode = ""
 
     @Inject
     lateinit var sessionManager: SessionManager
+    val viewModel: SignupViewModel by activityViewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -75,6 +87,10 @@ class PricingFragment : Fragment() {
     }
 
     private fun initView() {
+        if (viewModel.isFromSignUp) {
+            binding.pricingtext.text = "Complete purchase to continue"
+            binding.backbuttonnpricing.visibility = View.GONE
+        }
         with(binding.purchaseRecycler) {
             layoutManager = LinearLayoutManager(
                 binding.root.context, RecyclerView.VERTICAL, false
@@ -97,43 +113,35 @@ class PricingFragment : Fragment() {
         iapConnector.addSubscriptionListener(object : SubscriptionServiceListener {
 
             override fun onSubscriptionRestored(purchaseInfo: DataWrappers.PurchaseInfo) {
-                binding.progressBar.visibility = View.GONE
+                //binding.progressBar.visibility = View.GONE
             }
 
-            override fun onSubscriptionPurchased(purchaseInfo: DataWrappers.PurchaseInfo) {/*
-                showProgress(true)
-                                val baseParam = BaseParam()
-                                val loginData = baseApplication.getLoginData()
-                                baseParam["purchaseState"] = purchaseInfo.purchaseState.toString()
-                                baseParam["developerPayload"] = loginData?.userNumber ?: ""
-                                baseParam["orderId"] = purchaseInfo.orderId.toString()
-                                baseParam["packageName"] = purchaseInfo.accountIdentifiers.toString()
-                                baseParam["purchaseToken"] = purchaseInfo.purchaseToken
-                                baseParam["purchaseTime"] = purchaseInfo.purchaseTime.toString()
-                                baseParam["signature"] = purchaseInfo.signature
-                                baseParam["sku"] = purchaseInfo.sku
-                                purchaseResponse(baseParam)*/
-                ViewVpnApplication.vpnSdk?.loginWithUsername(
-                    sessionManager.getUserName() ?: "", sessionManager.getUserPass() ?: ""
-                )
-                    ?.subscribe({ (accessToken, refreshToken, accountType, accountStatus, accessExpireEpoch, subEndEpoch, email) ->
-                        sessionManager.setExpireEpoch(subEndEpoch.toString())
-                        binding.progressBar.visibility = View.GONE
-                    }) { throwable ->
-                        Log.e("login throable", "enter button")
-                        binding.progressBar.visibility = View.GONE
-                    }
+            override fun onSubscriptionPurchased(purchaseInfo: DataWrappers.PurchaseInfo) {
+                if (viewModel.isFromSignUp) {
+                    registerUser()
+                } else {
+                    callLogin()
+                }
             }
 
             override fun onPricesUpdated(iapKeyPrices: Map<String, List<DataWrappers.ProductDetails>>) {
-                binding.progressBar.visibility = View.GONE
+                //binding.progressBar.visibility = View.GONE
             }
 
             override fun onPurchaseFailed(
                 purchaseInfo: DataWrappers.PurchaseInfo?,
                 billingResponseCode: Int?
             ) {
-                binding.progressBar.visibility = View.GONE
+                if (purchaseInfo == null) {
+                    binding.progressBar.visibility = View.GONE
+                }
+                if (purchaseInfo?.purchaseState == 1) {
+                    if (viewModel.isFromSignUp) {
+                        registerUser()
+                    } else {
+                        callLogin()
+                    }
+                }
             }
         })
         isBillingClientConnected.observe(viewLifecycleOwner) { connected ->
@@ -142,6 +150,7 @@ class PricingFragment : Fragment() {
                     pricingAdapter.onItemClick = { item, position ->
                         sessionManager.getUserName()
                         binding.progressBar.visibility = View.VISIBLE
+                        lastSelectedPlanCode = item.planCode
                         iapConnector.subscribe(
                             requireActivity(),
                             item.planCode,
@@ -153,7 +162,77 @@ class PricingFragment : Fragment() {
                 else -> {}
             }
         }
+        viewModel.signUpResponseCusDb.observe(viewLifecycleOwner) { res ->
+            if (res.message.contains("success")) {
+                //Toast.makeText(requireContext(), "Sign up successful", Toast.LENGTH_SHORT).show()
+                callLogin()
+            } else {
+                if (res.message.isNotEmpty()) {
+                    Toast.makeText(requireContext(), res.message, Toast.LENGTH_SHORT).show()
+                }
+                //binding.progressBar.visibility = View.GONE
+            }
+            viewModel.signUpResponseCusDb.postValue(CusDbRes(message = ""))
+        }
+        viewModel.signUpResponseWlDb.observe(viewLifecycleOwner) { res ->
+            if (res.custId != 1 && res.custId != -1) {
+                if (res.error.isNotEmpty()) {
+                    Toast.makeText(requireContext(), res.error, Toast.LENGTH_SHORT).show()
+                    //binding.progressBar.visibility = View.GONE
+                }
+                viewModel.signUpResponseWlDb.postValue(WLSbRes(custId = -1))
+            }
+        }
     }
+
+    private fun registerUser() {
+        binding.progressBar.visibility = View.VISIBLE
+        val cal = Calendar.getInstance().apply {
+            add(Calendar.MONTH, 1)
+        }
+        val closeDa = SimpleDateFormat("yyyy-MM-dd").format(cal.time)
+        viewModel.callBothSignUpApi(
+            WLDbReqBody(
+                acctGroupId = 2884,
+                custPassword = viewModel.tempPass,
+                custUserId = viewModel.tempUserName,
+                closeDate = closeDa,
+                metadata = Metadata(
+                    emailAddress = viewModel.tempUserName,
+                    subscriptionPlanName = lastSelectedPlanCode
+                ),
+                plansInfo = null
+            ), lastSelectedPlanCode
+        )
+    }
+
+    fun callLogin() {
+        val loginUserName =
+            if (viewModel.isFromSignUp) viewModel.tempUserName else sessionManager.getUserName()
+                ?: ""
+        val loginPassword =
+            if (viewModel.isFromSignUp) viewModel.tempPass else sessionManager.getUserPass() ?: ""
+        ViewVpnApplication.vpnSdk?.loginWithUsername(loginUserName, loginPassword)
+            ?.subscribe({ (accessToken, refreshToken, accountType, accountStatus, accessExpireEpoch, subEndEpoch, email) ->
+                sessionManager.setExpireEpoch(subEndEpoch.toString())
+                binding.progressBar.visibility = View.GONE
+                if (viewModel.isFromSignUp) {
+                    findNavController().popBackStack()
+                    findNavController().navigate(R.id.homeFragment)
+                }
+                sessionManager.setExpireEpoch(subEndEpoch.toString())
+                sessionManager.setUserName(loginUserName)
+                sessionManager.setUserPass(loginPassword)
+                viewModel.isFromSignUp = false
+            }) { throwable ->
+                Log.e("login throable", "enter button")
+                binding.progressBar.visibility = View.GONE
+                Snackbar.make(
+                    binding.root, "Some problem occurred with login", Snackbar.LENGTH_SHORT
+                ).show()
+            }
+    }
+
 
 }
 

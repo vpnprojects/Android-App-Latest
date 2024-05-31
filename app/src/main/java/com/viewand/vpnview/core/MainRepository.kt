@@ -10,6 +10,9 @@ class MainRepository @Inject constructor(private val network: ApiService) {
         loginRequestBody: WLDbReqBody, url: String, credentials: String
     ) = network.signUpSaveToWLDB(credentials, loginRequestBody, url)
 
+    fun getCustomerDetails(url: String, credentials: String) =
+        network.getCustomerDetails(credentials, url)
+
      fun signUpSaveToCustomerDb(
         xAuthToken: String, loginRequestBody: CustomerDbReqBody, url: String
     ) = network.signUpSaveToCustomerDb(xAuthToken, loginRequestBody, url)

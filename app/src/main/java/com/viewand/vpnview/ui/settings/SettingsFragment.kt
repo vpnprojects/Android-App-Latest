@@ -8,11 +8,13 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import com.view.VPNView.R
 import com.view.VPNView.ViewVpnApplication
 import com.view.VPNView.databinding.FragmentSettingsBinding
 import com.view.VPNView.utils.SessionManager
+import com.viewand.vpnview.ui.signup.SignupViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -27,6 +29,7 @@ class SettingsFragment : Fragment() {
     private lateinit var binding: FragmentSettingsBinding
     var handle = Handler()
     var isprogressbarvisible = false
+    val signUpViewModel: SignupViewModel by activityViewModels()
 
     @Inject
     lateinit var sessionManager: SessionManager
@@ -40,8 +43,13 @@ class SettingsFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        initData()
         initView()
         initClickListener()
+    }
+
+    private fun initData() {
+        signUpViewModel.checkIfUserExists(sessionManager.getUserName() ?: "")
     }
 
     private fun initClickListener() {
@@ -134,6 +142,14 @@ class SettingsFragment : Fragment() {
         } else {
             val dateFormated = "Expires on: " + SimpleDateFormat("dd MMM yy").format(expiry)
             binding.expirationtext.text = dateFormated.toString()
+        }
+        val planCode = sessionManager.getSubsPlanName()
+        binding.subscriptiontext.text = if (planCode == "1month") {
+            "1 Month Subscription"
+        } else if (planCode == "12month") {
+            "12 Month Subscription"
+        } else {
+            "Free Subscription"
         }
     }
 }

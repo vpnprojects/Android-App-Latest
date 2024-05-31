@@ -51,4 +51,9 @@ class SessionManager @Inject constructor(private val preferences: SharedPreferen
     fun setCurrentlySelectedtcpudpProtocol(value: String) {
         preferences.edit().putString("currentlySelectedtcpudpProtocol", value).apply()
     }
+    fun getSubsPlanName() = preferences.getString("subsPlanName", "")
+
+    fun setSubsPlanName(value: String) {
+        preferences.edit().putString("subsPlanName", value).apply()
+    }
 }

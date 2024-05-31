@@ -48,6 +48,7 @@ import com.view.VPNView.roomdatabaseforapplist.AppViewModal
 import com.view.VPNView.ui.server.forcountryflags.CountryCodeUtility
 import com.view.VPNView.ui.server.forcountryflags.CountryImageUtility
 import com.view.VPNView.utils.SessionManager
+import com.viewand.vpnview.ui.signup.SignupViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -66,6 +67,7 @@ class HomeFragment : Fragment() {
     private var countDownTimer: CountDownTimer? = null
     var appNamesList: List<String>? = null
     val appViewModal: AppViewModal by activityViewModels()
+    val signUpViewModel: SignupViewModel by activityViewModels()
     var coubtrycodetonumeric: String? = null
 
     private var totalTimeInSeconds: Long = 0
@@ -96,6 +98,11 @@ class HomeFragment : Fragment() {
         checkIfComingFromServerFragment()
         totalTimeInSeconds = ViewVpnApplication.vpnSdk?.getConnectedTimeInSeconds()!!
 //        startCountdown()
+        initData()
+    }
+
+    private fun initData() {
+        signUpViewModel.checkIfUserExists(sessionManager.getUserName() ?: "")
     }
 
     private fun checkIfComingFromServerFragment() {
