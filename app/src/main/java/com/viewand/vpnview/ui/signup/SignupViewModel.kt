@@ -46,9 +46,8 @@ class SignupViewModel @Inject constructor(
                 override fun onResponse(call: Call<WLSbRes>, response: Response<WLSbRes>) {
                     val res = response.body()
                     if (res != null) {
-                        val cal = Calendar.getInstance().apply {
-                            add(Calendar.MONTH, 1)
-                        }
+                        val monthCount = if (planCode == "1month") 1 else 12
+                        val cal = Calendar.getInstance().apply { add(Calendar.MONTH, monthCount) }
                         val closeDa = SimpleDateFormat("yyyy-MM-dd").format(cal.time)
                         signUpResponseWlDb.postValue(res)
                         if (res.apiStatus == 1) {
@@ -123,6 +122,9 @@ class SignupViewModel @Inject constructor(
                                     apiStatus = apiRes.apiStatus,
                                     error = if (apiRes.apiStatus == 1) "User already exists with $userName" else "User does not exist"
                                 )
+                            )
+                            customerExistence.postValue(
+                                WLSbRes(apiStatus = -1, error = "")
                             )
                         }
                         if (apiRes.apiStatus == 1) {

@@ -187,8 +187,9 @@ class PricingFragment : Fragment() {
 
     private fun registerUser() {
         binding.progressBar.visibility = View.VISIBLE
+        val monthCount = if (lastSelectedPlanCode == "1month") 1 else 12
         val cal = Calendar.getInstance().apply {
-            add(Calendar.MONTH, 1)
+            add(Calendar.MONTH, monthCount)
         }
         val closeDa = SimpleDateFormat("yyyy-MM-dd").format(cal.time)
         viewModel.callBothSignUpApi(
