@@ -6,23 +6,26 @@ import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
 import android.os.Bundle
 import android.util.Base64
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
-import androidx.lifecycle.MutableLiveData
 import androidx.navigation.fragment.findNavController
+import com.android.billingclient.api.AcknowledgePurchaseParams
+import com.android.billingclient.api.BillingClient
+import com.android.billingclient.api.BillingClientStateListener
+import com.android.billingclient.api.BillingFlowParams
+import com.android.billingclient.api.BillingResult
+import com.android.billingclient.api.ProductDetails
+import com.android.billingclient.api.Purchase
+import com.android.billingclient.api.PurchasesUpdatedListener
+import com.android.billingclient.api.QueryProductDetailsParams
 import com.gentlebreeze.vpn.sdk.sort.SortOrder
 import com.gentlebreeze.vpn.sdk.sort.SortPop
 import com.gentlebreeze.vpn.sdk.sort.SortPopOption
 import com.google.android.material.snackbar.Snackbar
-import com.limurse.iap.BillingClientConnectionListener
-import com.limurse.iap.DataWrappers
-import com.limurse.iap.IapConnector
-import com.limurse.iap.SubscriptionServiceListener
 import com.view.VPNView.R
 import com.view.VPNView.ViewVpnApplication
 import com.view.VPNView.databinding.FragmentPricingBinding
@@ -37,62 +40,24 @@ import com.viewand.vpnview.model.WLDbReqBody
 import com.viewand.vpnview.model.WLSbRes
 import com.viewand.vpnview.ui.signup.SignupViewModel
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class PricingFragment : Fragment() {
+class PricingFragment : Fragment(), PurchasesUpdatedListener {
     private lateinit var binding: FragmentPricingBinding
-
-    val isBillingClientConnected: MutableLiveData<Boolean> = MutableLiveData()
     val popViewModel: PopViewModal by activityViewModels()
     val appViewModal: AppViewModal by activityViewModels()
     val appnamelist = mutableListOf<AppInfo>()
     val appiconlist = mutableListOf<Drawable>()
-    private val pricingAdapter = PricingAdapter()
-    private lateinit var iapConnector: IapConnector
     private var lastSelectedPlanCode = ""
-
-    val billingListener = object : BillingClientConnectionListener {
-        override fun onConnected(status: Boolean, billingResponseCode: Int) {
-            isBillingClientConnected.value = status
-            Log.e("onDestroy", "enter")
-        }
-    }
-    val subscriptionListener = object : SubscriptionServiceListener {
-
-        override fun onSubscriptionRestored(purchaseInfo: DataWrappers.PurchaseInfo) {
-            //binding.progressBar.visibility = View.GONE
-        }
-
-        override fun onSubscriptionPurchased(purchaseInfo: DataWrappers.PurchaseInfo) {
-            if (viewModel.isFromSignUp) {
-                registerUser()
-            } else {
-                callLogin()
-            }
-        }
-
-        override fun onPricesUpdated(iapKeyPrices: Map<String, List<DataWrappers.ProductDetails>>) {
-            //binding.progressBar.visibility = View.GONE
-        }
-
-        override fun onPurchaseFailed(
-            purchaseInfo: DataWrappers.PurchaseInfo?, billingResponseCode: Int?
-        ) {
-            if (purchaseInfo == null) {
-                binding.progressBar.visibility = View.GONE
-            }
-            if (purchaseInfo?.purchaseState == 1) {
-                if (viewModel.isFromSignUp) {
-                    registerUser()
-                } else {
-                    callLogin()
-                }
-            }
-        }
-    }
+    private var billingClient: BillingClient? = null
+    private var inAppListAndroid: ProductDetails? = null
+    private var billingSetupFinished = false
 
     @Inject
     lateinit var sessionManager: SessionManager
@@ -100,10 +65,7 @@ class PricingFragment : Fragment() {
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
-    ): View {
-        binding = FragmentPricingBinding.inflate(inflater, container, false)
-        return binding.root
-    }
+    ) = FragmentPricingBinding.inflate(inflater, container, false).also { binding = it }.root
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -113,47 +75,42 @@ class PricingFragment : Fragment() {
         binding.progressBar.visibility = View.GONE
         initClickListener()
         viewModel.isInSignUp = false
+        startBillingClient()
     }
 
     private fun initClickListener() {
         binding.backbuttonnpricing.setOnClickListener {
             findNavController().navigate(R.id.settingsFragment)
         }
-        pricingAdapter.onRadioButtonClicked = {
-            pricingAdapter.notifyDataSetChanged()
-        }
         binding.oneYrLayout.setOnClickListener {
             binding.monthlyOneradio.isChecked = false
             binding.yearlyradio.isChecked = true
-        }
-        binding.oneMonLayout.setOnClickListener {
-            binding.yearlyradio.isChecked = false
-            binding.monthlyOneradio.isChecked = true
-        }
-        binding.monthlyOneradio.setOnClickListener {
-            binding.yearlyradio.isChecked = false
-            binding.monthlyOneradio.isChecked = true
+            lastSelectedPlanCode = "12month"
+            queryProductsAndroid("12month")
         }
         binding.yearlyradio.setOnClickListener {
             binding.monthlyOneradio.isChecked = false
             binding.yearlyradio.isChecked = true
+            lastSelectedPlanCode = "12month"
+            queryProductsAndroid("12month")
         }
+        binding.oneMonLayout.setOnClickListener {
+            binding.yearlyradio.isChecked = false
+            binding.monthlyOneradio.isChecked = true
+            lastSelectedPlanCode = "1month"
+            queryProductsAndroid("1month")
+        }
+        binding.monthlyOneradio.setOnClickListener {
+            binding.yearlyradio.isChecked = false
+            binding.monthlyOneradio.isChecked = true
+            lastSelectedPlanCode = "1month"
+            queryProductsAndroid("1month")
+        }
+
     }
 
     private fun initData() {
-        val plansList = listOf(
-            PlanData(title = "Basic", price = "4.99", month = "1 Month", planCode = "1month"),
-            PlanData(title = "Standard", price = "20.99", month = "12 Month", planCode = "12month"),
-        )
-        iapConnector = IapConnector(
-            context = requireContext(),
-            nonConsumableKeys = listOf(),
-            consumableKeys = listOf(),
-            subscriptionKeys = listOf("1month", "12month"),
-            key = getString(R.string.licenseKey),
-            enableLogging = true
-        )
-        pricingAdapter.initData(plansList)
+        getString(R.string.licenseKey)
     }
 
     private fun initView() {
@@ -161,55 +118,95 @@ class PricingFragment : Fragment() {
             binding.backbuttonnpricing.visibility = View.GONE
         }
     }
+    private fun startBillingClient() {
+        billingClient = BillingClient.newBuilder(requireContext()).enablePendingPurchases()
+            .setListener(this@PricingFragment).build()
+        billingClient?.startConnection(object : BillingClientStateListener {
+            override fun onBillingSetupFinished(billingResult: BillingResult) {
+                if (billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
+                    billingSetupFinished = true
+                }
+            }
 
-    override fun onDestroy() {
-        super.onDestroy()
-        iapConnector.removeBillingClientConnectionListener(billingListener)
-        iapConnector.removeSubscriptionListener(subscriptionListener)
-        iapConnector.destroy()
-        Log.e("onDestroy", "enter")
+            override fun onBillingServiceDisconnected() {}
+        })
+    }
+
+    private fun queryProductsAndroid(skuItem: String) {
+        billingClient?.queryProductDetailsAsync(
+            QueryProductDetailsParams.newBuilder().setProductList(
+                listOf(
+                    QueryProductDetailsParams.Product.newBuilder().setProductId(skuItem)
+                        .setProductType(BillingClient.ProductType.SUBS).build()
+                )
+            ).build()
+        ) { _, productDetailsList ->
+            requireActivity().runOnUiThread {
+                inAppListAndroid = productDetailsList[0]
+                initInAppPurchase()
+            }
+        }
+    }
+
+    override fun onPurchasesUpdated(billingResult: BillingResult, list: MutableList<Purchase>?) {
+        if (billingResult.responseCode == BillingClient.BillingResponseCode.OK && list != null) {
+            for (purchase in list) {
+                handlePurchaseAndroid(purchase)
+            }
+        } else if (billingResult.responseCode == BillingClient.BillingResponseCode.ITEM_ALREADY_OWNED && list != null) {
+            for (purchase in list) {
+                handlePurchaseAndroid(purchase)
+            }
+        }
+    }
+
+    private fun initInAppPurchase() {
+        val productDetailsParamsList = listOf(
+            BillingFlowParams.ProductDetailsParams.newBuilder()
+                .setProductDetails(inAppListAndroid!!).setOfferToken(
+                    inAppListAndroid?.subscriptionOfferDetails?.get(0)?.offerToken ?: ""
+                ).build()
+        )
+        val billingFlowParams =
+            BillingFlowParams.newBuilder().setProductDetailsParamsList(productDetailsParamsList)
+                .setObfuscatedAccountId("${sessionManager.getUserName()}".encodeBase64()).build()
+        billingClient?.launchBillingFlow(requireActivity(), billingFlowParams)
+    }
+
+    private fun handlePurchaseAndroid(purchase: Purchase) {
+        if (purchase.purchaseState == Purchase.PurchaseState.PURCHASED) {
+            if (!purchase.isAcknowledged) {
+                binding.progressBar.visibility = View.VISIBLE
+
+                billingClient?.acknowledgePurchase(
+                    AcknowledgePurchaseParams.newBuilder().setPurchaseToken(purchase.purchaseToken)
+                        .build()
+                ) { _: BillingResult? ->
+                    CoroutineScope(Dispatchers.Main).launch {
+                        if (viewModel.isFromSignUp) {
+                            registerUser()
+                        } else {
+                            callLogin()
+                        }
+                    }
+                }
+            }
+        }
     }
 
     private fun initObserver() {
-        iapConnector.addBillingClientConnectionListener(billingListener)
-        iapConnector.addSubscriptionListener(subscriptionListener)
-        isBillingClientConnected.observe(viewLifecycleOwner) { connected ->
-            when (connected) {
-                true -> {
-                    pricingAdapter.onItemClick = { item, position ->
-                        sessionManager.getUserName()
-                        binding.progressBar.visibility = View.VISIBLE
-                        lastSelectedPlanCode = item.planCode
-                        pricingAdapter.notifyDataSetChanged()
-                        iapConnector.subscribe(
-                            requireActivity(),
-                            item.planCode,
-                            "${sessionManager.getUserName()}".encodeBase64()
-                        )
-                    }
-                }
-
-                else -> {}
-            }
-        }
         viewModel.signUpResponseCusDb.observe(viewLifecycleOwner) { res ->
             if (res.message.contains("success")) {
-                //Toast.makeText(requireContext(), "Sign up successful", Toast.LENGTH_SHORT).show()
                 callLogin()
             } else {
                 if (res.message.isNotEmpty()) {
                     Toast.makeText(requireContext(), res.message, Toast.LENGTH_SHORT).show()
                 }
-                //binding.progressBar.visibility = View.GONE
             }
             viewModel.signUpResponseCusDb.postValue(CusDbRes(message = ""))
         }
         viewModel.signUpResponseWlDb.observe(viewLifecycleOwner) { res ->
             if (res.custId != 1 && res.custId != -1) {
-                if (res.error.isNotEmpty()) {
-                    //Toast.makeText(requireContext(), res.error, Toast.LENGTH_SHORT).show()
-                    //binding.progressBar.visibility = View.GONE
-                }
                 viewModel.signUpResponseWlDb.postValue(WLSbRes(custId = -1))
             }
         }
@@ -237,31 +234,32 @@ class PricingFragment : Fragment() {
         )
     }
 
-    fun callLogin() {
+    private fun callLogin() {
         val loginUserName =
             if (viewModel.isFromSignUp) viewModel.tempUserName else sessionManager.getUserName()
                 ?: ""
         val loginPassword =
             if (viewModel.isFromSignUp) viewModel.tempPass else sessionManager.getUserPass() ?: ""
         ViewVpnApplication.vpnSdk?.loginWithUsername(loginUserName, loginPassword)
-            ?.subscribe({ (accessToken, refreshToken, accountType, accountStatus, accessExpireEpoch, subEndEpoch, email) ->
-                sessionManager.setExpireEpoch(subEndEpoch.toString())
+            ?.subscribe({ (_, _, _, _, _, subEndEpoch, _) ->
                 sessionManager.setExpireEpoch(subEndEpoch.toString())
                 sessionManager.setUserName(loginUserName)
                 sessionManager.setUserPass(loginPassword)
                 if (viewModel.isFromSignUp) {
                     fetchallpops()
-                    insertapps()/*         findNavController().popBackStack()
-                             findNavController().navigate(R.id.homeFragment)*/
+                    insertapps()
                 }
                 binding.progressBar.visibility = View.GONE
                 viewModel.isFromSignUp = false
-            }) { throwable ->
-                Log.e("login throable", "enter button")
+                findNavController().popBackStack()
+                findNavController().navigate(R.id.homeFragment)
+            }) {
                 binding.progressBar.visibility = View.GONE
-                Snackbar.make(
-                    binding.root, "Some problem occurred with login", Snackbar.LENGTH_SHORT
-                ).show()
+                if (viewModel.isFromSignUp) {
+                    Snackbar.make(
+                        binding.root, "Some problem occurred with login", Snackbar.LENGTH_SHORT
+                    ).show()
+                }
             }
     }
 
@@ -326,12 +324,10 @@ class PricingFragment : Fragment() {
             AppCustom(
                 packagename = app.packageName,
                 appName = app.appName,
-                appIcon = app.appIcon.toString()!!,
+                appIcon = app.appIcon.toString(),
                 isappselected = false
             )
         }
-
-        Log.e("app", "${applist}")
         appViewModal.insertapps(applist)
     }
 

@@ -213,9 +213,10 @@
 
 
     <ImageView
+        android:id="@+id/bottomImage"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:src="@drawable/power"
+        android:src="@drawable/backdrop"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintEnd_toStartOf="parent"

@@ -2,11 +2,13 @@ package com.viewand.vpnview.ui.signup
 
 import android.os.Bundle
 import android.text.InputType
+import android.util.DisplayMetrics
 import android.util.Patterns
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.core.view.updateLayoutParams
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
@@ -32,6 +34,7 @@ class SignUpFragment : Fragment() {
         initClickListener()
         initObserver()
         viewModel.isInSignUp = true
+        initView()
     }
 
     private fun initObserver() {
@@ -49,6 +52,12 @@ class SignUpFragment : Fragment() {
         }
     }
 
+    private fun initView() {
+        val displayMetrics = DisplayMetrics()
+        val ratio = (376.0 / 1877.0) * 100
+        val windowHeight = displayMetrics.heightPixels
+        binding.bottomImage.updateLayoutParams { height = (windowHeight * ratio).toInt() }
+    }
 
     private fun initClickListener() {
         binding.loginbutton.setOnClickListener {
