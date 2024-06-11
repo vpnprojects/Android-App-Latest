@@ -35,6 +35,7 @@ class SignupViewModel @Inject constructor(
     var tempPass = ""
 
     var isFromSignUp = false
+    var isInSignUp = false
     fun callBothSignUpApi(wlDbReqBody: WLDbReqBody, planCode: String) {
         val credentials = Credentials.basic("api-key", "7521d970c842c3efd60adbe83b62275d")
         CoroutineScope(Dispatchers.IO).launch {
@@ -116,15 +117,12 @@ class SignupViewModel @Inject constructor(
                 ) {
                     val apiRes = response.body()
                     if (apiRes != null) {
-                        if (isFromSignUp) {
+                        if (isFromSignUp && isInSignUp) {
                             customerExistence.postValue(
                                 WLSbRes(
                                     apiStatus = apiRes.apiStatus,
                                     error = if (apiRes.apiStatus == 1) "User already exists with $userName" else "User does not exist"
                                 )
-                            )
-                            customerExistence.postValue(
-                                WLSbRes(apiStatus = -1, error = "")
                             )
                         }
                         if (apiRes.apiStatus == 1) {

@@ -2,6 +2,7 @@ package com.viewand.vpnview.ui.signup
 
 import android.os.Bundle
 import android.text.InputType
+import android.util.Patterns
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -30,6 +31,7 @@ class SignUpFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         initClickListener()
         initObserver()
+        viewModel.isInSignUp = true
     }
 
     private fun initObserver() {
@@ -56,6 +58,8 @@ class SignUpFragment : Fragment() {
                 viewModel.tempUserName = binding.emailET.text.toString().trim()
                 viewModel.isFromSignUp = true
                 viewModel.checkIfUserExists(viewModel.tempUserName)
+            } else {
+                binding.progressBar.visibility = View.GONE
             }
         }
         binding.passwordvisibility.setOnClickListener {
@@ -83,12 +87,35 @@ class SignUpFragment : Fragment() {
     }
 
     private fun checkInputValidity(): Boolean {
-        if (binding.emailET.text.isEmpty()) {
+        val emailText = binding.emailET.text
+        if (emailText.isEmpty()) {
             Toast.makeText(requireContext(), "Email cannot be empty", Toast.LENGTH_SHORT).show()
             return false
         }
-        if (binding.passwordedit.text.isEmpty()) {
+        val isValid = Patterns.EMAIL_ADDRESS.matcher(emailText).matches()
+        if (!isValid) {
+            Toast.makeText(requireContext(), "Email must be valid.", Toast.LENGTH_SHORT).show()
+            return false
+        }
+        val passText = binding.passwordedit.text
+        if (passText.isEmpty()) {
             Toast.makeText(requireContext(), "Password cannot be empty", Toast.LENGTH_SHORT).show()
+            return false
+        }
+        val passwordRegex =
+            Regex("""^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@\$!%*?&]{8,}$""")
+        val isValidPass = passwordRegex.matches(passText)
+        if (!isValidPass) {
+            Toast.makeText(
+                requireContext(),
+                "Password must be at least 8 characters with one uppercase, lowercase, number, and special character.",
+                Toast.LENGTH_SHORT
+            ).show()
+            return false
+        }
+        if (binding.emailET.text.toString().trim().contains(" ")) {
+            Toast.makeText(requireContext(), "Email cannot contain spaces", Toast.LENGTH_SHORT)
+                .show()
             return false
         }
         return true

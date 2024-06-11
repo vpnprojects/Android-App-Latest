@@ -316,7 +316,7 @@ class HomeFragment : Fragment() {
                 binding.disconnectedStateLayout.notification.setOnClickListener {
                     findNavController().navigate(R.id.notificationFragment)
                 }
-            }, 500)
+            }, 1000)
 
         } else {
 

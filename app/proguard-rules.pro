@@ -70,7 +70,8 @@
 -keep class okhttp3.internal.platform.** { *; }
 -dontwarn okhttp3.internal.platform.*
 -dontwarn okio.**
-
+-keepnames class com.google.gson.** {*;}
+-keepnames enum com.google.gson.** {*;}
 # Kotlin
 -dontwarn kotlin.**
 -dontnote kotlin.**

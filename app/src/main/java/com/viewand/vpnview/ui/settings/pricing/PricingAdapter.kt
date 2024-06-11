@@ -15,14 +15,18 @@ class PricingAdapter : RecyclerView.Adapter<PricingAdapter.ViewHolder>() {
         RecyclerView.ViewHolder(binding.root) {
         init {
             binding.root.setOnClickListener {
+                selectedItemPos = absoluteAdapterPosition
                 onItemClick?.invoke(
                     paymentDataList[absoluteAdapterPosition], absoluteAdapterPosition
                 )
-                selectedItemPos = absoluteAdapterPosition
             }
 
             binding.monthlyradio.setOnClickListener {
                 selectedItemPos = absoluteAdapterPosition
+                onItemClick?.invoke(
+                    paymentDataList[absoluteAdapterPosition],
+                    absoluteAdapterPosition
+                )
                 onRadioButtonClicked?.invoke(absoluteAdapterPosition)
             }
         }
