@@ -87,7 +87,6 @@
     <TextView
         android:id="@+id/passwordtext"
         android:layout_width="wrap_content"
-
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="30dp"
         android:layout_marginTop="25dp"
@@ -95,7 +94,6 @@
         android:text="Password"
         android:textColor="@color/logintext"
         android:textSize="16sp"
-
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/emailcons1" />
 
@@ -215,18 +213,30 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <TextView
-        android:id="@+id/signup"
+        android:id="@+id/dontText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="30dp"
         android:layout_marginTop="15dp"
-        android:fontFamily="@font/inter_semibold"
-        android:text="SIGN UP"
-
-        android:textColor="@color/blue"
+        android:fontFamily="@font/inter_bold"
+        android:text="Don't have an account?"
+        android:textColor="@color/logintext"
         android:textSize="14sp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/loginbutton" />
+
+    <TextView
+        android:id="@+id/signup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/inter_semibold"
+        android:layout_marginStart="10dp"
+        android:text="SIGN UP"
+        android:textColor="@color/blue"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toBottomOf="@+id/dontText"
+        app:layout_constraintStart_toEndOf="@+id/dontText"
+        app:layout_constraintTop_toTopOf="@+id/dontText" />
 
     <ImageView
         android:layout_width="match_parent"

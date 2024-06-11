@@ -15,9 +15,6 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.MutableLiveData
 import androidx.navigation.fragment.findNavController
-import androidx.recyclerview.widget.DividerItemDecoration
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import com.gentlebreeze.vpn.sdk.sort.SortOrder
 import com.gentlebreeze.vpn.sdk.sort.SortPop
 import com.gentlebreeze.vpn.sdk.sort.SortPopOption
@@ -125,6 +122,22 @@ class PricingFragment : Fragment() {
         pricingAdapter.onRadioButtonClicked = {
             pricingAdapter.notifyDataSetChanged()
         }
+        binding.oneYrLayout.setOnClickListener {
+            binding.monthlyOneradio.isChecked = false
+            binding.yearlyradio.isChecked = true
+        }
+        binding.oneMonLayout.setOnClickListener {
+            binding.yearlyradio.isChecked = false
+            binding.monthlyOneradio.isChecked = true
+        }
+        binding.monthlyOneradio.setOnClickListener {
+            binding.yearlyradio.isChecked = false
+            binding.monthlyOneradio.isChecked = true
+        }
+        binding.yearlyradio.setOnClickListener {
+            binding.monthlyOneradio.isChecked = false
+            binding.yearlyradio.isChecked = true
+        }
     }
 
     private fun initData() {
@@ -145,18 +158,7 @@ class PricingFragment : Fragment() {
 
     private fun initView() {
         if (viewModel.isFromSignUp) {
-            binding.pricingtext.text = "Complete purchase to continue"
             binding.backbuttonnpricing.visibility = View.GONE
-        }
-        with(binding.purchaseRecycler) {
-            layoutManager = LinearLayoutManager(
-                binding.root.context, RecyclerView.VERTICAL, false
-            )
-            adapter = pricingAdapter
-            setHasFixedSize(true)
-            addItemDecoration(
-                DividerItemDecoration(requireContext(), DividerItemDecoration.VERTICAL)
-            )
         }
     }
 
