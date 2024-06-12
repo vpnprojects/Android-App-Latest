@@ -4,18 +4,15 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
-import android.content.res.Resources
 import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.os.Bundle
 import android.text.InputType
-import android.util.DisplayMetrics
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.core.view.updateLayoutParams
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
@@ -127,18 +124,6 @@ class LoginFragment : Fragment() {
                     ).show()
                 }
         }
-        initView()
-    }
-
-    private fun initView() {
-   /*     val metrices = Resources.getSystem().displayMetrics.widthPixels;
-        val ratio = 317.0 / 1877.0
-        val windowHeight = metrices * ratio
-        binding.bottomImage.updateLayoutParams { height = (windowHeight * ratio).toInt() }*/
-        val displayMetrics = DisplayMetrics()
-        val ratio = (376.0 / 1877.0) * 100
-        val windowHeight = displayMetrics.heightPixels
-        binding.bottomImage.updateLayoutParams { height = (windowHeight * ratio).toInt() }
     }
 
     private fun gotowebsite() {

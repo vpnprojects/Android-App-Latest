@@ -1,5 +1,6 @@
 package com.viewand.vpnview.ui.signup
 
+import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.view.VPNView.utils.SessionManager
@@ -33,10 +34,11 @@ class SignupViewModel @Inject constructor(
     val customerExistence = MutableLiveData(WLSbRes(apiStatus = -1))
     var tempUserName = ""
     var tempPass = ""
+    var tempPurchaseToken = ""
 
     var isFromSignUp = false
     var isInSignUp = false
-    fun callBothSignUpApi(wlDbReqBody: WLDbReqBody, planCode: String) {
+    fun callBothSignUpApi(wlDbReqBody: WLDbReqBody, planCode: String, oldPurchaseToken: String) {
         val credentials = Credentials.basic("api-key", "7521d970c842c3efd60adbe83b62275d")
         CoroutineScope(Dispatchers.IO).launch {
             mainRepository.signUpSaveToWLDB(
@@ -62,7 +64,8 @@ class SignupViewModel @Inject constructor(
                                     custUserId = wlDbReqBody.custUserId,
                                     metadata = Metadata(
                                         emailAddress = wlDbReqBody.custUserId,
-                                        subscriptionPlanName = planCode
+                                        subscriptionPlanName = planCode,
+                                        oldPurchaseToken = oldPurchaseToken
                                     ),
                                     openDate = SimpleDateFormat("yyyy-MM-dd").format(System.currentTimeMillis()),
                                     plansInfo = ""
@@ -105,7 +108,8 @@ class SignupViewModel @Inject constructor(
     }
 
 
-    fun checkIfUserExists(userName: String) {
+    fun checkIfUserExists(userName: String): LiveData<WLSbRes> {
+        val mainRes = MutableLiveData<WLSbRes>()
         val credentials = Credentials.basic("api-key", "7521d970c842c3efd60adbe83b62275d")
         CoroutineScope(Dispatchers.IO).launch {
             mainRepository.getCustomerDetails(
@@ -117,17 +121,17 @@ class SignupViewModel @Inject constructor(
                 ) {
                     val apiRes = response.body()
                     if (apiRes != null) {
-                        if (isFromSignUp && isInSignUp) {
                             customerExistence.postValue(
                                 WLSbRes(
                                     apiStatus = apiRes.apiStatus,
                                     error = if (apiRes.apiStatus == 1) "User already exists with $userName" else "User does not exist"
                                 )
                             )
-                        }
                         if (apiRes.apiStatus == 1) {
+                            tempPurchaseToken = apiRes.customer.metadata.oldPurchaseToken
                             sessionManager.setSubsPlanName(apiRes.customer.metadata.subscriptionPlanName)
                         }
+                        mainRes.postValue(WLSbRes(apiStatus = 1))
                     }
                 }
 
@@ -138,5 +142,6 @@ class SignupViewModel @Inject constructor(
                 }
             })
         }
+        return mainRes
     }
 }

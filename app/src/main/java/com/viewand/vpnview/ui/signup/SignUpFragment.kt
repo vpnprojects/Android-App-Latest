@@ -40,9 +40,11 @@ class SignUpFragment : Fragment() {
     private fun initObserver() {
         viewModel.customerExistence.observe(viewLifecycleOwner) { res ->
             if (res.apiStatus == 1) {
-                Toast.makeText(requireContext(), res.error, Toast.LENGTH_SHORT).show()
-                viewModel.customerExistence.postValue(WLSbRes(apiStatus = -1))
-                binding.progressBar.visibility = View.GONE
+                if (viewModel.isFromSignUp && viewModel.isInSignUp) {
+                    Toast.makeText(requireContext(), res.error, Toast.LENGTH_SHORT).show()
+                    viewModel.customerExistence.postValue(WLSbRes(apiStatus = -1))
+                    binding.progressBar.visibility = View.GONE
+                }
             } else {
                 if (res.apiStatus != -1) {
                     viewModel.customerExistence.postValue(WLSbRes(apiStatus = -1))
