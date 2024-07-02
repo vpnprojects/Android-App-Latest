@@ -14,8 +14,10 @@ import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import com.view.VPNView.R
 import com.view.VPNView.databinding.FragmentSignUpBinding
+import com.view.VPNView.utils.SessionManager
 import com.viewand.vpnview.model.WLSbRes
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class SignUpFragment : Fragment() {
@@ -23,7 +25,8 @@ class SignUpFragment : Fragment() {
     val viewModel: SignupViewModel by activityViewModels()
     private var isPasswordVisible = false
     private lateinit var binding: FragmentSignUpBinding
-
+    @Inject
+    lateinit var sessionManager: SessionManager
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ) = FragmentSignUpBinding.inflate(layoutInflater).also { binding = it }.root
@@ -48,6 +51,7 @@ class SignUpFragment : Fragment() {
             } else {
                 if (res.apiStatus != -1) {
                     viewModel.customerExistence.postValue(WLSbRes(apiStatus = -1))
+                    sessionManager.setUserName(binding.emailET.text.toString())
                     findNavController().navigate(R.id.pricingFragment)
                 }
             }
@@ -58,7 +62,7 @@ class SignUpFragment : Fragment() {
         val displayMetrics = DisplayMetrics()
         val ratio = (376.0 / 1877.0) * 100
         val windowHeight = displayMetrics.heightPixels
-        binding.bottomImage.updateLayoutParams { height = (windowHeight * ratio).toInt() }
+      //  binding.bottomImage.updateLayoutParams { height = (windowHeight * ratio).toInt() }
     }
 
     private fun initClickListener() {

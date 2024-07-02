@@ -9,7 +9,7 @@ data class CustomerDbReqBody(
     @SerializedName("cust_id") var custId: Int = 0,
     @SerializedName("cust_password") var custPassword: String = "",
     @SerializedName("cust_user_id") var custUserId: String = "",
-    @SerializedName("metadata") var metadata: Metadata = Metadata(),
+    @SerializedName("metadata") var metadata: Map<String, Any> = mapOf(),
     @SerializedName("open_date") var openDate: String = "",
     @SerializedName("plans_info") var plansInfo: String = "",
 )

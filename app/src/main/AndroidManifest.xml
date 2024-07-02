@@ -36,11 +36,13 @@
         android:supportsRtl="false"
         android:theme="@style/Theme.VpnView"
         tools:ignore="GoogleAppIndexingWarning"
+
         tools:replace="android:extractNativeLibs"
         tools:targetApi="31">
-
+       <!-- android:windowSoftInputMode="stateVisible|adjustResize"-->
         <activity
             android:name=".ui.MainActivity"
+
             android:screenOrientation="portrait"
             android:exported="true">
             <intent-filter>

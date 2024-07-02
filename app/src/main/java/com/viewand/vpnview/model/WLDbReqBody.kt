@@ -8,6 +8,6 @@ data class WLDbReqBody(
     @SerializedName("cust_password") var custPassword: String = "",
     @SerializedName("cust_user_id") var custUserId: String = "",
     @SerializedName("close_date") var closeDate: String = "",
-    @SerializedName("metadata") var metadata: Metadata = Metadata(),
+    @SerializedName("metadata") var metadata: Map<String, Any> = mapOf(),
     @SerializedName("plans_info") var plansInfo: Any? = null
 )

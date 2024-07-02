@@ -29,7 +29,7 @@ class SessionManager @Inject constructor(private val preferences: SharedPreferen
 
     }
 
-    fun getUserPass() = preferences.getString("password", "")
+    fun getUserPass() = preferences.getString("password", "") ?: ""
     fun setUserPass(value: String) {
         preferences.edit().putString("password", value).apply()
     }

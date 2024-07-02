@@ -5,14 +5,12 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.view.VPNView.ConnectionState
-import com.view.VPNView.ViewVpnApplication
 import com.gentlebreeze.vpn.sdk.model.VpnGeoData
+import com.view.VPNView.ViewVpnApplication
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 @HiltViewModel
@@ -42,8 +40,8 @@ class PopViewModal @Inject constructor(
         }
     }
 
-    fun getPops() {
-
+    fun getPops(): LiveData<List<VpnPopCustom>> {
+        var popCustom = MutableLiveData<List<VpnPopCustom>>()
         CoroutineScope(Dispatchers.Main).launch {
             var poplist: List<VpnPopCustom>? = null
             CoroutineScope(Dispatchers.IO).launch {
@@ -51,10 +49,11 @@ class PopViewModal @Inject constructor(
             }.invokeOnCompletion {
                 if (it == null && poplist != null) {
                     serverList.postValue(poplist!!)
+                    popCustom.postValue(poplist!!)
                 }
             }
         }
-
+        return popCustom
     }
 
     fun getgeodata() {

@@ -35,7 +35,7 @@ import com.view.VPNView.roomdatabaseforapplist.AppInfo
 import com.view.VPNView.roomdatabaseforapplist.AppViewModal
 import com.view.VPNView.utils.SessionManager
 import com.viewand.vpnview.model.CusDbRes
-import com.viewand.vpnview.model.Metadata
+import com.viewand.vpnview.model.OldPurchaseTokenRes
 import com.viewand.vpnview.model.WLDbReqBody
 import com.viewand.vpnview.model.WLSbRes
 import com.viewand.vpnview.ui.signup.SignupViewModel
@@ -56,8 +56,6 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
     val appiconlist = mutableListOf<Drawable>()
     private var lastSelectedPlanCode = ""
     private var billingClient: BillingClient? = null
-
-    // private var inAppListAndroid: ProductDetails? = null
     private var billingSetupFinished = false
 
     @Inject
@@ -70,13 +68,13 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        startBillingClient()
         initView()
         initData()
         initObserver()
         binding.progressBar.visibility = View.GONE
         initClickListener()
         viewModel.isInSignUp = false
-        startBillingClient()
     }
 
     private fun initClickListener() {
@@ -87,27 +85,42 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
             binding.monthlyOneradio.isChecked = false
             binding.yearlyradio.isChecked = true
             lastSelectedPlanCode = "12month"
+            enableDisable(false)
             userExistApiCall("12month")
         }
         binding.yearlyradio.setOnClickListener {
             binding.monthlyOneradio.isChecked = false
             binding.yearlyradio.isChecked = true
             lastSelectedPlanCode = "12month"
+            enableDisable(false)
             userExistApiCall("12month")
         }
         binding.oneMonLayout.setOnClickListener {
             binding.yearlyradio.isChecked = false
             binding.monthlyOneradio.isChecked = true
             lastSelectedPlanCode = "1month"
+            enableDisable(false)
             userExistApiCall("1month")
         }
         binding.monthlyOneradio.setOnClickListener {
             binding.yearlyradio.isChecked = false
             binding.monthlyOneradio.isChecked = true
             lastSelectedPlanCode = "1month"
+            enableDisable(false)
             userExistApiCall("1month")
         }
 
+    }
+
+    private fun enableDisable(isEnabled: Boolean) {
+        binding.oneYrLayout.isEnabled = isEnabled
+        binding.oneYrLayout.isClickable = isEnabled
+        binding.yearlyradio.isEnabled = isEnabled
+        binding.yearlyradio.isClickable = isEnabled
+        binding.oneMonLayout.isEnabled = isEnabled
+        binding.oneMonLayout.isClickable = isEnabled
+        binding.monthlyOneradio.isEnabled = isEnabled
+        binding.monthlyOneradio.isClickable = isEnabled
     }
 
     private fun initData() {
@@ -117,6 +130,35 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
     private fun initView() {
         if (viewModel.isFromSignUp) {
             binding.backbuttonnpricing.visibility = View.GONE
+        }
+    }
+
+    private fun setPriceOfItems() {
+        var oneMonthPrice = ""
+        var oneYearPrice = ""
+        CoroutineScope(Dispatchers.IO).launch {
+            val prodList = billingClient?.queryProductDetails(
+                QueryProductDetailsParams.newBuilder().setProductList(
+                    listOf(
+                        QueryProductDetailsParams.Product.newBuilder().setProductId("1month")
+                            .setProductType(BillingClient.ProductType.SUBS).build(),
+                        QueryProductDetailsParams.Product.newBuilder().setProductId("12month")
+                            .setProductType(BillingClient.ProductType.SUBS).build()
+                    )
+                ).build()
+            )?.productDetailsList
+
+            oneMonthPrice =
+                prodList?.firstOrNull()?.subscriptionOfferDetails?.firstOrNull()?.pricingPhases?.pricingPhaseList?.firstOrNull()?.formattedPrice.toString()
+
+            oneYearPrice =
+                prodList?.get(1)?.subscriptionOfferDetails?.firstOrNull()?.pricingPhases?.pricingPhaseList?.firstOrNull()?.formattedPrice.toString()
+
+        }.invokeOnCompletion {
+            CoroutineScope(Dispatchers.Main).launch {
+                binding.priceTvOneYr.text = "${oneYearPrice} for the first year. Then €74.99/year"
+                binding.priceTvMonth.text = "${oneMonthPrice}/month"
+            }
         }
     }
     private fun userExistApiCall(skuId: String) {
@@ -138,34 +180,12 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
             override fun onBillingSetupFinished(billingResult: BillingResult) {
                 if (billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
                     billingSetupFinished = true
+                    setPriceOfItems()
                 }
             }
 
             override fun onBillingServiceDisconnected() {}
         })
-    }
-
-    private fun queryProductsAndroid(skuItem: String) {
-        CoroutineScope(Dispatchers.IO).launch {
-            billingClient?.queryProductDetails(
-                QueryProductDetailsParams.newBuilder().setProductList(
-                    listOf(
-                        QueryProductDetailsParams.Product.newBuilder().setProductId(skuItem)
-                            .setProductType(BillingClient.ProductType.SUBS).build()
-                    )
-                ).build()
-            )?.productDetailsList?.get(0)
-        }
-
-        /*billingClient?.queryProductDetailsAsync(
-            QueryProductDetailsParams.newBuilder().setProductList(
-
-            ).build()
-        ) { _, productDetailsList ->
-            requireActivity().runOnUiThread {
-                inAppListAndroid = productDetailsList[0]
-            }
-        }*/
     }
 
     override fun onPurchasesUpdated(billingResult: BillingResult, list: MutableList<Purchase>?) {
@@ -177,12 +197,14 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
             for (purchase in list) {
                 handlePurchaseAndroid(purchase)
             }
+        } else {
+            enableDisable(true)
         }
     }
 
     private fun initInAppPurchase(skuId: String) {
         CoroutineScope(Dispatchers.IO).launch {
-            val productDetails = billingClient?.queryProductDetails(
+            val inAppListAndroid = billingClient?.queryProductDetails(
                 QueryProductDetailsParams.newBuilder().setProductList(
                     listOf(
                         QueryProductDetailsParams.Product.newBuilder().setProductId(skuId)
@@ -190,25 +212,26 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
                     )
                 ).build()
             )?.productDetailsList?.get(0)!!
-            val billingFlowParams = BillingFlowParams.newBuilder().setProductDetailsParamsList(
-                listOf(
-                    BillingFlowParams.ProductDetailsParams.newBuilder()
-                        .setProductDetails(productDetails).setOfferToken(
-                            productDetails.subscriptionOfferDetails?.get(0)?.offerToken ?: ""
-                        ).build()
-                )
-            ).setObfuscatedAccountId(sessionManager.getUserName().encodeBase64())
 
             CoroutineScope(Dispatchers.Main).launch {
-                if (viewModel.tempPurchaseToken.isNotEmpty()) {
+                val productDetailsParamsList = listOf(
+                    BillingFlowParams.ProductDetailsParams.newBuilder()
+                        .setProductDetails(inAppListAndroid).setOfferToken(
+                            inAppListAndroid.subscriptionOfferDetails?.get(0)?.offerToken ?: ""
+                        ).build()
+                )
+                val billingFlowParams = BillingFlowParams.newBuilder()
+                if (viewModel.tempPurchaseToken != "none" && viewModel.tempPurchaseToken.isNotEmpty()) {
                     billingFlowParams.setSubscriptionUpdateParams(
                         BillingFlowParams.SubscriptionUpdateParams.newBuilder()
                             .setOldPurchaseToken(viewModel.tempPurchaseToken)
                             .setSubscriptionReplacementMode(
                                 BillingFlowParams.SubscriptionUpdateParams.ReplacementMode.WITH_TIME_PRORATION
-                            ).build()  
+                            ).build()
                     )
                 }
+                billingFlowParams.setProductDetailsParamsList(productDetailsParamsList)
+                    .setObfuscatedAccountId(sessionManager.getUserName().encodeBase64())
                 billingClient?.launchBillingFlow(requireActivity(), billingFlowParams.build())
                 viewModel.customerExistence.postValue(WLSbRes(apiStatus = -1))
             }
@@ -225,11 +248,20 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
                         .build()
                 ) { _: BillingResult? ->
                     CoroutineScope(Dispatchers.Main).launch {
-                        registerUser(purchase.purchaseToken)
+                        if (viewModel.isFromSignUp) {
+                            registerUser(purchase.purchaseToken)
+                        } else {
+                            updateUser(purchase.purchaseToken)
+                        }
                     }
                 }
             }
         }
+    }
+
+    private fun updateUser(purchaseToken: String) {
+        val userName = viewModel.tempUserName.ifEmpty { sessionManager.getUserName() }
+        viewModel.updateOldPurchaseToken(userName = userName, oldPurchaseToken = purchaseToken)
     }
 
     private fun initObserver() {
@@ -246,6 +278,14 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
         viewModel.signUpResponseWlDb.observe(viewLifecycleOwner) { res ->
             if (res.custId != 1 && res.custId != -1) {
                 viewModel.signUpResponseWlDb.postValue(WLSbRes(custId = -1))
+                enableDisable(true)
+            }
+        }
+
+        viewModel.oldPurchaseTokenRes.observe(viewLifecycleOwner) { res ->
+            if (res.responseCode == 1) {
+                viewModel.oldPurchaseTokenRes.postValue(OldPurchaseTokenRes(responseCode = -1))
+                callLogin()
             }
         }
     }
@@ -253,23 +293,22 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
     private fun registerUser(purchaseToken: String) {
         binding.progressBar.visibility = View.VISIBLE
         val monthCount = if (lastSelectedPlanCode == "1month") 1 else 12
-        val cal = Calendar.getInstance().apply {
-            add(Calendar.MONTH, monthCount)
-        }
-        val closeDa = SimpleDateFormat("yyyy-MM-dd").format(cal.time)
+        val closeDa = SimpleDateFormat("yyyy-MM-dd").format(
+            Calendar.getInstance().apply { add(Calendar.MONTH, monthCount) }.time
+        )
+        val userName = viewModel.tempUserName.ifEmpty { sessionManager.getUserName() }
+        val passWord = viewModel.tempPass.ifEmpty { sessionManager.getUserPass() }
+
+        viewModel.tempMetadata["email_address"] = userName
+        viewModel.tempMetadata["old_purchase_token"] = purchaseToken
+        viewModel.tempMetadata["subscription_plan_name"] = lastSelectedPlanCode
         viewModel.callBothSignUpApi(
             WLDbReqBody(
-                acctGroupId = 2884,
-                custPassword = viewModel.tempPass,
-                custUserId = viewModel.tempUserName,
-                closeDate = closeDa,
-                metadata = Metadata(
-                    emailAddress = viewModel.tempUserName,
-                    subscriptionPlanName = lastSelectedPlanCode,
-                    oldPurchaseToken = purchaseToken
-                ),
+                acctGroupId = 2884, custPassword = passWord, custUserId = userName,
+                closeDate = closeDa, metadata = viewModel.tempMetadata,
                 plansInfo = null
-            ), lastSelectedPlanCode, purchaseToken
+            ),
+            lastSelectedPlanCode, purchaseToken,
         )
     }
 
@@ -287,6 +326,7 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
                     fetchallpops()
                     insertapps()
                 }
+                enableDisable(true)
                 binding.progressBar.visibility = View.GONE
                 viewModel.isFromSignUp = false
                 findNavController().popBackStack()

@@ -8,8 +8,9 @@ import com.viewand.vpnview.core.MainRepository
 import com.viewand.vpnview.model.CusDbRes
 import com.viewand.vpnview.model.CustDetailsRes
 import com.viewand.vpnview.model.CustomerDbReqBody
-import com.viewand.vpnview.model.Metadata
+import com.viewand.vpnview.model.OldPurchaseTokenRes
 import com.viewand.vpnview.model.WLDbReqBody
+import com.viewand.vpnview.model.WLDbUpdateReqBody
 import com.viewand.vpnview.model.WLSbRes
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
@@ -31,13 +32,45 @@ class SignupViewModel @Inject constructor(
 
     val signUpResponseWlDb = MutableLiveData(WLSbRes(apiStatus = -1))
     val signUpResponseCusDb = MutableLiveData(CusDbRes(message = ""))
+    val oldPurchaseTokenRes = MutableLiveData(OldPurchaseTokenRes(message = ""))
     val customerExistence = MutableLiveData(WLSbRes(apiStatus = -1))
+    val updateCusRes = MutableLiveData(WLSbRes(apiStatus = -1))
     var tempUserName = ""
     var tempPass = ""
     var tempPurchaseToken = ""
+    var tempCustomerId = ""
+    var tempMetadata = hashMapOf<String, Any>()
 
     var isFromSignUp = false
     var isInSignUp = false
+
+    fun updateWlDb(wlDbUpdateReqBody: WLDbUpdateReqBody) {
+        val credentials = Credentials.basic("api-key", "7521d970c842c3efd60adbe83b62275d")
+        CoroutineScope(Dispatchers.IO).launch {
+            mainRepository.updateToWLDB(
+                wlDbUpdateReqBody,
+                "https://api.wlvpn.com/v2/customers/${tempCustomerId}",
+                credentials
+            ).enqueue(object : Callback<WLSbRes> {
+                override fun onResponse(call: Call<WLSbRes>, response: Response<WLSbRes>) {
+                    val apiRes = response.body()
+                    if (apiRes?.apiStatus == 1) {
+                        updateCusRes.postValue(
+                            WLSbRes(
+                                apiStatus = apiRes.apiStatus,
+                                error = if (apiRes.apiStatus == 1) "User already exists with " else "User does not exist"
+                            )
+                        )
+                    }
+                }
+
+                override fun onFailure(call: Call<WLSbRes>, t: Throwable) {
+                    updateCusRes.postValue(WLSbRes(apiStatus = -1))
+                }
+            })
+        }
+    }
+
     fun callBothSignUpApi(wlDbReqBody: WLDbReqBody, planCode: String, oldPurchaseToken: String) {
         val credentials = Credentials.basic("api-key", "7521d970c842c3efd60adbe83b62275d")
         CoroutineScope(Dispatchers.IO).launch {
@@ -62,10 +95,11 @@ class SignupViewModel @Inject constructor(
                                     custId = res.custId,
                                     custPassword = wlDbReqBody.custPassword,
                                     custUserId = wlDbReqBody.custUserId,
-                                    metadata = Metadata(
-                                        emailAddress = wlDbReqBody.custUserId,
-                                        subscriptionPlanName = planCode,
-                                        oldPurchaseToken = oldPurchaseToken
+                                    metadata = mapOf(
+                                        //todo change data for customer DB
+                                        Pair("email_address", wlDbReqBody.custUserId),
+                                        Pair("subscription_plan_name", planCode),
+                                        Pair("old_purchase_token", oldPurchaseToken),
                                     ),
                                     openDate = SimpleDateFormat("yyyy-MM-dd").format(System.currentTimeMillis()),
                                     plansInfo = ""
@@ -107,6 +141,31 @@ class SignupViewModel @Inject constructor(
         }
     }
 
+    fun updateOldPurchaseToken(userName: String, oldPurchaseToken: String) {
+        CoroutineScope(Dispatchers.IO).launch {
+            mainRepository.updateOldPurchaseToken(
+                userName,
+                oldPurchaseToken,
+                url = "https://appapi.vpnview.com/update-old-purchase-token"
+            ).enqueue(object : Callback<OldPurchaseTokenRes> {
+                override fun onResponse(
+                    call: Call<OldPurchaseTokenRes>, response: Response<OldPurchaseTokenRes>
+                ) {
+                    val res = response.body()
+                    if (res != null) {
+                        if (res.responseCode == 1) {
+                            oldPurchaseTokenRes.postValue(res)
+                        }
+                    }
+                }
+
+                override fun onFailure(call: Call<OldPurchaseTokenRes>, t: Throwable) {
+                    oldPurchaseTokenRes.postValue(OldPurchaseTokenRes(responseCode = -1))
+                }
+            })
+        }
+    }
+
 
     fun checkIfUserExists(userName: String): LiveData<WLSbRes> {
         val mainRes = MutableLiveData<WLSbRes>()
@@ -128,8 +187,11 @@ class SignupViewModel @Inject constructor(
                                 )
                             )
                         if (apiRes.apiStatus == 1) {
-                            tempPurchaseToken = apiRes.customer.metadata.oldPurchaseToken
-                            sessionManager.setSubsPlanName(apiRes.customer.metadata.subscriptionPlanName)
+                            tempCustomerId = apiRes.customer.custUserId
+                            tempPurchaseToken =
+                                if (apiRes.customer.metadata["old_purchase_token"].toString() == "") "none" else apiRes.customer.metadata["old_purchase_token"].toString()
+                            sessionManager.setSubsPlanName(apiRes.customer.metadata["subscription_plan_name"].toString())
+                            tempMetadata.putAll(apiRes.customer.metadata)
                         }
                         mainRes.postValue(WLSbRes(apiStatus = 1))
                     }

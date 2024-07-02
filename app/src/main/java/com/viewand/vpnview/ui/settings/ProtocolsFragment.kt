@@ -1,6 +1,5 @@
 package com.view.VPNView.ui.settings
 
-import android.app.AlertDialog
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -9,16 +8,16 @@ import android.view.ViewGroup
 import android.widget.RadioButton
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
-import com.view.VPNView.R
-import com.view.VPNView.ViewVpnApplication
-import com.view.VPNView.databinding.FragmentProtocolsBinding
-import com.view.VPNView.utils.SessionManager
 import com.gentlebreeze.vpn.sdk.callback.ICallback
 import com.gentlebreeze.vpn.sdk.model.VpnPop
 import com.gentlebreeze.vpn.sdk.sort.SortOrder
 import com.gentlebreeze.vpn.sdk.sort.SortPop
 import com.gentlebreeze.vpn.sdk.sort.SortPopOption
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.view.VPNView.R
+import com.view.VPNView.ViewVpnApplication
+import com.view.VPNView.databinding.FragmentProtocolsBinding
+import com.view.VPNView.utils.SessionManager
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -72,18 +71,15 @@ class ProtocolsFragment : Fragment() {
                 binding.openvpnback.setImageResource(R.drawable.arroddown)
             }
         }
-        binding.tcpudpradiogroup.setOnCheckedChangeListener { radioGroup, i ->
-            val radioButton = view.findViewById<RadioButton>(i)
-            radioButton.setOnClickListener {
-                Log.e("tcp ot udp", "${radioButton.text.toString()}")
-                showPopupDialogfortcpudp(radioButton.text.toString())
-            }
+        binding.tcpradio.setOnClickListener {
+            showPopupDialogfortcpudp("TCP")
+        }
+        binding.udpradio.setOnClickListener {
+            showPopupDialogfortcpudp("UDP")
         }
 
         tcpupdcheckfunction()
         vpnprotocolfunction()
-
-//        getVpnPopCallback()
     }
 
     private fun vpnprotocolfunction() {
@@ -115,73 +111,57 @@ class ProtocolsFragment : Fragment() {
         val tcpudpvpnText = sessionManager.getCurrentlySelectedtcpudpProtocol()
         if (tcpudpvpnText == "UDP") {
             binding.udpradio.isChecked = true
-
+            binding.tcpradio.isChecked = false
         } else if (tcpudpvpnText == "TCP") {
-
+            binding.udpradio.isChecked = false
             binding.tcpradio.isChecked = true
+        }
+    }
+
+    private fun setTcpChecked(isChecked: Boolean = true) {
+        if (isChecked) {
+            binding.tcpradio.isChecked = true
+            binding.udpradio.isChecked = false
         } else {
             binding.udpradio.isChecked = true
             binding.tcpradio.isChecked = false
-
         }
     }
 
     private fun showPopupDialogfortcpudp(text: String) {
-        val alertDialogBuilder =
-            MaterialAlertDialogBuilder(requireContext(), R.style.MaterialAlertDialog_rounded)
+        val tcpudpvpnText = sessionManager.getCurrentlySelectedtcpudpProtocol()
+        if (text != tcpudpvpnText) {
+            val alertDialogBuilder =
+                MaterialAlertDialogBuilder(requireContext(), R.style.MaterialAlertDialog_rounded)
 
-        alertDialogBuilder.setTitle("Do you want to change to " + text + " Protocol")
+            alertDialogBuilder.setTitle("Do you want to change to " + text + " Protocol")
+            alertDialogBuilder.setPositiveButton("Yes") { _, _ ->
+                sessionManager.setCurrentlySelectedtcpudpProtocol(text)
 
-        alertDialogBuilder.setPositiveButton("Yes") { _, _ ->
-            sessionManager.setCurrentlySelectedtcpudpProtocol(text)
-            val tcpudpvpnText = sessionManager.getCurrentlySelectedtcpudpProtocol()
-            if (tcpudpvpnText == "UDP") {
-
-            } else if (tcpudpvpnText == "TCP") {
-
-
+                if (text == "UDP") {
+                    setTcpChecked(false)
+                } else if (text == "TCP") {
+                    setTcpChecked()
+                }
+                ViewVpnApplication.vpnSdk?.disconnect()
             }
-            ViewVpnApplication.vpnSdk?.disconnect()?.subscribe({
-
-            }) {
-
+            alertDialogBuilder.setNegativeButton("No") { _, _ ->
+                val vpnText = sessionManager.getCurrentlySelectedtcpudpProtocol()
+                if (vpnText == "UDP") {
+                    setTcpChecked(false)
+                } else if (vpnText == "TCP") {
+                    setTcpChecked()
+                } else {
+                    setTcpChecked()
+                }
             }
-
-
-        }
-
-        alertDialogBuilder.setNegativeButton("No") { _, _ ->
-            val vpnText = sessionManager.getCurrentlySelectedProtocol()
-            if (vpnText == "UDP") {
-
-                binding.udpradio.isChecked = true
-            } else if (vpnText == "TCP") {
-                binding.tcpradio.isChecked = true
-
-
-            } else {
-                binding.udpradio.isChecked = true
-                binding.tcpradio.isChecked = false
-
-
-            }
-
-
-        }
-
-        alertDialogBuilder.setOnCancelListener {}
-
-        val alertDialog = alertDialogBuilder.create()
-
-        // Set canceledOnTouchOutside to false
-        alertDialog.setCanceledOnTouchOutside(false)
-
-        // Set an OnShowListener to ensure the canceledOnTouchOutside behavior
-        alertDialog.setOnShowListener {
+            val alertDialog = alertDialogBuilder.create()
             alertDialog.setCanceledOnTouchOutside(false)
+            alertDialog.setOnShowListener {
+                alertDialog.setCanceledOnTouchOutside(false)
+            }
+            alertDialog.show()
         }
-
-        alertDialog.show()
     }
 
     private fun showPopupDialog(text: String) {
@@ -200,11 +180,7 @@ class ProtocolsFragment : Fragment() {
 
             }
 
-            ViewVpnApplication.vpnSdk?.disconnect()?.subscribe({
-
-            }) {
-
-            }
+            ViewVpnApplication.vpnSdk?.disconnect()
         }
 
         alertDialogBuilder.setNegativeButton("No") { _, _ ->

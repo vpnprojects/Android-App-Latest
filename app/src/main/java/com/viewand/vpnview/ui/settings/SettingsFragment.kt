@@ -73,7 +73,6 @@ class SettingsFragment : Fragment() {
         }
 
         binding.deleteConstraint.setOnClickListener {
-           // 7521d970c842c3efd60adbe83b62275d
         }
         binding.logoutconstraint.setOnClickListener {
             if (isprogressbarvisible == false) {
@@ -82,7 +81,6 @@ class SettingsFragment : Fragment() {
             }
 
             CoroutineScope(Dispatchers.IO).launch {
-
                 ViewVpnApplication.vpnSdk?.logout()
                     ?.subscribe({ unit ->
                         if (isprogressbarvisible) {
@@ -109,31 +107,18 @@ class SettingsFragment : Fragment() {
                     }
             }
         }
-
-        /*
-                binding.logoutconstraint.setOnClickListener {
-
-                    CoroutineScope(Dispatchers.IO).launch {
-                        ViewVpnApplication.vpnSdk?.logout()
-                            ?.subscribe({ unit ->
-                                // Handle any action after a successful log out
-                                findNavController().popBackStack()
-                                findNavController().navigate(R.id.loginFragment)
-
-                            }) { throwable ->
-                                // Handle and manipulate errors in here
-                                throwable.printStackTrace()
-
-                                Log.e("logout error", "${throwable.cause}")
-
-                            }
-                    }
-                }
-        */
     }
 
     private fun initView() {
         binding.emailidsettings.text = sessionManager.getUserName()
+        val planCode = sessionManager.getSubsPlanName()
+        binding.premiumtext.text = if (planCode == "1month") {
+            "1-Month Plan Active"
+        } else if (planCode == "12month") {
+            "1-Year Plan Active"
+        } else {
+            "Cancelled"
+        }
         val epoch: Long = sessionManager.getExpireEpoch().toLong()
         val expiry = Date(epoch * 1000)
         if (epoch == 0L) {
@@ -143,13 +128,13 @@ class SettingsFragment : Fragment() {
             val dateFormated = "Expires on: " + SimpleDateFormat("dd MMM yy").format(expiry)
             binding.expirationtext.text = dateFormated.toString()
         }
-        val planCode = sessionManager.getSubsPlanName()
+
         binding.subscriptiontext.text = if (planCode == "1month") {
-            "1 Month Subscription"
+            "1-Month Plan Active"
         } else if (planCode == "12month") {
-            "12 Month Subscription"
+            "12-Month Plan Active"
         } else {
-            "Free Subscription"
+            "Cancelled"
         }
     }
 }

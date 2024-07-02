@@ -56,7 +56,6 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="30dp"
         android:layout_marginTop="30dp"
-
         android:fontFamily="@font/inter_semibold"
         android:gravity="center"
         android:justificationMode="inter_word"
@@ -98,18 +97,20 @@
                     android:fontFamily="@font/inter_semibold"
                     android:text="1-Year"
                     android:textColor="@color/distextcolor"
-                    android:textSize="24sp"
+                    android:textSize="22sp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
-                    android:id="@+id/priceTv"
-                    android:layout_width="wrap_content"
+                    android:id="@+id/priceTvOneYr"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/inter_bold"
-                    android:text="€49.99 for the first year.\nThen €74.99/year"
+                    android:layout_marginEnd="10dp"
                     android:textColor="@color/distextcolor"
-                    android:textSize="14sp"
+                    android:text="€49.99 for the first year. Then €74.99/year"
+                    android:textSize="13sp"
+                    app:layout_constraintEnd_toStartOf="@+id/yearlyradio"
                     app:layout_constraintStart_toStartOf="@id/months"
                     app:layout_constraintTop_toBottomOf="@id/months" />
 
@@ -121,7 +122,7 @@
                     android:minWidth="0dp"
                     android:minHeight="0dp"
                     android:theme="@style/radioButton"
-                    app:layout_constraintBottom_toBottomOf="@id/priceTv"
+                    app:layout_constraintBottom_toBottomOf="@id/priceTvOneYr"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="@id/months" />
 
@@ -129,12 +130,12 @@
                     android:id="@+id/offerLayout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="30dp"
+                    android:layout_marginTop="20dp"
                     android:background="@drawable/payborderbottom"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/priceTv">
+                    app:layout_constraintTop_toBottomOf="@+id/priceTvOneYr">
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -172,19 +173,19 @@
                     android:fontFamily="@font/inter_semibold"
                     android:text="1-Month"
                     android:textColor="@color/distextcolor"
-                    android:textSize="24sp"
+                    android:textSize="22sp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
-                    android:id="@+id/priceTvOne"
+                    android:id="@+id/priceTvMonth"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="30dp"
+                    android:layout_marginBottom="20dp"
                     android:fontFamily="@font/inter_bold"
                     android:text="€9.99/month"
                     android:textColor="@color/distextcolor"
-                    android:textSize="14sp"
+                    android:textSize="13sp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="@id/monthone"
                     app:layout_constraintTop_toBottomOf="@id/monthone" />
@@ -197,7 +198,7 @@
                     android:minWidth="0dp"
                     android:minHeight="0dp"
                     android:theme="@style/radioButton"
-                    app:layout_constraintBottom_toBottomOf="@id/priceTvOne"
+                    app:layout_constraintBottom_toBottomOf="@id/priceTvMonth"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="@id/monthone" />
             </androidx.constraintlayout.widget.ConstraintLayout>
@@ -236,7 +237,7 @@
             android:paddingHorizontal="30dp"
             android:text="7 Day Guarantee applies to all plans. Subscriptions auto-renew untill cancelled."
             android:textColor="@color/distextcolor"
-            android:textSize="12sp"
+            android:textSize="11sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
