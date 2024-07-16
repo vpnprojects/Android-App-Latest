@@ -7,6 +7,8 @@ import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.text.InputType
 import android.util.Log
 import android.view.LayoutInflater
@@ -118,8 +120,7 @@ class LoginFragment : Fragment() {
 
                     throwable.printStackTrace()
                     Snackbar.make(
-                        binding.root,
-                        "Some problem occurred with login",
+                        binding.root, "${throwable.message}",
                         Snackbar.LENGTH_SHORT
                     ).show()
                 }
@@ -232,10 +233,15 @@ class LoginFragment : Fragment() {
                 )
             }
             viewModel.insert(popentity)
+            if (viewModel.getLastSelectedServer() == null) {
+                viewModel.selectARandomServer(popentity[0].apply { this.isserverconnected = true })
+            }
             viewModel.isInsertCompleted.observe(viewLifecycleOwner) {
                 if (it == true) {
                     requireActivity().runOnUiThread {
-                        findNavController().navigate(R.id.homeFragment)
+                        Handler(Looper.getMainLooper()).postDelayed({
+                            findNavController().navigate(R.id.homeFragment)
+                        }, 1000L)
                     }
                 }
             }

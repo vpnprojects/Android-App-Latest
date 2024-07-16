@@ -21,13 +21,15 @@ interface PopDao {
     suspend fun updateAllToFalse()
 
     @Query("SELECT * FROM POP WHERE serverconnected=1")
-    fun getselectedserver(): VpnPopCustom
+    fun getselectedserver(): VpnPopCustom?
+
+    @Update
+    fun selectARandomServer(pop: VpnPopCustom)
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertAll(pops: List<VpnPopCustom>)
 
     @Update
     suspend fun update(pop: VpnPopCustom)
-//    @Delete
-//    suspend fun delete(pop: VIEW)
+
 }

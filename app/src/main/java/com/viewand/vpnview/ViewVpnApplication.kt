@@ -3,19 +3,26 @@ package com.view.VPNView
 import android.app.Application
 import android.app.NotificationManager
 import android.content.Context
-import com.view.VPNView.ui.logs.LogTree
-import com.gentlebreeze.http.api.MirrorsConfiguration
 import com.gentlebreeze.vpn.sdk.IVpnSdk
 import com.gentlebreeze.vpn.sdk.VpnSdk
 import com.gentlebreeze.vpn.sdk.config.SdkConfig
+import com.microsoft.appcenter.AppCenter
+import com.microsoft.appcenter.analytics.Analytics
+import com.microsoft.appcenter.crashes.Crashes
+import com.view.VPNView.ui.logs.LogTree
 import dagger.hilt.android.HiltAndroidApp
 import timber.log.Timber
+
 
 @HiltAndroidApp
 
 class ViewVpnApplication : Application() {
     override fun onCreate() {
         super.onCreate()
+        AppCenter.start(
+            this, "4abb2fa9-3afc-441b-bac7-9131e000706a",
+            Analytics::class.java, Crashes::class.java
+        )
         providesVPNSdk()
         /*VpnSdk.init(
             this, SdkConfig.Builder(BuildConfig.ACCOUNT_NAME, BuildConfig.API_KEY, BuildConfig.AUTH_SUFFIX).client(

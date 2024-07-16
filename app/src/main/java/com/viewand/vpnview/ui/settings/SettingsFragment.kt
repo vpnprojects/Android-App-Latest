@@ -87,6 +87,7 @@ class SettingsFragment : Fragment() {
                             binding.progress.visibility = View.GONE
                             isprogressbarvisible = false
                         }
+                        sessionManager.setSubsPlanName("")
                         ViewVpnApplication.vpnSdk?.disconnect()?.subscribe({
 
 

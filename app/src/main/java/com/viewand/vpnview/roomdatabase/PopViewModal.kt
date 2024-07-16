@@ -78,7 +78,7 @@ class PopViewModal @Inject constructor(
         }
     }
 
-    fun getLastSelectedServer(): VpnPopCustom {
+    fun getLastSelectedServer(): VpnPopCustom? {
         return mainRepository.getselectedpop()
     }
 
@@ -135,6 +135,15 @@ class PopViewModal @Inject constructor(
         }
         return tempIsComplete
 
+    }
+
+
+    fun selectARandomServer(vpnPopCustom: VpnPopCustom) {
+        viewModelScope.launch {
+            CoroutineScope(Dispatchers.IO).launch {
+                mainRepository.selectARandomServer(vpnPopCustom)
+            }
+        }
     }
 
 

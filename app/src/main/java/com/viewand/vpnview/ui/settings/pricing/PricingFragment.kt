@@ -21,6 +21,7 @@ import com.android.billingclient.api.BillingResult
 import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
+import com.android.billingclient.api.QueryPurchasesParams
 import com.android.billingclient.api.queryProductDetails
 import com.gentlebreeze.vpn.sdk.sort.SortOrder
 import com.gentlebreeze.vpn.sdk.sort.SortPop
@@ -156,20 +157,40 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
 
         }.invokeOnCompletion {
             CoroutineScope(Dispatchers.Main).launch {
-                binding.priceTvOneYr.text = "${oneYearPrice} for the first year. Then €74.99/year"
+                binding.priceTvOneYr.text = "${oneYearPrice} for the first year.\nThen €74.99/year"
                 binding.priceTvMonth.text = "${oneMonthPrice}/month"
             }
         }
     }
+
+
     private fun userExistApiCall(skuId: String) {
         val userName = if (viewModel.isFromSignUp) {
             viewModel.tempUserName
         } else {
             sessionManager.getUserName()
         }
-        viewModel.checkIfUserExists(userName).observe(viewLifecycleOwner) { res ->
-            if (res.apiStatus != -1) {
-                initInAppPurchase(skuId)
+        CoroutineScope(Dispatchers.IO).launch {
+            billingClient?.queryPurchasesAsync(
+                QueryPurchasesParams.newBuilder().setProductType(BillingClient.ProductType.SUBS)
+                    .build()
+            ) { _, purchasesList ->
+                CoroutineScope(Dispatchers.Main).launch {
+                    if (purchasesList.isNotEmpty() && viewModel.isFromSignUp) {
+                        Toast.makeText(
+                            requireContext(),
+                            "You already have an active subscription",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                        enableDisable(true)
+                    } else {
+                        viewModel.checkIfUserExists(userName).observe(viewLifecycleOwner) { res ->
+                            if (res.apiStatus != -1) {
+                                initInAppPurchase(skuId)
+                            }
+                        }
+                    }
+                }
             }
         }
     }
@@ -212,7 +233,7 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
                     )
                 ).build()
             )?.productDetailsList?.get(0)!!
-
+            inAppListAndroid.subscriptionOfferDetails?.get(0)
             CoroutineScope(Dispatchers.Main).launch {
                 val productDetailsParamsList = listOf(
                     BillingFlowParams.ProductDetailsParams.newBuilder()
@@ -222,13 +243,15 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
                 )
                 val billingFlowParams = BillingFlowParams.newBuilder()
                 if (viewModel.tempPurchaseToken != "none" && viewModel.tempPurchaseToken.isNotEmpty()) {
-                    billingFlowParams.setSubscriptionUpdateParams(
-                        BillingFlowParams.SubscriptionUpdateParams.newBuilder()
-                            .setOldPurchaseToken(viewModel.tempPurchaseToken)
-                            .setSubscriptionReplacementMode(
-                                BillingFlowParams.SubscriptionUpdateParams.ReplacementMode.WITH_TIME_PRORATION
-                            ).build()
-                    )
+                    if (skuId != sessionManager.getSubsPlanName()) {
+                        billingFlowParams.setSubscriptionUpdateParams(
+                            BillingFlowParams.SubscriptionUpdateParams.newBuilder()
+                                .setOldPurchaseToken(viewModel.tempPurchaseToken)
+                                .setSubscriptionReplacementMode(
+                                    BillingFlowParams.SubscriptionUpdateParams.ReplacementMode.DEFERRED
+                                ).build()
+                        )
+                    }
                 }
                 billingFlowParams.setProductDetailsParamsList(productDetailsParamsList)
                     .setObfuscatedAccountId(sessionManager.getUserName().encodeBase64())
@@ -253,6 +276,7 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
                         } else {
                             updateUser(purchase.purchaseToken)
                         }
+                        sessionManager.setSubsPlanName(lastSelectedPlanCode)
                     }
                 }
             }

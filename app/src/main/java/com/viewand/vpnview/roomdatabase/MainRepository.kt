@@ -15,6 +15,7 @@ class MainRepository @Inject constructor(
         database.PopDao().insertAll(pops)
 
     suspend fun updatepop(pop: VpnPopCustom) = database.PopDao().update(pop)
+    suspend fun selectARandomServer(pop: VpnPopCustom) = database.PopDao().selectARandomServer(pop)
     suspend fun updateallpoptofalse() = database.PopDao().updateAllToFalse()
 }
 

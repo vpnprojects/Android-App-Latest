@@ -18,19 +18,23 @@
         android:layout_height="wrap_content"
         app:layout_constraintBottom_toBottomOf="@+id/guideLine40"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/guideLine40">
+        app:layout_constraintTop_toTopOf="@+id/guideLine40"
+        app:layout_constraintVertical_bias="0.509">
 
 
         <ImageView
             android:id="@+id/logoImg"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="30dp"
             android:src="@drawable/logoland"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
 
             app:layout_constraintTop_toTopOf="parent" />
+
         <TextView
             android:id="@+id/emailtext"
             android:layout_width="wrap_content"
@@ -219,16 +223,16 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-
     <ImageView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:src="@drawable/power"
+        android:scaleType="fitXY"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintEnd_toStartOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         android:layout_marginTop="25dp"
-        app:layout_constraintTop_toBottomOf="@id/emailPassConstraint" />
+        app:layout_constraintBottom_toBottomOf="parent" />
 
     <TextView
         android:id="@+id/privacypolicy"

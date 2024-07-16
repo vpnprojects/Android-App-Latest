@@ -97,6 +97,7 @@ class HomeFragment : Fragment() {
 
     private fun initData() {
         signUpViewModel.checkIfUserExists(sessionManager.getUserName() ?: "")
+        signUpViewModel.isFromSignUp = false
     }
 
     private fun checkIfComingFromServerFragment() {
@@ -143,7 +144,9 @@ class HomeFragment : Fragment() {
             if (value) {
                 ViewVpnApplication.vpnSdk?.connectToNearest(
                     notification, notificationVpnRevoked, vpnConnectionConfiguration
-                )
+                )?.subscribe { throwable ->
+                    Log.e("nearest problem", "${throwable.message}")
+                }
             }
         }
     }
@@ -158,6 +161,11 @@ class HomeFragment : Fragment() {
             findNavController().navigate(R.id.serverlistFragment)
         }
 
+        binding.disconnectedStateLayout.iptitle.setOnClickListener {
+            Log.e("iptitle", "clicked")
+            viewModel.serverList.postValue(listOf())
+            initView()
+        }
     }
 
     private fun startConnectingToServer(value: Boolean) {
@@ -276,7 +284,6 @@ class HomeFragment : Fragment() {
                     isFav = false,
                     iscountryFav = false,
                     isserverconnected = true
-
                 )
                 viewModel.updatepop(pop)
                 coubtrycodetonumeric =
@@ -293,17 +300,19 @@ class HomeFragment : Fragment() {
                 binding.disconnectedStateLayout.notification.setOnClickListener {
                     findNavController().navigate(R.id.notificationFragment)
                 }
+                } else {
+                    initView()
                 }
             }
         } else {
-
+            //Handler(Looper.getMainLooper()).postDelayed({ initView() }, 2000L)
 
             binding.disconnectedStateLayout.root.visibility = View.VISIBLE
-            binding.disconnectedStateLayout.countryname.text = lastSelectedServer.country
-            binding.disconnectedStateLayout.cityinfo.text = lastSelectedServer.city
+            binding.disconnectedStateLayout.countryname.text = lastSelectedServer?.country
+            binding.disconnectedStateLayout.cityinfo.text = lastSelectedServer?.city
 
             coubtrycodetonumeric =
-                CountryCodeUtility.getnumericocde(lastSelectedServer.countryCode.toString())
+                CountryCodeUtility.getnumericocde(lastSelectedServer?.countryCode.toString())
             binding.disconnectedStateLayout.flag.setImageDrawable(
                 ContextCompat.getDrawable(
                     requireContext(), CountryImageUtility.getImage(coubtrycodetonumeric)

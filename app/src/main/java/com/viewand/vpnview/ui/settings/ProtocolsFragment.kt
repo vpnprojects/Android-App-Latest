@@ -43,7 +43,7 @@ class ProtocolsFragment : Fragment() {
             findNavController().navigate(R.id.settingsFragment)
 
         }
-        /*binding.radiogroup.setOnCheckedChangeListener { radioGroup, i ->
+        setCurrentlySelectedProtocol()/*binding.radiogroup.setOnCheckedChangeListener { radioGroup, i ->
             val radioButton = view.findViewById<RadioButton>(i)
             Log.e("radioButton","${i}")
 
@@ -137,7 +137,6 @@ class ProtocolsFragment : Fragment() {
             alertDialogBuilder.setTitle("Do you want to change to " + text + " Protocol")
             alertDialogBuilder.setPositiveButton("Yes") { _, _ ->
                 sessionManager.setCurrentlySelectedtcpudpProtocol(text)
-
                 if (text == "UDP") {
                     setTcpChecked(false)
                 } else if (text == "TCP") {
@@ -146,14 +145,7 @@ class ProtocolsFragment : Fragment() {
                 ViewVpnApplication.vpnSdk?.disconnect()
             }
             alertDialogBuilder.setNegativeButton("No") { _, _ ->
-                val vpnText = sessionManager.getCurrentlySelectedtcpudpProtocol()
-                if (vpnText == "UDP") {
-                    setTcpChecked(false)
-                } else if (vpnText == "TCP") {
-                    setTcpChecked()
-                } else {
-                    setTcpChecked()
-                }
+                setCurrentlySelectedProtocol()
             }
             val alertDialog = alertDialogBuilder.create()
             alertDialog.setCanceledOnTouchOutside(false)
@@ -161,6 +153,17 @@ class ProtocolsFragment : Fragment() {
                 alertDialog.setCanceledOnTouchOutside(false)
             }
             alertDialog.show()
+        }
+    }
+
+    private fun setCurrentlySelectedProtocol() {
+        val vpnText = sessionManager.getCurrentlySelectedtcpudpProtocol()
+        if (vpnText == "UDP") {
+            setTcpChecked(false)
+        } else if (vpnText == "TCP") {
+            setTcpChecked()
+        } else {
+            setTcpChecked()
         }
     }
 
@@ -176,8 +179,6 @@ class ProtocolsFragment : Fragment() {
                 binding.wireradio.isChecked = false
             } else if (vpnText == "Wireguard") {
                 binding.openradio.isChecked = false
-
-
             }
 
             ViewVpnApplication.vpnSdk?.disconnect()
