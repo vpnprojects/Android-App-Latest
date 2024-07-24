@@ -136,17 +136,16 @@ class HomeFragment : Fragment() {
 
         } else {
             ViewVpnApplication.vpnSdk?.disconnect()?.subscribe({
-
+                if (value) {
+                    ViewVpnApplication.vpnSdk?.connectToNearest(
+                        notification, notificationVpnRevoked, vpnConnectionConfiguration
+                    )?.subscribe { throwable ->
+                        Log.e("nearest problem", "${throwable.message}")
+                    }
+                }
 
             }) { throwable ->
                 Log.e("connect problem", "not disconnected, ${throwable.message}")
-            }
-            if (value) {
-                ViewVpnApplication.vpnSdk?.connectToNearest(
-                    notification, notificationVpnRevoked, vpnConnectionConfiguration
-                )?.subscribe { throwable ->
-                    Log.e("nearest problem", "${throwable.message}")
-                }
             }
         }
     }

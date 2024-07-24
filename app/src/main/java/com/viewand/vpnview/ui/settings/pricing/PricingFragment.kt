@@ -148,12 +148,17 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
                     )
                 ).build()
             )?.productDetailsList
+            //  Handler(Looper.getMainLooper()).postDelayed({
+            if (!prodList.isNullOrEmpty()) {
+                oneMonthPrice =
+                    prodList.firstOrNull()?.subscriptionOfferDetails?.firstOrNull()?.pricingPhases?.pricingPhaseList?.firstOrNull()?.formattedPrice.toString()
+                if (prodList.size > 1) {
+                    oneYearPrice =
+                        prodList[1].subscriptionOfferDetails?.firstOrNull()?.pricingPhases?.pricingPhaseList?.firstOrNull()?.formattedPrice.toString()
 
-            oneMonthPrice =
-                prodList?.firstOrNull()?.subscriptionOfferDetails?.firstOrNull()?.pricingPhases?.pricingPhaseList?.firstOrNull()?.formattedPrice.toString()
-
-            oneYearPrice =
-                prodList?.get(1)?.subscriptionOfferDetails?.firstOrNull()?.pricingPhases?.pricingPhaseList?.firstOrNull()?.formattedPrice.toString()
+                }
+            }
+            //   }, 700L)
 
         }.invokeOnCompletion {
             CoroutineScope(Dispatchers.Main).launch {
@@ -232,31 +237,33 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
                             .setProductType(BillingClient.ProductType.SUBS).build()
                     )
                 ).build()
-            )?.productDetailsList?.get(0)!!
-            inAppListAndroid.subscriptionOfferDetails?.get(0)
-            CoroutineScope(Dispatchers.Main).launch {
-                val productDetailsParamsList = listOf(
-                    BillingFlowParams.ProductDetailsParams.newBuilder()
-                        .setProductDetails(inAppListAndroid).setOfferToken(
-                            inAppListAndroid.subscriptionOfferDetails?.get(0)?.offerToken ?: ""
-                        ).build()
-                )
-                val billingFlowParams = BillingFlowParams.newBuilder()
-                if (viewModel.tempPurchaseToken != "none" && viewModel.tempPurchaseToken.isNotEmpty()) {
-                    if (skuId != sessionManager.getSubsPlanName()) {
-                        billingFlowParams.setSubscriptionUpdateParams(
-                            BillingFlowParams.SubscriptionUpdateParams.newBuilder()
-                                .setOldPurchaseToken(viewModel.tempPurchaseToken)
-                                .setSubscriptionReplacementMode(
-                                    BillingFlowParams.SubscriptionUpdateParams.ReplacementMode.DEFERRED
-                                ).build()
-                        )
+            )?.productDetailsList
+            if (!inAppListAndroid.isNullOrEmpty()) {
+                CoroutineScope(Dispatchers.Main).launch {
+                    val productDetailsParamsList = listOf(
+                        BillingFlowParams.ProductDetailsParams.newBuilder()
+                            .setProductDetails(inAppListAndroid.firstOrNull()!!).setOfferToken(
+                                inAppListAndroid.firstOrNull()?.subscriptionOfferDetails?.get(0)?.offerToken
+                                    ?: ""
+                            ).build()
+                    )
+                    val billingFlowParams = BillingFlowParams.newBuilder()
+                    if (viewModel.tempPurchaseToken != "none" && viewModel.tempPurchaseToken.isNotEmpty()) {
+                        if (skuId != sessionManager.getSubsPlanName()) {
+                            billingFlowParams.setSubscriptionUpdateParams(
+                                BillingFlowParams.SubscriptionUpdateParams.newBuilder()
+                                    .setOldPurchaseToken(viewModel.tempPurchaseToken)
+                                    .setSubscriptionReplacementMode(
+                                        BillingFlowParams.SubscriptionUpdateParams.ReplacementMode.DEFERRED
+                                    ).build()
+                            )
+                        }
                     }
+                    billingFlowParams.setProductDetailsParamsList(productDetailsParamsList)
+                        .setObfuscatedAccountId(sessionManager.getUserName().encodeBase64())
+                    billingClient?.launchBillingFlow(requireActivity(), billingFlowParams.build())
+                    viewModel.customerExistence.postValue(WLSbRes(apiStatus = -1))
                 }
-                billingFlowParams.setProductDetailsParamsList(productDetailsParamsList)
-                    .setObfuscatedAccountId(sessionManager.getUserName().encodeBase64())
-                billingClient?.launchBillingFlow(requireActivity(), billingFlowParams.build())
-                viewModel.customerExistence.postValue(WLSbRes(apiStatus = -1))
             }
         }
     }

@@ -43,6 +43,7 @@ class SignupViewModel @Inject constructor(
 
     var isFromSignUp = false
     var isInSignUp = false
+    var unrechable404HitCount = 0
 
     fun updateWlDb(wlDbUpdateReqBody: WLDbUpdateReqBody) {
         val credentials = Credentials.basic("api-key", "7521d970c842c3efd60adbe83b62275d")
@@ -125,6 +126,10 @@ class SignupViewModel @Inject constructor(
             ).enqueue(object : Callback<CusDbRes> {
                 override fun onResponse(call: Call<CusDbRes>, response: Response<CusDbRes>) {
                     val res = response.body()
+                    if (res?.code == "404" && unrechable404HitCount < 1) {
+                        unrechable404HitCount++
+                        callSignUpApiCustomerDb(loginRequestBody)
+                    }
                     if (res != null) {
                         if (res.message.contains("success")) {
                             signUpResponseCusDb.postValue(res)
@@ -136,6 +141,7 @@ class SignupViewModel @Inject constructor(
 
                 override fun onFailure(call: Call<CusDbRes>, t: Throwable) {
                     signUpResponseCusDb.postValue(CusDbRes(message = "User creation failed"))
+
                 }
             })
         }

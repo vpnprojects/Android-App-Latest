@@ -9,7 +9,7 @@ plugins {
 
 android {
     namespace = "com.view.VPNView"
-    compileSdk = 35
+    compileSdk = 34
     signingConfigs {
         release {
             storeFile file('/Users/kolpolok/AndroidStudioProjects/copies/2/VpnView2/key/view.jks')
@@ -21,9 +21,9 @@ android {
     defaultConfig {
         applicationId = "com.view.VPNView"
         minSdk = 23
-        targetSdk = 35
+        targetSdk = 33
         versionCode = 2
-        versionName = "1.6"
+        versionName = "1.8"
         archivesBaseName = "VPNView-$versionName"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
