@@ -11,23 +11,6 @@ class SessionManager @Inject constructor(private val preferences: SharedPreferen
         preferences.edit().putString("username", value).apply()
     }
 
-    fun getconnecting() = preferences.getBoolean("connecting", true)
-    fun setconnecting(value: Boolean) {
-        preferences.edit().putBoolean("connecting", value).apply()
-
-    }
-
-    fun getconnected() = preferences.getBoolean("vpnconnected", false)
-    fun setconnected(value: Boolean) {
-        preferences.edit().putBoolean("vpnconnected", value).apply()
-
-    }
-
-    fun getIsConnected() = preferences.getBoolean("IsVPNConnected", false)
-    fun setIsConnected(value: Boolean) {
-        preferences.edit().putBoolean("IsVPNConnected", value).apply()
-
-    }
 
     fun getUserPass() = preferences.getString("password", "") ?: ""
     fun setUserPass(value: String) {
