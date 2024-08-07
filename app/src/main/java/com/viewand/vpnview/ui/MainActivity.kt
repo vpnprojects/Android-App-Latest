@@ -1,6 +1,5 @@
 package com.view.VPNView.ui
 
-import android.content.pm.PackageManager
 import android.os.Bundle
 import android.util.Log
 import android.view.View
@@ -9,11 +8,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.findNavController
-import com.view.VPNView.R
-import com.view.VPNView.ViewVpnApplication
-import com.view.VPNView.databinding.ActivityMainBinding
-import com.gentlebreeze.vpn.sdk.model.VpnState
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.view.VPNView.R
+import com.view.VPNView.databinding.ActivityMainBinding
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
@@ -26,26 +23,9 @@ class MainActivity : AppCompatActivity() {
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
         initView()
-        val packageManager = packageManager
-
-        // Get a list of all installed apps
-
-        // Get a list of all installed apps
-        val packages = packageManager.getInstalledApplications(PackageManager.GET_META_DATA)
-
-        // Iterate through the list and print package names
-
-        // Iterate through the list and print package names
-        for (packageInfo in packages) {
-            val packageName = packageInfo.packageName
-            Log.e("Package Name", "$packageName")
-
-        }
         val bottomnav = binding.bottomNavigationView
         bottomnav.setOnNavigationItemSelectedListener(navListener)
-//binding.bottomNavigationView.setSel
     }
 
 

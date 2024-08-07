@@ -14,6 +14,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -69,7 +70,6 @@ class HomeFragment : Fragment() {
 
     private var totalTimeInSeconds: Long = 0
     private val handler = Handler(Looper.getMainLooper())
-    var isanim = false
 
     @Inject
     lateinit var sessionManager: SessionManager
@@ -94,14 +94,13 @@ class HomeFragment : Fragment() {
     }
 
     private fun checkIfComingFromServerFragment() {
+        binding.disconnectedStateLayout.mainAnim.visibility = View.VISIBLE
         val value = arguments?.getBoolean("connect", false) ?: false
         val connectToNearest = arguments?.getBoolean("connectToNearest", false) ?: false
         if (connectToNearest) {
-            isanim = true
             startConnectingToNearestServer(connectToNearest)
         }
         if (value) {
-            isanim = true
             startConnectingToServer(true)
         }
     }
@@ -115,13 +114,17 @@ class HomeFragment : Fragment() {
         if (ViewVpnApplication.vpnSdk?.getConnectionState() == VpnState.DISCONNECTED) {
             ViewVpnApplication.vpnSdk?.connectToNearest(
                 notification, notificationVpnRevoked, vpnConnectionConfiguration
-            )
+            )?.subscribe {
+                Log.e("adsfgbh", "")
+            }
         } else {
             ViewVpnApplication.vpnSdk?.disconnect()?.subscribe({
                 if (value) {
                     ViewVpnApplication.vpnSdk?.connectToNearest(
                         notification, notificationVpnRevoked, vpnConnectionConfiguration
-                    )
+                    )?.subscribe {
+                        Log.e("adsfgbh", "")
+                    }
                 }
             })
         }
@@ -129,7 +132,6 @@ class HomeFragment : Fragment() {
 
     private fun initClick() {
         binding.disconnectedStateLayout.connectbutton.setOnClickListener {
-            isanim = true
             startConnectingToServer(false)
         }
         binding.disconnectedStateLayout.serverinfo.setOnClickListener {
@@ -310,14 +312,20 @@ class HomeFragment : Fragment() {
             } else if (tcpUpdProtocolSelection == "TCP") {
                 tcpudprotocol = VpnProtocolOptions.PROTOCOL_TCP
             }
-            if (vpnText == "OpenVPN") {
-                selectedvpnprotocol = VpnConnectionProtocolOptions.OPENVPN
-            } else if (vpnText == "Wireguard") {
-                selectedvpnprotocol = VpnConnectionProtocolOptions.WIREGUARD
-                tcpudprotocol = VpnProtocolOptions.PROTOCOL_UDP
-            } else if (vpnText == "IKEv2") {
-                selectedvpnprotocol = VpnConnectionProtocolOptions.IKEV2
-            } 
+            when (vpnText) {
+                "OpenVPN" -> {
+                    selectedvpnprotocol = VpnConnectionProtocolOptions.OPENVPN
+                }
+
+                "Wireguard" -> {
+                    selectedvpnprotocol = VpnConnectionProtocolOptions.WIREGUARD
+                    tcpudprotocol = VpnProtocolOptions.PROTOCOL_UDP
+                }
+
+                "IKEv2" -> {
+                    selectedvpnprotocol = VpnConnectionProtocolOptions.IKEV2
+                }
+            }
 
             appNamesList = appViewModal.getdiselectedapp().map { it.packagename }
             return VpnConnectionConfiguration.Builder(username, password).scrambleOn(false)
@@ -354,6 +362,19 @@ class HomeFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
+        when (ViewVpnApplication.vpnSdk?.getConnectionState()) {
+            VpnState.CONNECTED -> {
+                connectedUI()
+            }
+
+            VpnState.DISCONNECTED -> {
+                disconnectedUI()
+            }
+
+            VpnState.CONNECTING -> {
+                connectingUI()
+            }
+        }
         registerVpnStateListener()
     }
 
@@ -362,7 +383,6 @@ class HomeFragment : Fragment() {
         ViewVpnApplication.vpnSdk?.listenToConnectState()?.subscribe({ vpnState ->
             when (vpnState.connectionState) {
                 VpnState.CONNECTED -> {
-                    isanim = true
                     connectedUI()
                 }
 
@@ -425,11 +445,15 @@ class HomeFragment : Fragment() {
     }
 
     private fun connectedUI() {
-        if (isanim) {
+        if (!binding.disconnectedStateLayout.mainAnim.isAnimating) {
+            showTimerCount()
+            connectedStaticUI()
+        } else {
             binding.disconnectedStateLayout.mainAnim.invalidate()
             binding.disconnectedStateLayout.mainAnim.visibility = View.VISIBLE
             binding.disconnectedStateLayout.mainAnim.setAnimation("connected.json")
             binding.disconnectedStateLayout.mainAnim.repeatCount = 0
+            binding.disconnectedStateLayout.mainAnim.speed = 2f
             binding.disconnectedStateLayout.mainAnim.playAnimation()
             binding.disconnectedStateLayout.mainAnim.addAnimatorListener(object :
                 Animator.AnimatorListener {
@@ -447,52 +471,41 @@ class HomeFragment : Fragment() {
                     binding.disconnectedStateLayout.locationpinimage.setImageResource(R.drawable.location_pin)
                 }
 
-                override fun onAnimationEnd(p0: Animator) {}
+                override fun onAnimationEnd(p0: Animator) {
+                    connectedStaticUI()
+                    showTimerCount()
+
+                }
 
                 override fun onAnimationCancel(p0: Animator) {}
-
                 override fun onAnimationRepeat(p0: Animator) {
                     binding.disconnectedStateLayout.mainAnim.repeatCount = 0
                 }
 
             })
-
-            handler.postDelayed({
-                binding.disconnectedStateLayout.disconnectedText.setTextColor(
-                    ContextCompat.getColor(requireContext(), R.color.warngreen)
-                )
-
-                binding.disconnectedStateLayout.locipinfo.alpha = 1.0f
-                binding.disconnectedStateLayout.iptitle.text = "Protected IP:"
-                binding.disconnectedStateLayout.timer.visibility = View.VISIBLE
-                binding.disconnectedStateLayout.disconnectedlogo.visibility = View.INVISIBLE
-                binding.disconnectedStateLayout.locationpinimage.setImageResource(R.drawable.locationglow)
-                binding.disconnectedStateLayout.disconnectedText.text = "Connected"
-                binding.disconnectedStateLayout.connectingbutton.visibility = View.GONE
-                binding.disconnectedStateLayout.connectbutton.visibility = View.VISIBLE
-                binding.disconnectedStateLayout.connectbutton.setBackgroundResource(R.drawable.connectedbutton)
-            }, 1000)
-            isanim = false
-        } else {
-            binding.disconnectedStateLayout.mainAnim.invalidate()
-            binding.disconnectedStateLayout.mainAnim.animation = null
-            binding.disconnectedStateLayout.disconnectedlogo.visibility = View.VISIBLE
-            binding.disconnectedStateLayout.connectingbutton.visibility = View.INVISIBLE
-            binding.disconnectedStateLayout.connectbutton.visibility = View.VISIBLE
-            binding.disconnectedStateLayout.connectbutton.setBackgroundResource(R.drawable.connectedbutton)
-            binding.disconnectedStateLayout.disconnectedlogo.setImageResource(R.drawable.connectedlogo)
-            binding.disconnectedStateLayout.disconnectedText.setTextColor(
-                ContextCompat.getColor(requireContext(), R.color.warngreen)
-            )
-            binding.disconnectedStateLayout.locationpinimage.setImageResource(R.drawable.locationglow)
-            binding.disconnectedStateLayout.disconnectedText.text = "Connected"
-            binding.disconnectedStateLayout.timer.visibility = View.VISIBLE
-            binding.disconnectedStateLayout.locipinfo.alpha = 1.0f
         }
-        startTimer()
 
-        binding.disconnectedStateLayout.connectbutton.visibility = View.VISIBLE
         handler.postDelayed({ getVpnPopCallback() }, 500)
+        arguments?.putBoolean("connect", false)
+        arguments?.putBoolean("connectToNearest", false)
+    }
+
+    fun connectedStaticUI() {
+        binding.disconnectedStateLayout.mainAnim.invalidate()
+        binding.disconnectedStateLayout.mainAnim.animation = null
+        binding.disconnectedStateLayout.mainAnim.visibility = View.INVISIBLE
+        binding.disconnectedStateLayout.disconnectedlogo.visibility = View.VISIBLE
+        binding.disconnectedStateLayout.connectingbutton.visibility = View.INVISIBLE
+        binding.disconnectedStateLayout.connectbutton.visibility = View.VISIBLE
+        binding.disconnectedStateLayout.connectbutton.setBackgroundResource(R.drawable.connectedbutton)
+        binding.disconnectedStateLayout.disconnectedlogo.setImageResource(R.drawable.connectedlogo)
+        binding.disconnectedStateLayout.disconnectedText.setTextColor(
+            ContextCompat.getColor(requireContext(), R.color.warngreen)
+        )
+        binding.disconnectedStateLayout.locationpinimage.setImageResource(R.drawable.locationglow)
+        binding.disconnectedStateLayout.disconnectedText.text = "Connected"
+        binding.disconnectedStateLayout.timer.visibility = View.VISIBLE
+        binding.disconnectedStateLayout.locipinfo.alpha = 1.0f
         binding.disconnectedStateLayout.timer.setTextColor(
             ContextCompat.getColor(requireContext(), R.color.distextcolor)
         )
@@ -501,12 +514,10 @@ class HomeFragment : Fragment() {
         binding.disconnectedStateLayout.connectext.setTextColor(
             ContextCompat.getColor(requireContext(), R.color.distextcolor)
         )
-        arguments?.putBoolean("connect", false)
-        arguments?.putBoolean("connectToNearest", false)
     }
 
 
-    private fun startTimer() {
+    private fun showTimerCount() {
         handler.post(object : Runnable {
             override fun run() {
                 val startTimeInSeconds = ViewVpnApplication.vpnSdk?.getConnectedTimeInSeconds()!!

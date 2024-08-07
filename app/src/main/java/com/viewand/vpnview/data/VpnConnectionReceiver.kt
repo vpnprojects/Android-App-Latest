@@ -25,7 +25,7 @@ class VpnConnectionReceiver : BroadcastReceiver() {
 
         ViewVpnApplication.vpnSdk?.disconnect()
             ?.subscribe({ aBoolean ->
-                // Disconnected from Receiver
+                ViewVpnApplication.vpnSdk?.fetchGeoInfo()
             }) { throwable ->
                 // Failed to disconnect
             }

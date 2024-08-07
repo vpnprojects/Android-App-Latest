@@ -79,21 +79,6 @@ class ViewVpnApplication : Application() {
         return VpnSdk.init(this, vpnSdkConfig).also { vpnSdk = it }
     }
 
-    fun disconnect(context: Context) {
-
-        val notificationManager = context
-            .getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-
-        notificationManager.cancel("VpnNotifications", 1001)
-
-        vpnSdk?.disconnect()
-            ?.subscribe({ aBoolean ->
-                // Disconnected from Receiver
-            }) { throwable ->
-                // Failed to disconnect
-            }
-    }
-
     companion object {
         var vpnSdk: IVpnSdk? = null
     }

@@ -6,11 +6,8 @@ import android.os.Looper
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.LayoutInflater
-import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ScrollView
-import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
@@ -255,7 +252,7 @@ class ServerlistFragment : Fragment() {
             ViewVpnApplication.vpnSdk?.disconnect()
             findNavController().popBackStack()
             findNavController().navigate(
-                R.id.homeFragment, bundleOf("connecttonearest" to true)
+                R.id.homeFragment, bundleOf("connectToNearest" to true)
             )
         }
         countrydadapter.onClickParentfav = { pop ->
@@ -295,36 +292,38 @@ class ServerlistFragment : Fragment() {
             viewModel.getfavcountryPops()
         }
         countrydadapter.onClickParent = { pop ->
-            viewModel.updateallpoptofalse().observe(viewLifecycleOwner) {
-                if (it == true) {
-                    val popentity = VpnPopCustom(
-                        name = pop.name,
-                        city = pop.city,
-                        country = pop.country,
-                        countryCode = pop.countryCode,
-                        latitude = pop.latitude,
-                        longitude = pop.longitude,
-                        serverCount = pop.serverCount,
-                        isFav = pop.isFav,
-                        iscountryFav = pop.iscountryFav,
-                        isserverconnected = true
-                    )
-                    viewModel.updatepop(popentity).observe(viewLifecycleOwner) {
-                        if (it == true) {
-                            if (pop.isserverconnected) {
-                                ViewVpnApplication.vpnSdk?.disconnect()
-                                Handler(Looper.getMainLooper()).postDelayed({
-                                    findNavController().popBackStack()
-                                    findNavController().navigate(
-                                        R.id.homeFragment, bundleOf("connect" to true)
-                                    )
-                                }, 500)
+            viewLifecycleOwner?.let { lifecycleOwner ->
+                viewModel.updateallpoptofalse().observe(lifecycleOwner) {
+                    if (it == true) {
+                        val popentity = VpnPopCustom(
+                            name = pop.name,
+                            city = pop.city,
+                            country = pop.country,
+                            countryCode = pop.countryCode,
+                            latitude = pop.latitude,
+                            longitude = pop.longitude,
+                            serverCount = pop.serverCount,
+                            isFav = pop.isFav,
+                            iscountryFav = pop.iscountryFav,
+                            isserverconnected = true
+                        )
+                        viewModel.updatepop(popentity).observe(viewLifecycleOwner) {
+                            if (it == true) {
+                                if (pop.isserverconnected) {
+                                    ViewVpnApplication.vpnSdk?.disconnect()
+                                    Handler(Looper.getMainLooper()).postDelayed({
+                                        findNavController().popBackStack()
+                                        findNavController().navigate(
+                                            R.id.homeFragment, bundleOf("connect" to true)
+                                        )
+                                    }, 500)
+                                }
                             }
                         }
                     }
                 }
+                countrydadapter.notifyDataSetChanged()
             }
-            countrydadapter.notifyDataSetChanged()
         }
         cityAndFavAdapter.onCLickChild = { pop ->
             viewModel.updateallpoptofalse().observe(viewLifecycleOwner) {

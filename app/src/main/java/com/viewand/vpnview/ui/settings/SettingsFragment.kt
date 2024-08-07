@@ -3,7 +3,6 @@ package com.view.VPNView.ui.settings
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -89,23 +88,12 @@ class SettingsFragment : Fragment() {
                         }
                         sessionManager.setSubsPlanName("")
                         ViewVpnApplication.vpnSdk?.disconnect()?.subscribe({
-
-
-                        }) { throwable ->
-                            Log.e("connect problem", "not disconnected, ${throwable.message}")
-                        }
-
-                        // Handle any action after a successful log out
-                        findNavController().popBackStack()
-                        findNavController().navigate(R.id.loginFragment)
-
-                    }) { throwable ->
-                        // Handle and manipulate errors in here
-                        throwable.printStackTrace()
-
-                        Log.e("logout error", "${throwable.cause}")
-
-                    }
+                            ViewVpnApplication.vpnSdk?.fetchGeoInfo()?.subscribe {
+                                findNavController().popBackStack()
+                                findNavController().navigate(R.id.loginFragment)
+                            }
+                        })
+                    })
             }
         }
     }

@@ -14,12 +14,4 @@
         android:layout_height="match_parent"
         android:visibility="gone"
         tools:visibility="visible" />
-
-    <include
-        android:id="@+id/connection_state_layout"
-        layout="@layout/view_connected"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:visibility="gone"
-        tools:visibility="gone" />
 </FrameLayout>
