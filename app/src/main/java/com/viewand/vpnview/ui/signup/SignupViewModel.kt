@@ -122,7 +122,7 @@ class SignupViewModel @Inject constructor(
             mainRepository.signUpSaveToCustomerDb(
                 xAuthToken = "pU23AhR3LeiuVUwmvVgkWR8XRapbFTi5",
                 loginRequestBody = loginRequestBody,
-                url = "https://staging.vpnview.com/index.php?rest_route=/vpn/v1/user/"
+                url = "https://staging.vpnview.com/wp-json/vpn/v1/user/insert/"
             ).enqueue(object : Callback<CusDbRes> {
                 override fun onResponse(call: Call<CusDbRes>, response: Response<CusDbRes>) {
                     val res = response.body()
