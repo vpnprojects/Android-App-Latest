@@ -23,6 +23,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.MutableLiveData
 import androidx.navigation.fragment.findNavController
 import com.airbnb.lottie.LottieDrawable
 import com.gentlebreeze.http.api.NetworkUnavailableException
@@ -67,7 +68,7 @@ class HomeFragment : Fragment() {
     val appViewModal: AppViewModal by activityViewModels()
     val signUpViewModel: SignupViewModel by activityViewModels()
     var coubtrycodetonumeric: String? = null
-
+    private val vpnPreviousState = MutableLiveData(VpnState.DISCONNECTED)
     private var totalTimeInSeconds: Long = 0
     private val handler = Handler(Looper.getMainLooper())
 
@@ -132,6 +133,12 @@ class HomeFragment : Fragment() {
 
     private fun initClick() {
         binding.disconnectedStateLayout.connectbutton.setOnClickListener {
+            binding.disconnectedStateLayout.connectingbutton.isEnabled = false
+            binding.disconnectedStateLayout.connectingbutton.isClickable = false
+            handler.postDelayed({
+                binding.disconnectedStateLayout.connectingbutton.isEnabled = true
+                binding.disconnectedStateLayout.connectingbutton.isClickable = true
+            }, 1000L)
             startConnectingToServer(false)
         }
         binding.disconnectedStateLayout.serverinfo.setOnClickListener {
@@ -145,6 +152,9 @@ class HomeFragment : Fragment() {
     }
 
     private fun startConnectingToServer(value: Boolean) {
+        binding.disconnectedStateLayout.mainAnim.visibility = View.VISIBLE
+        binding.disconnectedStateLayout.mainAnim.invalidate()
+        binding.disconnectedStateLayout.mainAnim.animation = null
         if (ViewVpnApplication.vpnSdk?.isVpnServicePrepared() != true) {
             ViewVpnApplication.vpnSdk?.prepareVpnService(this)
         }
@@ -374,6 +384,9 @@ class HomeFragment : Fragment() {
             VpnState.CONNECTING -> {
                 connectingUI()
             }
+            else -> {
+                disconnectedUI()
+            }
         }
         registerVpnStateListener()
     }
@@ -391,18 +404,21 @@ class HomeFragment : Fragment() {
                 }
 
                 VpnState.CONNECTING -> {
-                    connectingUI()
+                    if (vpnPreviousState.value != VpnState.CONNECTING) {
+                        connectingUI()
+                    }
                 }
             }
+            vpnPreviousState.postValue(vpnState.connectionState)
         })
 
     private fun connectingUI() {
-        binding.disconnectedStateLayout.mainAnim.visibility = View.VISIBLE
         binding.disconnectedStateLayout.mainAnim.setAnimation("connecting.json")
-        binding.disconnectedStateLayout.mainAnim.playAnimation()
+        binding.disconnectedStateLayout.mainAnim.visibility = View.VISIBLE
+        binding.disconnectedStateLayout.mainAnim.speed = 1f
         binding.disconnectedStateLayout.mainAnim.repeatCount = LottieDrawable.INFINITE
+        binding.disconnectedStateLayout.mainAnim.playAnimation()
         handler.postDelayed({ getVpnPopCallback() }, 500)
-
         binding.disconnectedStateLayout.disconnectedlogo.visibility = View.INVISIBLE
         binding.disconnectedStateLayout.locipinfo.alpha = 0.2f
         binding.disconnectedStateLayout.connectingbutton.visibility = View.VISIBLE
@@ -449,9 +465,8 @@ class HomeFragment : Fragment() {
             showTimerCount()
             connectedStaticUI()
         } else {
-            binding.disconnectedStateLayout.mainAnim.invalidate()
-            binding.disconnectedStateLayout.mainAnim.visibility = View.VISIBLE
             binding.disconnectedStateLayout.mainAnim.setAnimation("connected.json")
+            binding.disconnectedStateLayout.mainAnim.visibility = View.VISIBLE
             binding.disconnectedStateLayout.mainAnim.repeatCount = 0
             binding.disconnectedStateLayout.mainAnim.speed = 2f
             binding.disconnectedStateLayout.mainAnim.playAnimation()
@@ -478,9 +493,7 @@ class HomeFragment : Fragment() {
                 }
 
                 override fun onAnimationCancel(p0: Animator) {}
-                override fun onAnimationRepeat(p0: Animator) {
-                    binding.disconnectedStateLayout.mainAnim.repeatCount = 0
-                }
+                override fun onAnimationRepeat(p0: Animator) {}
 
             })
         }
@@ -491,9 +504,6 @@ class HomeFragment : Fragment() {
     }
 
     fun connectedStaticUI() {
-        binding.disconnectedStateLayout.mainAnim.invalidate()
-        binding.disconnectedStateLayout.mainAnim.animation = null
-        binding.disconnectedStateLayout.mainAnim.visibility = View.INVISIBLE
         binding.disconnectedStateLayout.disconnectedlogo.visibility = View.VISIBLE
         binding.disconnectedStateLayout.connectingbutton.visibility = View.INVISIBLE
         binding.disconnectedStateLayout.connectbutton.visibility = View.VISIBLE
@@ -514,6 +524,7 @@ class HomeFragment : Fragment() {
         binding.disconnectedStateLayout.connectext.setTextColor(
             ContextCompat.getColor(requireContext(), R.color.distextcolor)
         )
+        binding.disconnectedStateLayout.mainAnim.visibility = View.INVISIBLE
     }
 
 
