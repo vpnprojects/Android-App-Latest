@@ -468,8 +468,9 @@ class HomeFragment : Fragment() {
             binding.disconnectedStateLayout.mainAnim.setAnimation("connected.json")
             binding.disconnectedStateLayout.mainAnim.visibility = View.VISIBLE
             binding.disconnectedStateLayout.mainAnim.repeatCount = 0
-            binding.disconnectedStateLayout.mainAnim.speed = 2f
+            binding.disconnectedStateLayout.mainAnim.speed = 1f
             binding.disconnectedStateLayout.mainAnim.playAnimation()
+            handler.postDelayed({ highlightConnected() }, 600L)
             binding.disconnectedStateLayout.mainAnim.addAnimatorListener(object :
                 Animator.AnimatorListener {
                 override fun onAnimationStart(p0: Animator) {
@@ -505,10 +506,17 @@ class HomeFragment : Fragment() {
 
     fun connectedStaticUI() {
         binding.disconnectedStateLayout.disconnectedlogo.visibility = View.VISIBLE
+        binding.disconnectedStateLayout.disconnectedlogo.setImageResource(R.drawable.connectedlogo)
+        highlightConnected()
+        binding.disconnectedStateLayout.mainAnim.visibility = View.INVISIBLE
+    }
+
+    private fun highlightConnected() {
+        showTimerCount()
         binding.disconnectedStateLayout.connectingbutton.visibility = View.INVISIBLE
         binding.disconnectedStateLayout.connectbutton.visibility = View.VISIBLE
         binding.disconnectedStateLayout.connectbutton.setBackgroundResource(R.drawable.connectedbutton)
-        binding.disconnectedStateLayout.disconnectedlogo.setImageResource(R.drawable.connectedlogo)
+
         binding.disconnectedStateLayout.disconnectedText.setTextColor(
             ContextCompat.getColor(requireContext(), R.color.warngreen)
         )
@@ -524,7 +532,6 @@ class HomeFragment : Fragment() {
         binding.disconnectedStateLayout.connectext.setTextColor(
             ContextCompat.getColor(requireContext(), R.color.distextcolor)
         )
-        binding.disconnectedStateLayout.mainAnim.visibility = View.INVISIBLE
     }
 
 
