@@ -5,6 +5,7 @@ import android.os.Handler
 import android.os.Looper
 import android.text.Editable
 import android.text.TextWatcher
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -31,6 +32,9 @@ import com.view.VPNView.ui.server.adapters.CountryParentAdapter
 import com.view.VPNView.ui.server.adapters.Favadapter
 import com.view.VPNView.utils.SessionManager
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 
@@ -249,11 +253,14 @@ class ServerlistFragment : Fragment() {
             countrydadapter.notifyDataSetChanged()
         }
         binding.quickconnect.setOnClickListener {
-            ViewVpnApplication.vpnSdk?.disconnect()
-            findNavController().popBackStack()
-            findNavController().navigate(
-                R.id.homeFragment, bundleOf("connectToNearest" to true)
-            )
+            ViewVpnApplication.vpnSdk?.disconnect()?.subscribe({
+                CoroutineScope(Dispatchers.Main).launch {
+                    findNavController().popBackStack()
+                    findNavController().navigate(
+                        R.id.homeFragment, bundleOf("connectToNearest" to true)
+                    )
+                }
+            }, {  })
         }
         countrydadapter.onClickParentfav = { pop ->
 

@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
 import android.os.Bundle
 import android.util.Base64
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -44,6 +45,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import javax.inject.Inject
@@ -138,26 +140,27 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
         var oneMonthPrice = ""
         var oneYearPrice = ""
         CoroutineScope(Dispatchers.IO).launch {
-            val prodList = billingClient?.queryProductDetails(
-                QueryProductDetailsParams.newBuilder().setProductList(
-                    listOf(
-                        QueryProductDetailsParams.Product.newBuilder().setProductId("1month")
-                            .setProductType(BillingClient.ProductType.SUBS).build(),
-                        QueryProductDetailsParams.Product.newBuilder().setProductId("12month")
-                            .setProductType(BillingClient.ProductType.SUBS).build()
-                    )
-                ).build()
-            )?.productDetailsList
-            //  Handler(Looper.getMainLooper()).postDelayed({
-            if (!prodList.isNullOrEmpty()) {
-                oneMonthPrice =
-                    prodList.firstOrNull()?.subscriptionOfferDetails?.firstOrNull()?.pricingPhases?.pricingPhaseList?.firstOrNull()?.formattedPrice.toString()
-                if (prodList.size > 1) {
+            withContext(Dispatchers.IO){
+                val prodList = billingClient?.queryProductDetails(
+                    QueryProductDetailsParams.newBuilder().setProductList(
+                        listOf(
+                            QueryProductDetailsParams.Product.newBuilder().setProductId("1month")
+                                .setProductType(BillingClient.ProductType.SUBS).build(),
+                            QueryProductDetailsParams.Product.newBuilder().setProductId("12month")
+                                .setProductType(BillingClient.ProductType.SUBS).build()
+                        )
+                    ).build()
+                )?.productDetailsList
+                //  Handler(Looper.getMainLooper()).postDelayed({
+                Log.e("productDetailsList",prodList?.size.toString() )
+                if (!prodList.isNullOrEmpty()) {
+                    oneMonthPrice =
+                        prodList[0].subscriptionOfferDetails?.firstOrNull()?.pricingPhases?.pricingPhaseList?.firstOrNull()?.formattedPrice.toString()
                     oneYearPrice =
                         prodList[1].subscriptionOfferDetails?.firstOrNull()?.pricingPhases?.pricingPhaseList?.firstOrNull()?.formattedPrice.toString()
-
                 }
             }
+
             //   }, 700L)
 
         }.invokeOnCompletion {

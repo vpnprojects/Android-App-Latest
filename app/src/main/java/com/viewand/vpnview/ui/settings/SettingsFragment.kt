@@ -80,22 +80,29 @@ class SettingsFragment : Fragment() {
             }
 
             CoroutineScope(Dispatchers.IO).launch {
-                ViewVpnApplication.vpnSdk?.logout()
-                    ?.subscribe({ unit ->
-                        if (isprogressbarvisible) {
-                            binding.progress.visibility = View.GONE
-                            isprogressbarvisible = false
-                        }
-                        sessionManager.setSubsPlanName("")
-                        ViewVpnApplication.vpnSdk?.disconnect()?.subscribe({
-                            ViewVpnApplication.vpnSdk?.fetchGeoInfo()?.subscribe {
-                                findNavController().popBackStack()
-                                findNavController().navigate(R.id.loginFragment)
-                            }
-                        })
-                    })
+                ViewVpnApplication.vpnSdk?.refreshToken(
+                    sessionManager.getUserName(), sessionManager.getUserPass()
+                )?.subscribe {
+                    logoutSubs()
+                }
             }
         }
+    }
+
+
+    fun logoutSubs() {
+        if (isprogressbarvisible) {
+            binding.progress.visibility = View.GONE
+            isprogressbarvisible = false
+        }
+        sessionManager.setSubsPlanName("")
+        ViewVpnApplication.vpnSdk?.disconnect()?.subscribe({
+            findNavController().popBackStack()
+            findNavController().navigate(R.id.loginFragment)
+        }, {
+            findNavController().popBackStack()
+            findNavController().navigate(R.id.loginFragment)
+        })
     }
 
     private fun initView() {

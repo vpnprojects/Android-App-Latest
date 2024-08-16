@@ -54,5 +54,8 @@ interface ApiService {
         @Url url: String
     ): Call<OldPurchaseTokenRes>
 
+/*    @GET
+    fun getCurrentIPInfo(@Url url: String): Call<IpInfoRes>*/
+
 
 }

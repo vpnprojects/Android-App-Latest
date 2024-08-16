@@ -99,7 +99,14 @@ class HomeFragment : Fragment() {
         val value = arguments?.getBoolean("connect", false) ?: false
         val connectToNearest = arguments?.getBoolean("connectToNearest", false) ?: false
         if (connectToNearest) {
-            startConnectingToNearestServer(connectToNearest)
+            Handler(Looper.getMainLooper()).postDelayed({
+                ViewVpnApplication.vpnSdk?.fetchGeoInfo()?.subscribe({ vpnGeoData: VpnGeoData ->
+                    startConnectingToNearestServer(connectToNearest)
+                }, {
+
+                })
+            }, 2000L)
+
         }
         if (value) {
             startConnectingToServer(true)
@@ -115,20 +122,54 @@ class HomeFragment : Fragment() {
         if (ViewVpnApplication.vpnSdk?.getConnectionState() == VpnState.DISCONNECTED) {
             ViewVpnApplication.vpnSdk?.connectToNearest(
                 notification, notificationVpnRevoked, vpnConnectionConfiguration
-            )?.subscribe {
-                Log.e("adsfgbh", "")
-            }
+            )?.subscribe({
+                saveQCData()
+            })
         } else {
             ViewVpnApplication.vpnSdk?.disconnect()?.subscribe({
                 if (value) {
                     ViewVpnApplication.vpnSdk?.connectToNearest(
                         notification, notificationVpnRevoked, vpnConnectionConfiguration
-                    )?.subscribe {
-                        Log.e("adsfgbh", "")
-                    }
+                    )?.subscribe({
+                        saveQCData()
+                    })
                 }
             })
         }
+    }
+
+    private fun saveQCData() {
+        ViewVpnApplication.vpnSdk?.fetchGeoInfo()?.subscribe({ vpnGeoData: VpnGeoData ->
+            val newQcServer = viewModel.updateQCServer(
+                geoLongitude = vpnGeoData.geoLongitude,
+                geoLatitude = vpnGeoData.geoLatitude,
+                geoCity = vpnGeoData.geoCity ?: "",
+                geoCountryCode = vpnGeoData.geoCountryCode
+            )
+            if (newQcServer != null) {
+                val tempServer = VpnPopCustom(
+                    name = newQcServer.name,
+                    city = newQcServer.city,
+                    country = newQcServer.country,
+                    countryCode = newQcServer.countryCode,
+                    latitude = newQcServer.latitude,
+                    longitude = newQcServer.longitude,
+                    serverCount = newQcServer.serverCount,
+                    isFav = false,
+                    iscountryFav = false,
+                    isserverconnected = true
+                )
+                viewModel.updateallpoptofalse().observe(viewLifecycleOwner) {
+                    if (it == true) {
+                        viewModel.updatepop(tempServer).observe(viewLifecycleOwner) { tempit ->
+                            if (tempit) {
+                                initView()
+                            }
+                        }
+                    }
+                }
+            }
+        })
     }
 
     private fun initClick() {
@@ -566,6 +607,7 @@ class HomeFragment : Fragment() {
         ViewVpnApplication.vpnSdk?.fetchGeoInfo()?.subscribe({ vpnGeoData: VpnGeoData ->
             binding.disconnectedStateLayout.locationvalue.text = vpnGeoData.geoCity.toString()
             binding.disconnectedStateLayout.ipvalue.text = vpnGeoData.geoIp.toString()
+            Log.e("sdfgh", vpnGeoData.toString())
         })
 
 }

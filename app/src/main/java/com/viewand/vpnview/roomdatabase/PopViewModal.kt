@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.gentlebreeze.vpn.sdk.model.VpnGeoData
 import com.view.VPNView.ViewVpnApplication
+import com.viewand.vpnview.core.MainRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -80,6 +81,12 @@ class PopViewModal @Inject constructor(
 
     fun getLastSelectedServer(): VpnPopCustom? {
         return mainRepository.getselectedpop()
+    }
+
+    fun updateQCServer(
+        geoLatitude: Double, geoLongitude: Double, geoCountryCode: String, geoCity: String
+    ): VpnPopCustom? {
+        return mainRepository.getQCServer(geoLatitude, geoLongitude, geoCountryCode, geoCity)
     }
 
     fun getfavPops() {

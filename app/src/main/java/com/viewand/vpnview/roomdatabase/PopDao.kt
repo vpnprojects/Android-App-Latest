@@ -23,6 +23,14 @@ interface PopDao {
     @Query("SELECT * FROM POP WHERE serverconnected=1")
     fun getselectedserver(): VpnPopCustom?
 
+    @Query("SELECT * FROM POP WHERE latitude=:geoLatitude AND longitude = :geoLongitude AND countryCode = :geoCountryCode AND city = :geoCity")
+    fun getQCServer(
+        geoLatitude: Double,
+        geoLongitude: Double,
+        geoCountryCode: String,
+        geoCity: String
+    ): VpnPopCustom?
+
     @Update
     fun selectARandomServer(pop: VpnPopCustom)
 
