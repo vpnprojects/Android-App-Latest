@@ -20,6 +20,7 @@ import okhttp3.Credentials
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
+import java.net.SocketTimeoutException
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import javax.inject.Inject
@@ -204,6 +205,11 @@ class SignupViewModel @Inject constructor(
                 }
 
                 override fun onFailure(call: Call<CustDetailsRes>, t: Throwable) {
+                    if (t is SocketTimeoutException) {
+                        mainRes.postValue(
+                            WLSbRes(apiStatus = 222, error = "Failed to check user")
+                        )
+                    }
                     customerExistence.postValue(
                         WLSbRes(apiStatus = -1, error = "Failed to check user")
                     )

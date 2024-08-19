@@ -173,6 +173,7 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
 
 
     private fun userExistApiCall(skuId: String) {
+        binding.progressBar.visibility = View.VISIBLE
         val userName = if (viewModel.isFromSignUp) {
             viewModel.tempUserName
         } else {
@@ -195,6 +196,15 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
                         viewModel.checkIfUserExists(userName).observe(viewLifecycleOwner) { res ->
                             if (res.apiStatus != -1) {
                                 initInAppPurchase(skuId)
+                                if (res.apiStatus == 222) {
+                                    enableDisable(true)
+                                    Toast.makeText(
+                                        requireContext(),
+                                        "Failed to connect to server",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                    binding.progressBar.visibility = View.GONE
+                                }
                             }
                         }
                     }

@@ -3,12 +3,14 @@ package com.view.VPNView.ui.settings
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
+import com.gentlebreeze.vpn.sdk.model.VpnState
 import com.view.VPNView.R
 import com.view.VPNView.ViewVpnApplication
 import com.view.VPNView.databinding.FragmentSettingsBinding
@@ -74,35 +76,46 @@ class SettingsFragment : Fragment() {
         binding.deleteConstraint.setOnClickListener {
         }
         binding.logoutconstraint.setOnClickListener {
-            if (isprogressbarvisible == false) {
+            if (!isprogressbarvisible) {
                 binding.progress.visibility = View.VISIBLE
                 isprogressbarvisible = true
             }
-
-            CoroutineScope(Dispatchers.IO).launch {
-                ViewVpnApplication.vpnSdk?.refreshToken(
-                    sessionManager.getUserName(), sessionManager.getUserPass()
-                )?.subscribe {
-                    logoutSubs()
-                }
+            if (ViewVpnApplication.vpnSdk?.getConnectionState() == VpnState.DISCONNECTED) {
+                checkTokenValidity()
+            } else {
+                ViewVpnApplication.vpnSdk?.disconnect()?.subscribe({ checkTokenValidity() })
             }
         }
     }
 
-
-    fun logoutSubs() {
-        if (isprogressbarvisible) {
-            binding.progress.visibility = View.GONE
-            isprogressbarvisible = false
+    private fun checkTokenValidity() {
+        if (ViewVpnApplication.vpnSdk?.isAccessTokenValid() == true) {
+            directLogout()
+        } else {
+            ViewVpnApplication.vpnSdk?.refreshToken(
+                sessionManager.getUserName(), sessionManager.getUserPass()
+            )?.subscribe { directLogout() }
         }
-        sessionManager.setSubsPlanName("")
-        ViewVpnApplication.vpnSdk?.disconnect()?.subscribe({
-            findNavController().popBackStack()
-            findNavController().navigate(R.id.loginFragment)
-        }, {
-            findNavController().popBackStack()
-            findNavController().navigate(R.id.loginFragment)
-        })
+    }
+
+    private fun directLogout() {
+        CoroutineScope(Dispatchers.IO).launch {
+            ViewVpnApplication.vpnSdk?.logout()?.subscribe({
+                CoroutineScope(Dispatchers.Main).launch {
+                    if (isprogressbarvisible) {
+                        binding.progress.visibility = View.GONE
+                        isprogressbarvisible = false
+                    }
+                    sessionManager.setSubsPlanName("")
+                    findNavController().popBackStack()
+                    findNavController().navigate(R.id.loginFragment)
+                }
+                Log.e("Logout", "Logout")
+            }, { response ->
+                Log.e("Logout", response.toString())
+            })
+        }
+
     }
 
     private fun initView() {

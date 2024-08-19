@@ -71,7 +71,6 @@ class HomeFragment : Fragment() {
     private val vpnPreviousState = MutableLiveData(VpnState.DISCONNECTED)
     private var totalTimeInSeconds: Long = 0
     private val handler = Handler(Looper.getMainLooper())
-
     @Inject
     lateinit var sessionManager: SessionManager
 
@@ -87,6 +86,18 @@ class HomeFragment : Fragment() {
         checkIfComingFromServerFragment()
         totalTimeInSeconds = ViewVpnApplication.vpnSdk?.getConnectedTimeInSeconds()!!
         initData()
+        initObserver()
+    }
+
+    private fun initObserver() {
+        viewModel.latestGeoData.observe(viewLifecycleOwner) { vpnGeoData ->
+            if (vpnGeoData.geoCity?.isNotEmpty() == true) {
+                binding.disconnectedStateLayout.locationvalue.text = vpnGeoData.geoCity.toString()
+            }
+            if (vpnGeoData.geoIp?.isNotEmpty() == true) {
+                binding.disconnectedStateLayout.ipvalue.text = vpnGeoData.geoIp.toString()
+            }
+        }
     }
 
     private fun initData() {
@@ -99,8 +110,10 @@ class HomeFragment : Fragment() {
         val value = arguments?.getBoolean("connect", false) ?: false
         val connectToNearest = arguments?.getBoolean("connectToNearest", false) ?: false
         if (connectToNearest) {
+            connectingUI()
             Handler(Looper.getMainLooper()).postDelayed({
                 ViewVpnApplication.vpnSdk?.fetchGeoInfo()?.subscribe({ vpnGeoData: VpnGeoData ->
+                    viewModel.latestGeoData.postValue(vpnGeoData)
                     startConnectingToNearestServer(connectToNearest)
                 }, {
 
@@ -140,6 +153,7 @@ class HomeFragment : Fragment() {
 
     private fun saveQCData() {
         ViewVpnApplication.vpnSdk?.fetchGeoInfo()?.subscribe({ vpnGeoData: VpnGeoData ->
+            viewModel.latestGeoData.postValue(vpnGeoData)
             val newQcServer = viewModel.updateQCServer(
                 geoLongitude = vpnGeoData.geoLongitude,
                 geoLatitude = vpnGeoData.geoLatitude,
@@ -419,11 +433,16 @@ class HomeFragment : Fragment() {
             }
 
             VpnState.DISCONNECTED -> {
-                disconnectedUI()
+                val connectToNearest = arguments?.getBoolean("connectToNearest", false) ?: false
+                if (!connectToNearest) {
+                    disconnectedUI()
+                }
             }
 
             VpnState.CONNECTING -> {
-                connectingUI()
+                if (vpnPreviousState.value != VpnState.CONNECTING) {
+                    connectingUI()
+                }
             }
             else -> {
                 disconnectedUI()
@@ -441,7 +460,10 @@ class HomeFragment : Fragment() {
                 }
 
                 VpnState.DISCONNECTED -> {
-                    disconnectedUI()
+                    val connectToNearest = arguments?.getBoolean("connectToNearest", false) ?: false
+                    if (!connectToNearest) {
+                        disconnectedUI()
+                    }
                 }
 
                 VpnState.CONNECTING -> {
@@ -605,9 +627,12 @@ class HomeFragment : Fragment() {
 
     private fun getVpnPopCallback() =
         ViewVpnApplication.vpnSdk?.fetchGeoInfo()?.subscribe({ vpnGeoData: VpnGeoData ->
+            viewModel.latestGeoData.postValue(vpnGeoData)
             binding.disconnectedStateLayout.locationvalue.text = vpnGeoData.geoCity.toString()
             binding.disconnectedStateLayout.ipvalue.text = vpnGeoData.geoIp.toString()
             Log.e("sdfgh", vpnGeoData.toString())
+        }, {
+            Log.e("getVpnPopCallback", it.toString())
         })
 
 }

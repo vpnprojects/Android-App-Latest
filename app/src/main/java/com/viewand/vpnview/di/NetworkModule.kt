@@ -72,7 +72,9 @@ object NetworkModule {
                 "Unexpected default trust managers:" + trustManagers.contentToString()
             }
             val trustManager = trustManagers[0] as X509TrustManager
-            val builder = OkHttpClient.Builder().apply {
+            val builder = OkHttpClient.Builder().connectTimeout(5, TimeUnit.SECONDS)
+                .readTimeout(5, TimeUnit.SECONDS).writeTimeout(5, TimeUnit.SECONDS)
+                .apply {
                 if (BuildConfig.DEBUG) {
                     this.addInterceptor(OkHttpProfilerInterceptor())
                 }

@@ -28,6 +28,7 @@ class PopViewModal @Inject constructor(
     val vpnGeoData = MutableLiveData<VpnGeoData>()
     val selectedpop = MutableLiveData<VpnPopCustom>()
     val isInsertCompleted = MutableLiveData(false)
+    val latestGeoData = MutableLiveData<VpnGeoData>()
 
     fun insert(pops: List<VpnPopCustom>) {
         CoroutineScope(Dispatchers.Main).launch {
