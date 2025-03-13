@@ -1,8 +1,6 @@
 package com.view.VPNView.ui.server.adapters
 
-import android.app.AlertDialog
 import android.content.Context
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -15,11 +13,11 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.engine.DiskCacheStrategy
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.view.VPNView.R
 import com.view.VPNView.roomdatabase.VpnPopCustom
 import com.view.VPNView.ui.server.forcountryflags.CountryCodeUtility
 import com.view.VPNView.ui.server.forcountryflags.CountryImageUtility
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class Favadapter(var itemlist: List<VpnPopCustom>, context: Context) :
     RecyclerView.Adapter<Favadapter.ViewHolder>() {
@@ -256,10 +254,8 @@ class Favadapter(var itemlist: List<VpnPopCustom>, context: Context) :
         negativeButton.setOnClickListener {
             // Handle "Cancel" button click
 //            item.isserverconnected = false
-            Log.e("dff", "${isconnected}")
 
             if (isconnected) {
-                Log.e("ins", "${isconnected}")
 
                 holder.citycontrycons.setBackgroundColor(
                     ContextCompat.getColor(
@@ -267,7 +263,6 @@ class Favadapter(var itemlist: List<VpnPopCustom>, context: Context) :
                     )
                 )
             } else {
-                Log.e("indjn", "${isconnected}")
 
                 holder.citycontrycons.setBackgroundColor(
                     ContextCompat.getColor(

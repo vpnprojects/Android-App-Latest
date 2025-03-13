@@ -1,7 +1,6 @@
 package com.view.VPNView.ui.settings
 
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -54,11 +53,9 @@ class ProtocolsFragment : Fragment() {
 
         }*/
         binding.wireradio.setOnClickListener {
-            Log.e("protocolradip", "")
             showPopupDialog(binding.wireradio.text.toString())
         }
         binding.openradio.setOnClickListener {
-            Log.e("protocolradip", "")
             showPopupDialog(binding.openradio.text.toString())
         }
         binding.openvpnback.setOnClickListener {
@@ -84,7 +81,6 @@ class ProtocolsFragment : Fragment() {
 
     private fun vpnprotocolfunction() {
         val vpnText = sessionManager.getCurrentlySelectedProtocol()
-        Log.e("selectedprotocol", "${vpnText}")
         if (vpnText == "OpenVPN") {
 
             binding.openradio.isChecked = true
@@ -196,8 +192,8 @@ class ProtocolsFragment : Fragment() {
 
 
             } else {
-                binding.openradio.isChecked = true
-                binding.wireradio.isChecked = false
+                binding.openradio.isChecked = false
+                binding.wireradio.isChecked = true
 
 
             }
@@ -245,7 +241,6 @@ class ProtocolsFragment : Fragment() {
         )?.onNext { vpnPopsList ->
 
             // Manipulate vpnPop List like set it into a Recycler View Adapter
-            Log.e("sdfsdfsf", "{$vpnPopsList}")
         }?.onError { throwable ->
             throwable.printStackTrace()
             // Handle any error scenario in here

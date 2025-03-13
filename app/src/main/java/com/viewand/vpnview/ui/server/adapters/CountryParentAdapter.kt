@@ -1,6 +1,5 @@
 package com.view.VPNView.ui.server.adapters
 
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -98,7 +97,6 @@ class CountryParentAdapter(var itemlist: List<Pair<String, List<VpnPopCustom>>>)
             )
         )
         binding.button.setOnClickListener {
-            Log.e("randomcity", "${randomcity}")
             binding.countryselectedid.setBackgroundColor(
                 ContextCompat.getColor(binding.root.context, R.color.unselectedbutton)
             )

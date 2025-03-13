@@ -1,10 +1,7 @@
 package com.view.VPNView.roomdatabaseforapplist
 
-import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.view.VPNView.ViewVpnApplication
-import com.gentlebreeze.vpn.sdk.model.VpnGeoData
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -25,7 +22,6 @@ class AppViewModal @Inject constructor(
         CoroutineScope(Dispatchers.Main).launch {
             CoroutineScope(Dispatchers.IO).launch {
                 appmainRepository.insertAllapps(apps)
-                Log.e("in app viewmodel", "${apps}")
             }.invokeOnCompletion {
                 if (it == null) {
                     isInsertCompleted.postValue(true)

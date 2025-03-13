@@ -10,7 +10,6 @@ import com.viewand.vpnview.model.CustDetailsRes
 import com.viewand.vpnview.model.CustomerDbReqBody
 import com.viewand.vpnview.model.OldPurchaseTokenRes
 import com.viewand.vpnview.model.WLDbReqBody
-import com.viewand.vpnview.model.WLDbUpdateReqBody
 import com.viewand.vpnview.model.WLSbRes
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
@@ -31,7 +30,7 @@ class SignupViewModel @Inject constructor(
 ) :
     ViewModel() {
 
-    val signUpResponseWlDb = MutableLiveData(WLSbRes(apiStatus = -1))
+    val signUpResponseWlDb = MutableLiveData(WLSbRes(apiStatus = 0))
     val signUpResponseCusDb = MutableLiveData(CusDbRes(message = ""))
     val oldPurchaseTokenRes = MutableLiveData(OldPurchaseTokenRes(message = ""))
     val customerExistence = MutableLiveData(WLSbRes(apiStatus = -1))
@@ -46,32 +45,6 @@ class SignupViewModel @Inject constructor(
     var isInSignUp = false
     var unrechable404HitCount = 0
 
-    fun updateWlDb(wlDbUpdateReqBody: WLDbUpdateReqBody) {
-        val credentials = Credentials.basic("api-key", "7521d970c842c3efd60adbe83b62275d")
-        CoroutineScope(Dispatchers.IO).launch {
-            mainRepository.updateToWLDB(
-                wlDbUpdateReqBody,
-                "https://api.wlvpn.com/v2/customers/${tempCustomerId}",
-                credentials
-            ).enqueue(object : Callback<WLSbRes> {
-                override fun onResponse(call: Call<WLSbRes>, response: Response<WLSbRes>) {
-                    val apiRes = response.body()
-                    if (apiRes?.apiStatus == 1) {
-                        updateCusRes.postValue(
-                            WLSbRes(
-                                apiStatus = apiRes.apiStatus,
-                                error = if (apiRes.apiStatus == 1) "User already exists with " else "User does not exist"
-                            )
-                        )
-                    }
-                }
-
-                override fun onFailure(call: Call<WLSbRes>, t: Throwable) {
-                    updateCusRes.postValue(WLSbRes(apiStatus = -1))
-                }
-            })
-        }
-    }
 
     fun callBothSignUpApi(wlDbReqBody: WLDbReqBody, planCode: String, oldPurchaseToken: String) {
         val credentials = Credentials.basic("api-key", "7521d970c842c3efd60adbe83b62275d")
@@ -87,7 +60,6 @@ class SignupViewModel @Inject constructor(
                         val monthCount = if (planCode == "1month") 1 else 12
                         val cal = Calendar.getInstance().apply { add(Calendar.MONTH, monthCount) }
                         val closeDa = SimpleDateFormat("yyyy-MM-dd").format(cal.time)
-                        signUpResponseWlDb.postValue(res)
                         if (res.apiStatus == 1) {
                             callSignUpApiCustomerDb(
                                 CustomerDbReqBody(
@@ -98,7 +70,6 @@ class SignupViewModel @Inject constructor(
                                     custPassword = wlDbReqBody.custPassword,
                                     custUserId = wlDbReqBody.custUserId,
                                     metadata = mapOf(
-                                        //todo change data for customer DB
                                         Pair("email_address", wlDbReqBody.custUserId),
                                         Pair("subscription_plan_name", planCode),
                                         Pair("old_purchase_token", oldPurchaseToken),
@@ -107,12 +78,25 @@ class SignupViewModel @Inject constructor(
                                     plansInfo = ""
                                 )
                             )
+                        } else {
+                            signUpResponseWlDb.postValue(
+                                WLSbRes(
+                                    apiStatus = -1,
+                                    error = "signUpSaveToWLDB: " + res.toString()
+                                )
+                            )
                         }
+                    } else {
+                        signUpResponseWlDb.postValue(
+                            WLSbRes(apiStatus = -1, error = "signUpSaveToWLDB: Null Response")
+                        )
                     }
                 }
 
                 override fun onFailure(call: Call<WLSbRes>, t: Throwable) {
-                    signUpResponseWlDb.postValue(WLSbRes(apiStatus = -1))
+                    signUpResponseWlDb.postValue(
+                        WLSbRes(apiStatus = -1, error = "signUpSaveToWLDB: " + t.message.toString())
+                    )
                 }
             })
         }
@@ -127,21 +111,19 @@ class SignupViewModel @Inject constructor(
             ).enqueue(object : Callback<CusDbRes> {
                 override fun onResponse(call: Call<CusDbRes>, response: Response<CusDbRes>) {
                     val res = response.body()
-                    if (res?.code == "404" && unrechable404HitCount < 1) {
-                        unrechable404HitCount++
-                        callSignUpApiCustomerDb(loginRequestBody)
-                    }
                     if (res != null) {
                         if (res.message.contains("success")) {
                             signUpResponseCusDb.postValue(res)
                         } else if (res.message.contains("fail")) {
-                            signUpResponseCusDb.postValue(CusDbRes(message = "User creation failed"))
+                            signUpResponseCusDb.postValue(CusDbRes(message = "callSignUpApiCustomerDb : User creation failed"))
                         }
+                    } else {
+                        signUpResponseCusDb.postValue(CusDbRes(message = "callSignUpApiCustomerDb : Null Response"))
                     }
                 }
 
                 override fun onFailure(call: Call<CusDbRes>, t: Throwable) {
-                    signUpResponseCusDb.postValue(CusDbRes(message = "User creation failed"))
+                    signUpResponseCusDb.postValue(CusDbRes(message = "callSignUpApiCustomerDb : User creation failed"))
 
                 }
             })
@@ -162,12 +144,31 @@ class SignupViewModel @Inject constructor(
                     if (res != null) {
                         if (res.responseCode == 1) {
                             oldPurchaseTokenRes.postValue(res)
+                        } else {
+                            oldPurchaseTokenRes.postValue(
+                                OldPurchaseTokenRes(
+                                    responseCode = -1,
+                                    message = "updateOldPurchaseToken: " + res.toString()
+                                )
+                            )
                         }
+                    } else {
+                        oldPurchaseTokenRes.postValue(
+                            OldPurchaseTokenRes(
+                                responseCode = -1,
+                                message = "updateOldPurchaseToken: response null"
+                            )
+                        )
                     }
                 }
 
                 override fun onFailure(call: Call<OldPurchaseTokenRes>, t: Throwable) {
-                    oldPurchaseTokenRes.postValue(OldPurchaseTokenRes(responseCode = -1))
+                    oldPurchaseTokenRes.postValue(
+                        OldPurchaseTokenRes(
+                            responseCode = -1,
+                            message = "updateOldPurchaseToken: " + t.message.toString()
+                        )
+                    )
                 }
             })
         }
@@ -199,8 +200,19 @@ class SignupViewModel @Inject constructor(
                                 if (apiRes.customer.metadata["old_purchase_token"].toString() == "") "none" else apiRes.customer.metadata["old_purchase_token"].toString()
                             sessionManager.setSubsPlanName(apiRes.customer.metadata["subscription_plan_name"].toString())
                             tempMetadata.putAll(apiRes.customer.metadata)
+                        } else {
+                            mainRes.postValue(
+                                WLSbRes(
+                                    apiStatus = -1,
+                                    error = "Failed to check user : " + apiRes.toString()
+                                )
+                            )
                         }
                         mainRes.postValue(WLSbRes(apiStatus = 1))
+                    } else {
+                        mainRes.postValue(
+                            WLSbRes(apiStatus = -1, error = "Failed to check user : Null Response")
+                        )
                     }
                 }
 

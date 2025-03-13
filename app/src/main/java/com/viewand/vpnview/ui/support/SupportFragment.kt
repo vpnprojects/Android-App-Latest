@@ -1,24 +1,15 @@
 package com.view.VPNView.ui.support
 
-import android.content.ClipData
 import android.content.Intent
 import android.content.Intent.FLAG_ACTIVITY_NEW_TASK
 import android.net.Uri
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.content.FileProvider
 import androidx.fragment.app.Fragment
 import com.view.VPNView.databinding.FragmentSupportBinding
-import com.view.VPNView.ui.logs.LogbackLogsGateway
 import com.view.VPNView.utils.SessionManager
-import com.tom_roush.pdfbox.pdmodel.PDDocument
-import com.tom_roush.pdfbox.pdmodel.PDPage
-import com.tom_roush.pdfbox.pdmodel.PDPageContentStream
-import com.tom_roush.pdfbox.pdmodel.common.PDRectangle
-import com.tom_roush.pdfbox.pdmodel.font.PDType1Font
 import dagger.hilt.android.AndroidEntryPoint
 import java.io.BufferedReader
 import java.io.File
@@ -98,7 +89,7 @@ class SupportFragment : Fragment() {
 
             addFlags(FLAG_ACTIVITY_NEW_TASK)
             putExtra(Intent.EXTRA_EMAIL, arrayOf("support@vpnview.com"))
-            putExtra(Intent.EXTRA_SUBJECT, "Support ViewVpn")
+            putExtra(Intent.EXTRA_SUBJECT, "Support VPNView")
             putExtra(Intent.EXTRA_TEXT, "UserName: " + "${sessionManager.getUserName()}")
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             resolveActivity(requireActivity().application.packageManager)?.let {

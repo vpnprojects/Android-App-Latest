@@ -1,15 +1,18 @@
 package com.view.VPNView.ui.settings.pricing
 
+import android.app.Dialog
 import android.content.Context
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
 import android.os.Bundle
 import android.util.Base64
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowManager
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
@@ -31,6 +34,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.view.VPNView.R
 import com.view.VPNView.ViewVpnApplication
 import com.view.VPNView.databinding.FragmentPricingBinding
+import com.view.VPNView.databinding.PopupPaymentBinding
 import com.view.VPNView.roomdatabase.PopViewModal
 import com.view.VPNView.roomdatabaseforapplist.AppCustom
 import com.view.VPNView.roomdatabaseforapplist.AppInfo
@@ -55,6 +59,8 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
     private lateinit var binding: FragmentPricingBinding
     val popViewModel: PopViewModal by activityViewModels()
     val appViewModal: AppViewModal by activityViewModels()
+    lateinit var popupFeedbackDialog: Dialog
+
     val appnamelist = mutableListOf<AppInfo>()
     val appiconlist = mutableListOf<Drawable>()
     private var lastSelectedPlanCode = ""
@@ -75,7 +81,8 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
         initView()
         initData()
         initObserver()
-        binding.progressBar.visibility = View.GONE
+        //binding.progressBar.visibility = View.GONE
+        popupFeedbackDialog.dismiss()
         initClickListener()
         viewModel.isInSignUp = false
     }
@@ -116,6 +123,10 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
     }
 
     private fun enableDisable(isEnabled: Boolean) {
+        if (isEnabled) {
+            //binding.progressBar.visibility = View.GONE
+            popupFeedbackDialog.dismiss()
+        }
         binding.oneYrLayout.isEnabled = isEnabled
         binding.oneYrLayout.isClickable = isEnabled
         binding.yearlyradio.isEnabled = isEnabled
@@ -131,6 +142,7 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
     }
 
     private fun initView() {
+        popupFeedbackDialog = Dialog(requireContext())
         if (viewModel.isFromSignUp) {
             binding.backbuttonnpricing.visibility = View.GONE
         }
@@ -151,21 +163,17 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
                         )
                     ).build()
                 )?.productDetailsList
-                //  Handler(Looper.getMainLooper()).postDelayed({
-                Log.e("productDetailsList",prodList?.size.toString() )
                 if (!prodList.isNullOrEmpty()) {
                     oneMonthPrice =
-                        prodList[0].subscriptionOfferDetails?.firstOrNull()?.pricingPhases?.pricingPhaseList?.firstOrNull()?.formattedPrice.toString()
-                    oneYearPrice =
                         prodList[1].subscriptionOfferDetails?.firstOrNull()?.pricingPhases?.pricingPhaseList?.firstOrNull()?.formattedPrice.toString()
+                    oneYearPrice =
+                        prodList[0].subscriptionOfferDetails?.firstOrNull()?.pricingPhases?.pricingPhaseList?.firstOrNull()?.formattedPrice.toString()
                 }
             }
-
-            //   }, 700L)
-
         }.invokeOnCompletion {
             CoroutineScope(Dispatchers.Main).launch {
-                binding.priceTvOneYr.text = "${oneYearPrice} for the first year.\nThen €74.99/year"
+                binding.priceTvOneYr.text =
+                    "${oneYearPrice} for a full 12 months.\nOur Best Value Option."
                 binding.priceTvMonth.text = "${oneMonthPrice}/month"
             }
         }
@@ -173,7 +181,8 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
 
 
     private fun userExistApiCall(skuId: String) {
-        binding.progressBar.visibility = View.VISIBLE
+        //binding.progressBar.visibility = View.VISIBLE
+        //feedbackSubmitSuccessPopUp()
         val userName = if (viewModel.isFromSignUp) {
             viewModel.tempUserName
         } else {
@@ -195,16 +204,24 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
                     } else {
                         viewModel.checkIfUserExists(userName).observe(viewLifecycleOwner) { res ->
                             if (res.apiStatus != -1) {
-                                initInAppPurchase(skuId)
                                 if (res.apiStatus == 222) {
                                     enableDisable(true)
                                     Toast.makeText(
                                         requireContext(),
-                                        "Failed to connect to server",
+                                        "Query Purchase Check User : Failed to connect to server",
                                         Toast.LENGTH_SHORT
                                     ).show()
-                                    binding.progressBar.visibility = View.GONE
+                                    //binding.progressBar.visibility = View.GONE
+                                    popupFeedbackDialog.dismiss()
+                                } else {
+                                    initInAppPurchase(skuId)
                                 }
+                            } else {
+                                Toast.makeText(
+                                    requireContext(),
+                                    "Query Purchase Check User : " + res.toString(),
+                                    Toast.LENGTH_SHORT
+                                ).show()
                             }
                         }
                     }
@@ -270,13 +287,24 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
                                         BillingFlowParams.SubscriptionUpdateParams.ReplacementMode.DEFERRED
                                     ).build()
                             )
+                        } else {
+                            Toast.makeText(
+                                requireContext(),
+                                "You are already subscribed to this item",
+                                Toast.LENGTH_SHORT
+                            ).show()
                         }
+                    } else {
+                        //  Toast.makeText(requireContext(), "purchase token empty", Toast.LENGTH_SHORT).show()
                     }
                     billingFlowParams.setProductDetailsParamsList(productDetailsParamsList)
                         .setObfuscatedAccountId(sessionManager.getUserName().encodeBase64())
                     billingClient?.launchBillingFlow(requireActivity(), billingFlowParams.build())
                     viewModel.customerExistence.postValue(WLSbRes(apiStatus = -1))
                 }
+            } else {
+                Toast.makeText(requireContext(), "inapp list empty", Toast.LENGTH_SHORT).show()
+                enableDisable(true)
             }
         }
     }
@@ -284,7 +312,8 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
     private fun handlePurchaseAndroid(purchase: Purchase) {
         if (purchase.purchaseState == Purchase.PurchaseState.PURCHASED) {
             if (!purchase.isAcknowledged) {
-                binding.progressBar.visibility = View.VISIBLE
+                //binding.progressBar.visibility = View.VISIBLE
+                feedbackSubmitSuccessPopUp()
 
                 billingClient?.acknowledgePurchase(
                     AcknowledgePurchaseParams.newBuilder().setPurchaseToken(purchase.purchaseToken)
@@ -314,14 +343,16 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
                 callLogin()
             } else {
                 if (res.message.isNotEmpty()) {
+                    enableDisable(true)
                     Toast.makeText(requireContext(), res.message, Toast.LENGTH_SHORT).show()
                 }
             }
             viewModel.signUpResponseCusDb.postValue(CusDbRes(message = ""))
         }
         viewModel.signUpResponseWlDb.observe(viewLifecycleOwner) { res ->
-            if (res.custId != 1 && res.custId != -1) {
-                viewModel.signUpResponseWlDb.postValue(WLSbRes(custId = -1))
+            if (res.apiStatus == -1) {
+                Toast.makeText(requireContext(), res.toString(), Toast.LENGTH_SHORT).show()
+                viewModel.signUpResponseWlDb.postValue(WLSbRes(apiStatus = 0))
                 enableDisable(true)
             }
         }
@@ -335,7 +366,8 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
     }
 
     private fun registerUser(purchaseToken: String) {
-        binding.progressBar.visibility = View.VISIBLE
+        //binding.progressBar.visibility = View.VISIBLE
+        feedbackSubmitSuccessPopUp()
         val monthCount = if (lastSelectedPlanCode == "1month") 1 else 12
         val closeDa = SimpleDateFormat("yyyy-MM-dd").format(
             Calendar.getInstance().apply { add(Calendar.MONTH, monthCount) }.time
@@ -371,16 +403,21 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
                     insertapps()
                 }
                 enableDisable(true)
-                binding.progressBar.visibility = View.GONE
+                //binding.progressBar.visibility = View.GONE
+                popupFeedbackDialog.dismiss()
                 viewModel.isFromSignUp = false
                 findNavController().popBackStack()
                 findNavController().navigate(R.id.homeFragment)
             }) {
-                binding.progressBar.visibility = View.GONE
+                //binding.progressBar.visibility = View.GONE
+                popupFeedbackDialog.dismiss()
                 if (viewModel.isFromSignUp) {
                     Snackbar.make(
-                        binding.root, "Some problem occurred with login", Snackbar.LENGTH_SHORT
+                        binding.root,
+                        "Some problem occurred with login : ${it.message}",
+                        Snackbar.LENGTH_SHORT
                     ).show()
+                    enableDisable(true)
                 }
             }
     }
@@ -421,8 +458,6 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
 
     private fun insertapps() {
         val packageManager = requireContext().packageManager
-
-
         val packages = packageManager.getInstalledApplications(PackageManager.GET_META_DATA)
         for (packageInfo in packages) {
             val packageName = packageInfo.packageName
@@ -464,7 +499,24 @@ class PricingFragment : Fragment(), PurchasesUpdatedListener {
         return applicationInfo?.loadLabel(packageManager)?.toString()
 
     }
+    private fun feedbackSubmitSuccessPopUp() {
+        //popupFeedbackDialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        //popupFeedbackDialog.setCancelable(false)
+        //popupFeedbackDialog.setCanceledOnTouchOutside(false)
+        var innerbinding: PopupPaymentBinding
 
+        popupFeedbackDialog.setContentView(
+            PopupPaymentBinding.inflate(layoutInflater).also { innerbinding = it }.root
+        )
+        popupFeedbackDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        popupFeedbackDialog.window?.setLayout(
+            WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT
+        )
+        /* innerbinding.okButton.setOnClickListener {
+             popupFeedbackDialog.dismiss()
+         }*/
+        popupFeedbackDialog.show()
+    }
 
 }
 

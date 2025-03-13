@@ -1,8 +1,6 @@
 package com.view.VPNView
 
 import android.app.Application
-import android.app.NotificationManager
-import android.content.Context
 import com.gentlebreeze.vpn.sdk.IVpnSdk
 import com.gentlebreeze.vpn.sdk.VpnSdk
 import com.gentlebreeze.vpn.sdk.config.SdkConfig

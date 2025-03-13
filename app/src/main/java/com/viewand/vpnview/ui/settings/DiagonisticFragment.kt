@@ -12,7 +12,6 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -22,14 +21,6 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.FileProvider
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
-import com.view.VPNView.BuildConfig
-import com.view.VPNView.R
-import com.view.VPNView.databinding.FragmentDiagonisticBinding
-import com.view.VPNView.ui.logs.EncryptedSharedPrefsCredentialsRepository
-import com.view.VPNView.ui.logs.LogCallBack
-import com.view.VPNView.ui.logs.LogbackLogsGateway
-import com.view.VPNView.ui.logs.SharedPrefGeneralConnectionSettingsRepository
-import com.view.VPNView.ui.logs.dataclasses.SystemInformation
 import com.google.gson.Gson
 import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
 import com.tom_roush.pdfbox.pdmodel.PDDocument
@@ -37,6 +28,13 @@ import com.tom_roush.pdfbox.pdmodel.PDPage
 import com.tom_roush.pdfbox.pdmodel.PDPageContentStream
 import com.tom_roush.pdfbox.pdmodel.common.PDRectangle
 import com.tom_roush.pdfbox.pdmodel.font.PDType1Font
+import com.view.VPNView.R
+import com.view.VPNView.databinding.FragmentDiagonisticBinding
+import com.view.VPNView.ui.logs.EncryptedSharedPrefsCredentialsRepository
+import com.view.VPNView.ui.logs.LogCallBack
+import com.view.VPNView.ui.logs.LogbackLogsGateway
+import com.view.VPNView.ui.logs.SharedPrefGeneralConnectionSettingsRepository
+import com.view.VPNView.ui.logs.dataclasses.SystemInformation
 import java.io.File
 import java.lang.ref.WeakReference
 
@@ -120,10 +118,8 @@ class DiagonisticFragment : Fragment() {
             document.close()
             sendMail(pdfDestinationFile)
             showDownloadCompleteNotification(pdfDestinationFile)
-            Log.e("downloaded path", "${context?.filesDir}")
 
         } catch (e: Exception) {
-            Log.e("Error reading downloaded file", e.toString())
         }
     }
 
@@ -254,9 +250,7 @@ class DiagonisticFragment : Fragment() {
             credentialsRepository = credentialRepo
         ).execute().subscribe({
             binding.diagonisticdescription.text = it
-            Log.e("log", "${it}")
         }) {
-            Log.e("error in log", "${it}")
 
         }
 

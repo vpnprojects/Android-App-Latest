@@ -17,7 +17,7 @@ class MainRepository @Inject constructor(
     fun getcountryFavserver(): List<VpnPopCustom> = database.PopDao().getcountryFavserver()
 
     fun getselectedpop() = database.PopDao().getselectedserver()
-    fun getQCServer(
+    suspend fun getQCServer(
         geoLatitude: Double, geoLongitude: Double, geoCountryCode: String, geoCity: String
     ) = database.PopDao().getQCServer(
         geoLatitude, geoLongitude, geoCountryCode, geoCity

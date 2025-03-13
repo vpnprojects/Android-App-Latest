@@ -1,13 +1,6 @@
 package com.view.VPNView.ui.logs
 
-import android.util.Log
 import com.view.VPNView.ui.logs.interfaces.LogsGateway
-import com.tom_roush.pdfbox.pdmodel.PDDocument
-import com.tom_roush.pdfbox.pdmodel.PDPage
-import com.tom_roush.pdfbox.pdmodel.PDPageContentStream
-import com.tom_roush.pdfbox.pdmodel.common.PDRectangle
-import com.tom_roush.pdfbox.pdmodel.font.PDType1Font
-import com.tom_roush.pdfbox.pdmodel.interactive.form.PDTextField
 import io.reactivex.Single
 import java.io.BufferedReader
 import java.io.File
@@ -46,7 +39,6 @@ class LogbackLogsGateway(
 
             } catch (e: Exception) {
                 it.onError(e)
-                Log.e("file not created", "${it}")
                 File(localFilesDir, LOG_LOCATION)
                 /*if (!file.exists()) {
                     try {

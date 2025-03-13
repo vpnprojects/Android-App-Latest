@@ -1,6 +1,5 @@
 package com.view.VPNView.roomdatabase
 
-import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -12,6 +11,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 @HiltViewModel
@@ -74,7 +74,6 @@ class PopViewModal @Inject constructor(
                     vpnGeoData.postValue(geodata!!)
 
                 }
-                Log.e("ipgeo", "${geodata}")
 
             }
         }
@@ -86,8 +85,30 @@ class PopViewModal @Inject constructor(
 
     fun updateQCServer(
         geoLatitude: Double, geoLongitude: Double, geoCountryCode: String, geoCity: String
-    ): VpnPopCustom? {
-        return mainRepository.getQCServer(geoLatitude, geoLongitude, geoCountryCode, geoCity)
+    ) {
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                val qcData =
+                    mainRepository.getQCServer(geoLatitude, geoLongitude, geoCountryCode, geoCity)
+                if (qcData != null) {
+                    val tempServer = VpnPopCustom(
+                        name = qcData.name,
+                        city = qcData.city,
+                        country = qcData.country,
+                        countryCode = qcData.countryCode,
+                        latitude = qcData.latitude,
+                        longitude = qcData.longitude,
+                        serverCount = qcData.serverCount,
+                        isFav = false,
+                        iscountryFav = false,
+                        isserverconnected = true
+                    )
+                    mainRepository.updateallpoptofalse()
+                    mainRepository.updatepop(tempServer)
+                }
+            }
+        }
+
     }
 
     fun getfavPops() {
@@ -135,9 +156,8 @@ class PopViewModal @Inject constructor(
     fun updateallpoptofalse(): LiveData<Boolean> {
         val tempIsComplete = MutableLiveData(false)
         viewModelScope.launch {
-            CoroutineScope(Dispatchers.IO).launch {
+            withContext(Dispatchers.IO) {
                 mainRepository.updateallpoptofalse()
-            }.invokeOnCompletion {
                 tempIsComplete.postValue(true)
             }
         }

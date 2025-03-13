@@ -10,7 +10,6 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.text.InputType
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -60,7 +59,6 @@ class LoginFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 
         super.onViewCreated(view, savedInstanceState)
-        Log.e("enter", "enter view")
 
         binding.passwordvisibility.setOnClickListener {
             isPasswordVisible = !isPasswordVisible
@@ -95,7 +93,6 @@ class LoginFragment : Fragment() {
                 isprogressbarvisible = false
 
             }
-            Log.e("enter", "enter button")
             if (isprogressbarvisible == false) {
                 binding.progress.visibility = View.VISIBLE
                 isprogressbarvisible = true
@@ -104,7 +101,6 @@ class LoginFragment : Fragment() {
                 binding.emailET.text.toString(), binding.passwordedit.text.toString()
             )
                 ?.subscribe({ (accessToken, refreshToken, accountType, accountStatus, accessExpireEpoch, subEndEpoch, email) ->
-                    Log.e("login subsribe", "enter button")
                     sessionManager.setExpireEpoch(subEndEpoch.toString())
                     sessionManager.setUserName(binding.emailET.text.toString())
                     sessionManager.setUserPass(binding.passwordedit.text.toString())
@@ -116,7 +112,6 @@ class LoginFragment : Fragment() {
                     }
                 })
                 { throwable ->
-                    Log.e("login throable", "enter button")
 
                     throwable.printStackTrace()
                     Snackbar.make(
@@ -195,7 +190,6 @@ class LoginFragment : Fragment() {
             )
         }
 
-        Log.e("app", "${applist}")
         appViewModal.insertapps(applist)
     }
 

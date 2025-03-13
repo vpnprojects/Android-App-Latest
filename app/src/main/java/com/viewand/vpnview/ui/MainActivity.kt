@@ -1,7 +1,6 @@
 package com.view.VPNView.ui
 
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Lifecycle
@@ -73,7 +72,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onBackPressed() {
-        Log.e("onbackpressed", "")
         val navigation =
             findNavController(R.id.fragmentContainerView).currentBackStackEntry?.destination?.id/*if (getSupportFragmentManager().getBackStackEntryCount() > 1){
             getSupportFragmentManager().popBackStack();

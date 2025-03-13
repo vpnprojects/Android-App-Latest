@@ -23,7 +23,8 @@ class SessionManager @Inject constructor(private val preferences: SharedPreferen
         preferences.edit().putString("expireEpoch", value).apply()
     }
 
-    fun getCurrentlySelectedProtocol() = preferences.getString("currentlySelectedProtocol", "")
+    fun getCurrentlySelectedProtocol() =
+        preferences.getString("currentlySelectedProtocol", "Wireguard")
     fun setCurrentlySelectedProtocol(value: String) {
         preferences.edit().putString("currentlySelectedProtocol", value).apply()
     }

@@ -3,10 +3,10 @@ package com.view.VPNView.ui.settings
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
@@ -94,7 +94,15 @@ class SettingsFragment : Fragment() {
         } else {
             ViewVpnApplication.vpnSdk?.refreshToken(
                 sessionManager.getUserName(), sessionManager.getUserPass()
-            )?.subscribe { directLogout() }
+            )?.subscribe({
+                directLogout()
+            }, {
+                Toast.makeText(
+                    requireContext(),
+                    "Failed to logout due to expired user token.",
+                    Toast.LENGTH_SHORT
+                ).show()
+            })
         }
     }
 
@@ -110,9 +118,7 @@ class SettingsFragment : Fragment() {
                     findNavController().popBackStack()
                     findNavController().navigate(R.id.loginFragment)
                 }
-                Log.e("Logout", "Logout")
             }, { response ->
-                Log.e("Logout", response.toString())
             })
         }
 

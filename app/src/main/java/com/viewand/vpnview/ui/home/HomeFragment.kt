@@ -1,6 +1,7 @@
 package com.view.VPNView.ui.home
 
 import android.animation.Animator
+import android.annotation.SuppressLint
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -10,6 +11,7 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.BitmapFactory
 import android.graphics.Typeface
+import android.net.VpnService
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -19,14 +21,15 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
+import androidx.core.os.postDelayed
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.MutableLiveData
 import androidx.navigation.fragment.findNavController
 import com.airbnb.lottie.LottieDrawable
-import com.gentlebreeze.http.api.NetworkUnavailableException
 import com.gentlebreeze.vpn.core.configuration.ApiAuthMode
 import com.gentlebreeze.vpn.db.sqlite.BuildConfig
 import com.gentlebreeze.vpn.sdk.callback.ICallback
@@ -50,6 +53,9 @@ import com.view.VPNView.ui.server.forcountryflags.CountryImageUtility
 import com.view.VPNView.utils.SessionManager
 import com.viewand.vpnview.ui.signup.SignupViewModel
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 import com.view.VPNView.BuildConfig as ViewVpnBuildConfig
 
@@ -83,7 +89,7 @@ class HomeFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         initClick()
         initView()
-        checkIfComingFromServerFragment()
+
         totalTimeInSeconds = ViewVpnApplication.vpnSdk?.getConnectedTimeInSeconds()!!
         initData()
         initObserver()
@@ -113,16 +119,29 @@ class HomeFragment : Fragment() {
             connectingUI()
             Handler(Looper.getMainLooper()).postDelayed({
                 ViewVpnApplication.vpnSdk?.fetchGeoInfo()?.subscribe({ vpnGeoData: VpnGeoData ->
+                    Log.e("GeoIPTest : ", "connectToNearest => " + vpnGeoData.toString())
                     viewModel.latestGeoData.postValue(vpnGeoData)
-                    startConnectingToNearestServer(connectToNearest)
+                    val vpnIntent = VpnService.prepare(requireContext())
+                    if (vpnIntent != null) {
+                        nearestReq.launch(vpnIntent)
+                    } else {
+                        startConnectingToNearestServer(connectToNearest)
+                    }
                 }, {
-
+                    disconnectedUI()
+                    Toast.makeText(requireContext(), "${it.message}", Toast.LENGTH_SHORT).show()
                 })
             }, 2000L)
 
-        }
-        if (value) {
-            startConnectingToServer(true)
+        } else if (value) {
+            val vpnIntent = VpnService.prepare(requireContext())
+            if (vpnIntent != null) {
+                activityRes.launch(vpnIntent)
+            } else {
+                startConnectingToServer(true)
+            }
+        } else {
+            getVpnPopCallback()
         }
     }
 
@@ -132,58 +151,68 @@ class HomeFragment : Fragment() {
             ViewVpnApplication.vpnSdk?.prepareVpnService(this)
         }
         val (notification, notificationVpnRevoked) = handleNotification()
-        if (ViewVpnApplication.vpnSdk?.getConnectionState() == VpnState.DISCONNECTED) {
-            ViewVpnApplication.vpnSdk?.connectToNearest(
-                notification, notificationVpnRevoked, vpnConnectionConfiguration
-            )?.subscribe({
-                saveQCData()
-            })
-        } else {
-            ViewVpnApplication.vpnSdk?.disconnect()?.subscribe({
-                if (value) {
-                    ViewVpnApplication.vpnSdk?.connectToNearest(
-                        notification, notificationVpnRevoked, vpnConnectionConfiguration
-                    )?.subscribe({
-                        saveQCData()
-                    })
-                }
-            })
-        }
+//        if (ViewVpnApplication.vpnSdk?.getConnectionState() == VpnState.DISCONNECTED) {
+//            ViewVpnApplication.vpnSdk?.connectToNearest(
+//                notification, notificationVpnRevoked, vpnConnectionConfiguration
+//            )?.subscribe({
+//                saveQCData()
+//            })
+//        } else {
+//            ViewVpnApplication.vpnSdk?.disconnect()?.subscribe({
+//                if (value) {
+//                    ViewVpnApplication.vpnSdk?.connectToNearest(
+//                        notification, notificationVpnRevoked, vpnConnectionConfiguration
+//                    )?.subscribe({
+//                        saveQCData()
+//                    })
+//                }
+//            })
+//        }
+        Handler(Looper.getMainLooper()).postDelayed({
+            try {
+                ViewVpnApplication.vpnSdk?.connectToNearest(
+                    notification, notificationVpnRevoked, vpnConnectionConfiguration
+                )?.subscribe({
+                    saveQCData()
+                }, {
+                    disconnectedUI()
+                    Toast.makeText(requireContext(), it.message ?: "", Toast.LENGTH_SHORT).show()
+                })
+            } catch (ex: Exception) {
+
+            }
+
+        }, 2000L)
     }
 
     private fun saveQCData() {
         ViewVpnApplication.vpnSdk?.fetchGeoInfo()?.subscribe({ vpnGeoData: VpnGeoData ->
-            viewModel.latestGeoData.postValue(vpnGeoData)
-            val newQcServer = viewModel.updateQCServer(
-                geoLongitude = vpnGeoData.geoLongitude,
-                geoLatitude = vpnGeoData.geoLatitude,
-                geoCity = vpnGeoData.geoCity ?: "",
-                geoCountryCode = vpnGeoData.geoCountryCode
-            )
-            if (newQcServer != null) {
-                val tempServer = VpnPopCustom(
-                    name = newQcServer.name,
-                    city = newQcServer.city,
-                    country = newQcServer.country,
-                    countryCode = newQcServer.countryCode,
-                    latitude = newQcServer.latitude,
-                    longitude = newQcServer.longitude,
-                    serverCount = newQcServer.serverCount,
-                    isFav = false,
-                    iscountryFav = false,
-                    isserverconnected = true
-                )
-                viewModel.updateallpoptofalse().observe(viewLifecycleOwner) {
-                    if (it == true) {
-                        viewModel.updatepop(tempServer).observe(viewLifecycleOwner) { tempit ->
-                            if (tempit) {
-                                initView()
-                            }
-                        }
+            Log.e("GeoIPTest : ", "saveQCData => " + vpnGeoData.toString())
+            CoroutineScope(Dispatchers.Main).launch {
+                viewModel.latestGeoData.postValue(vpnGeoData)
+                try {
+                    if (viewLifecycleOwner != null) {
+                        qcUpdateRoom(vpnGeoData)
+                    } else {
+                        Handler(Looper.getMainLooper()).postDelayed({
+                            qcUpdateRoom(vpnGeoData)
+                        }, 1500)
                     }
+                } catch (ex: Exception) {
+
                 }
             }
         })
+    }
+
+    private fun qcUpdateRoom(vpnGeoData: VpnGeoData) {
+        viewModel.updateQCServer(
+            geoLongitude = vpnGeoData.geoLongitude,
+            geoLatitude = vpnGeoData.geoLatitude,
+            geoCity = vpnGeoData.geoCity ?: "",
+            geoCountryCode = vpnGeoData.geoCountryCode
+        )
+
     }
 
     private fun initClick() {
@@ -194,7 +223,12 @@ class HomeFragment : Fragment() {
                 binding.disconnectedStateLayout.connectingbutton.isEnabled = true
                 binding.disconnectedStateLayout.connectingbutton.isClickable = true
             }, 1000L)
-            startConnectingToServer(false)
+            val vpnIntent = VpnService.prepare(requireContext())
+            if (vpnIntent != null) {
+                activityRes.launch(vpnIntent)
+            } else {
+                startConnectingToServer(false)
+            }
         }
         binding.disconnectedStateLayout.serverinfo.setOnClickListener {
             findNavController().navigate(R.id.serverlistFragment)
@@ -206,6 +240,18 @@ class HomeFragment : Fragment() {
         }
     }
 
+    private val activityRes =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+                startConnectingToServer(true)
+
+        }
+
+    private val nearestReq =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+            startConnectingToNearestServer(true)
+        }
+
+    @SuppressLint("SuspiciousIndentation")
     private fun startConnectingToServer(value: Boolean) {
         binding.disconnectedStateLayout.mainAnim.visibility = View.VISIBLE
         binding.disconnectedStateLayout.mainAnim.invalidate()
@@ -227,11 +273,11 @@ class HomeFragment : Fragment() {
                 lastSelectedServer.serverCount,
             )
 
-            if (ViewVpnApplication.vpnSdk?.getConnectionState() == VpnState.DISCONNECTED) {
-                connectToVPN(
-                    tempServer, notification, notificationVpnRevoked, vpnConnectionConfiguration
-                )
-            } else {
+//            if (ViewVpnApplication.vpnSdk?.getConnectionState() != VpnState.CONNECTED) {
+//                connectToVPN(
+//                    tempServer, notification, notificationVpnRevoked, vpnConnectionConfiguration
+//                )
+//            } else {
                 ViewVpnApplication.vpnSdk?.disconnect()?.subscribe({
                     if (value) {
                         connectToVPN(
@@ -240,9 +286,16 @@ class HomeFragment : Fragment() {
                             notificationVpnRevoked,
                             vpnConnectionConfiguration
                         )
+                    } else {
+                        Handler(Looper.getMainLooper()).postDelayed({
+                            try {
+                                getVpnPopCallback()
+                            } catch (_: Exception) {
+                            }
+                        }, 2000L)
                     }
                 })
-            }
+            //}
         }
     }
 
@@ -252,17 +305,25 @@ class HomeFragment : Fragment() {
         notificationVpnRevoked: VpnNotification,
         vpnConnectionConfiguration: VpnConnectionConfiguration
     ) {
+        Log.e("connectToVPN", "Called")
         ViewVpnApplication.vpnSdk?.connect(
             tempServer, notification, notificationVpnRevoked, vpnConnectionConfiguration
         )?.subscribe(errorCallback = { onError ->
-            if (onError is NetworkUnavailableException) {
-                ViewVpnApplication.vpnSdk?.refreshToken(
-                    sessionManager.getUserName(), sessionManager.getUserPass()
-                )
+//            if (onError is NetworkUnavailableException) {
+//                ViewVpnApplication.vpnSdk?.refreshToken(
+//                    sessionManager.getUserName(), sessionManager.getUserPass()
+//                )
+//            }
+            Log.e("errorCallback", onError.toString())
+            if (!onError.message.isNullOrEmpty()) {
+                Toast.makeText(requireContext(), onError.message ?: "", Toast.LENGTH_SHORT).show()
             }
-            Toast.makeText(
-                requireContext(), "Error in connection.Please try again", Toast.LENGTH_SHORT
-            ).show()
+
+        }, nextCallback = {
+            Log.e("nextCallback", it.toString())
+            Handler(Looper.getMainLooper()).postDelayed({
+                getVpnPopCallback()
+            }, 1000L)
         })
     }
 
@@ -427,6 +488,7 @@ class HomeFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
+        checkIfComingFromServerFragment()
         when (ViewVpnApplication.vpnSdk?.getConnectionState()) {
             VpnState.CONNECTED -> {
                 connectedUI()
@@ -481,7 +543,7 @@ class HomeFragment : Fragment() {
         binding.disconnectedStateLayout.mainAnim.speed = 1f
         binding.disconnectedStateLayout.mainAnim.repeatCount = LottieDrawable.INFINITE
         binding.disconnectedStateLayout.mainAnim.playAnimation()
-        handler.postDelayed({ getVpnPopCallback() }, 500)
+        //handler.postDelayed({ getVpnPopCallback() }, 500)
         binding.disconnectedStateLayout.disconnectedlogo.visibility = View.INVISIBLE
         binding.disconnectedStateLayout.locipinfo.alpha = 0.2f
         binding.disconnectedStateLayout.connectingbutton.visibility = View.VISIBLE
@@ -510,7 +572,7 @@ class HomeFragment : Fragment() {
         binding.disconnectedStateLayout.disconnectedlogo.setImageResource(R.drawable.disconnectedlogo)
         binding.disconnectedStateLayout.mainAnim.visibility = View.INVISIBLE
         binding.disconnectedStateLayout.timer.visibility = View.VISIBLE
-        handler.postDelayed({ getVpnPopCallback() }, 500)
+        //handler.postDelayed({ getVpnPopCallback() }, 500)
         binding.disconnectedStateLayout.locipinfo.alpha = 1.0f
         binding.disconnectedStateLayout.connectbutton.visibility = View.VISIBLE
         binding.disconnectedStateLayout.iptitle.text = "Unprotected IP:"
@@ -561,8 +623,7 @@ class HomeFragment : Fragment() {
 
             })
         }
-
-        handler.postDelayed({ getVpnPopCallback() }, 500)
+        //handler.postDelayed({ getVpnPopCallback() }, 500)
         arguments?.putBoolean("connect", false)
         arguments?.putBoolean("connectToNearest", false)
     }
@@ -572,6 +633,7 @@ class HomeFragment : Fragment() {
         binding.disconnectedStateLayout.disconnectedlogo.setImageResource(R.drawable.connectedlogo)
         highlightConnected()
         binding.disconnectedStateLayout.mainAnim.visibility = View.INVISIBLE
+        initView()
     }
 
     private fun highlightConnected() {
@@ -607,6 +669,9 @@ class HomeFragment : Fragment() {
                 val seconds = (startTimeInSeconds % 60).toInt()
                 val timeString = String.format("%02d:%02d:%02d", hours, minutes, seconds)
                 binding.disconnectedStateLayout.timer.text = timeString
+                if (ViewVpnApplication.vpnSdk?.getConnectionState() == VpnState.CONNECTED) {
+                    //getVpnPopCallback()
+                }
                 handler.postDelayed(this, 1000) // Update every 1 second
             }
         })
@@ -625,14 +690,18 @@ class HomeFragment : Fragment() {
         }
     }
 
-    private fun getVpnPopCallback() =
+    private fun getVpnPopCallback() {
+        Log.e("GeoIPTest : ", "getVpnPopCallback called ")
+
         ViewVpnApplication.vpnSdk?.fetchGeoInfo()?.subscribe({ vpnGeoData: VpnGeoData ->
+            Log.e("GeoIPTest : ", "getVpnPopCallback => " + vpnGeoData.toString())
             viewModel.latestGeoData.postValue(vpnGeoData)
             binding.disconnectedStateLayout.locationvalue.text = vpnGeoData.geoCity.toString()
             binding.disconnectedStateLayout.ipvalue.text = vpnGeoData.geoIp.toString()
-            Log.e("sdfgh", vpnGeoData.toString())
         }, {
-            Log.e("getVpnPopCallback", it.toString())
+            Toast.makeText(requireContext(), "GeoIP Failed", Toast.LENGTH_SHORT).show()
         })
+    }
+
 
 }

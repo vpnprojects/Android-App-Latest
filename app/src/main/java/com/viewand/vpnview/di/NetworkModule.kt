@@ -1,15 +1,12 @@
 package com.viewand.vpnview.di
 
 import com.google.gson.Gson
-import com.localebro.okhttpprofiler.OkHttpProfilerInterceptor
-import com.view.VPNView.BuildConfig
 import com.viewand.vpnview.api.ApiService
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import okhttp3.OkHttpClient
-import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.security.KeyStore
@@ -75,12 +72,13 @@ object NetworkModule {
             val builder = OkHttpClient.Builder().connectTimeout(5, TimeUnit.SECONDS)
                 .readTimeout(5, TimeUnit.SECONDS).writeTimeout(5, TimeUnit.SECONDS)
                 .apply {
-                if (BuildConfig.DEBUG) {
-                    this.addInterceptor(OkHttpProfilerInterceptor())
-                }
-                this.addInterceptor(HttpLoggingInterceptor().apply {
-                    this.level = HttpLoggingInterceptor.Level.BODY
-                }).connectTimeout(3, TimeUnit.SECONDS).readTimeout(20, TimeUnit.SECONDS)
+                        /*if (BuildConfig.DEBUG) {
+                            this.addInterceptor(OkHttpProfilerInterceptor())
+                        }
+                        this.addInterceptor(HttpLoggingInterceptor().apply {
+                            this.level = HttpLoggingInterceptor.Level.NONE
+                        })*/
+                    this.connectTimeout(3, TimeUnit.SECONDS).readTimeout(20, TimeUnit.SECONDS)
                     .writeTimeout(25, TimeUnit.SECONDS)
             }
             builder.sslSocketFactory(sslSocketFactory, trustManager)
