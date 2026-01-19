@@ -149,13 +149,13 @@ class Split_TunnelFragment : Fragment() {
 
 
         for (item in diselectedapplist ?: listOf()) {
-            if (item.appName.toLowerCase().contains(text.toLowerCase())) {
+            if (item.appName.lowercase().contains(text.lowercase())) {
 
                 filteredlistNotAllowed.add(item)
             }
         }
         for (item in selectedapplist ?: listOf()) {
-            if (item.appName.toLowerCase().contains(text.toLowerCase())) {
+            if (item.appName.lowercase().contains(text.lowercase())) {
 
                 filteredlistAllowed.add(item)
             }

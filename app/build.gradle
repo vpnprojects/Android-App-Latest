@@ -69,11 +69,11 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
     }
     kotlinOptions {
-        jvmTarget = "17"
+        jvmTarget = "11"
     }
     buildFeatures {
         viewBinding = true
@@ -123,11 +123,11 @@ dependencies {
     implementation("com.netprotect.licenses:app:1.0.80577")
     implementation("com.netprotect.nativencrkeyption:nativencrkeyption:1.1.0140581-SNAPSHOT")
     implementation 'com.github.bumptech.glide:glide:4.16.0'
-    implementation 'com.google.dagger:hilt-android:2.47'
-    kapt 'com.google.dagger:hilt-android-compiler:2.47'
-    kapt("androidx.hilt:hilt-compiler:1.0.0")
+    implementation 'com.google.dagger:hilt-android:2.57.2'
+    kapt 'com.google.dagger:hilt-android-compiler:2.58'
+    kapt("androidx.hilt:hilt-compiler:1.3.0")
 
-    implementation 'com.google.dagger:hilt-android-testing:2.47'
+    implementation 'com.google.dagger:hilt-android-testing:2.58'
 //logs
     implementation "org.slf4j:slf4j-api:1.7.25"
     implementation "com.github.tony19:logback-android:2.0.0"
@@ -141,17 +141,17 @@ dependencies {
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-guava:1.6.4'
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.6.4'
     //room
-    implementation("androidx.room:room-ktx:2.5.2")
-    implementation("androidx.room:room-runtime:2.5.2")
-    implementation("androidx.room:room-paging:2.5.2")
-    kapt("androidx.room:room-compiler:2.5.2")
-    implementation("androidx.paging:paging-runtime-ktx:3.1.1")
-    implementation("androidx.room:room-common:2.5.2")
+    implementation("androidx.room:room-ktx:2.8.4")
+    implementation("androidx.room:room-runtime:2.8.4")
+    implementation("androidx.room:room-paging:2.8.4")
+    kapt("androidx.room:room-compiler:2.8.4")
+    implementation("androidx.paging:paging-runtime-ktx:3.3.6")
+    implementation("androidx.room:room-common:2.8.4")
     implementation("com.localebro:okhttpprofiler:1.0.8")
 
     implementation 'com.airbnb.android:lottie:5.2.0'
-    implementation("com.squareup.retrofit2:retrofit:2.6.0")
-    implementation("com.squareup.retrofit2:converter-gson:2.6.0")
+    implementation("com.squareup.retrofit2:retrofit:3.0.0")
+    implementation("com.squareup.retrofit2:converter-gson:3.0.0")
 
     def appCenterSdkVersion = '5.0.4'
     implementation "com.microsoft.appcenter:appcenter-analytics:${appCenterSdkVersion}"

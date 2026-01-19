@@ -453,19 +453,19 @@ class ServerlistFragment : Fragment() {
         var filteredlist2 = mutableListOf<Pair<String, List<VpnPopCustom>>>()
         val group = dataList!!.groupBy { it.country }
         for (item in group.toList()) {
-            if (item.first.toLowerCase().contains(text.toLowerCase())) {
+            if (item.first.lowercase().contains(text.lowercase())) {
                 filteredlist2.add(item)
             }
         }
         if (isFavSelected) {
             for (item in favdatalist ?: listOf()) {
-                if (item.name!!.toLowerCase().contains(text.toLowerCase())) {
+                if (item.name!!.lowercase().contains(text.lowercase())) {
                     filteredlist.add(item)
                 }
             }
         } else {
             for (item in dataList ?: listOf()) {
-                if (item.name!!.toLowerCase().contains(text.toLowerCase())) {
+                if (item.name!!.lowercase().contains(text.lowercase())) {
                     filteredlist.add(item)
                 }
             }
