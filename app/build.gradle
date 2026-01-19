@@ -109,7 +109,7 @@ dependencies {
     implementation("com.gentlebreeze.vpn.sdk:sdk:1.6.3.167043") {
         transitive = true
     }
-    // RxJava
+    // RxJav
     implementation("io.reactivex.rxjava2:rxjava:2.2.20")
     implementation("io.reactivex.rxjava2:rxandroid:2.1.1")
     //pdf

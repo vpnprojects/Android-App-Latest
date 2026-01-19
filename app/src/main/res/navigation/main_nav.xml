@@ -76,7 +76,7 @@
         tools:layout="@layout/fragment_protocols" />
     <fragment
         android:id="@+id/serverlistFragment"
-        android:name="com.view.VPNView.ui.server.ServerlistFragment"
+        android:name="com.viewand.vpnview.ui.server.ServerlistFragment"
         android:label="fragment_serverlist"
         tools:layout="@layout/fragment_serverlist" />
     <fragment
@@ -86,7 +86,7 @@
         tools:layout="@layout/fragment_citelistitem" />
     <fragment
         android:id="@+id/split_TunnelFragment"
-        android:name="com.view.VPNView.Split_TunnelFragment"
+        android:name="com.viewand.vpnview.Split_TunnelFragment"
         android:label="fragment_split__tunnel"
         tools:layout="@layout/fragment_split__tunnel" />
     <fragment

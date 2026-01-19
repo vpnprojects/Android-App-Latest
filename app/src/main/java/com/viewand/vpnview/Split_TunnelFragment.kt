@@ -1,4 +1,4 @@
-package com.view.VPNView
+package com.viewand.vpnview
 
 import android.os.Bundle
 import android.text.Editable
@@ -10,6 +10,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.view.VPNView.R
 import com.view.VPNView.databinding.FragmentSplitTunnelBinding
 import com.view.VPNView.roomdatabaseforapplist.AppCustom
 import com.view.VPNView.roomdatabaseforapplist.AppViewModal
